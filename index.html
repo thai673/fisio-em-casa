@@ -3,225 +3,209 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0D9488">
-  <title>Fisio em Casa — Reabilitação Fisioterapêutica Inteligente</title>
+  <meta name="theme-color" content="#0F766E">
+  <meta name="description" content="Fisio em Casa — Apoio a exercícios fisioterapêuticos domiciliares para adultos e idosos, conectando prescrição profissional, passo a passo guiado e acompanhamento de evolução.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fisio em Casa — Exercícios Fisioterapêuticos Domiciliares">
+  <meta property="og:description" content="Prescrição pelo fisioterapeuta, rotina guiada em casa com ilustrações claras e acompanhamento da evolução.">
+  <meta property="og:image" content="https://thai673.github.io/fisio-em-casa/assets/og-image.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <title>Fisio em Casa — Fisioterapia Domiciliar Orientada</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div id="app">
 
-  <!-- DESKTOP SIDEBAR NAVIGATION (Exibido em telas >= 992px para usuário logado) -->
-  <aside class="app-sidebar" id="app-sidebar">
-    <div>
+  <!-- DESKTOP SIDEBAR -->
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Menu principal">
+    <div class="sidebar-top">
       <div class="sidebar-brand">
-        <div class="brand-icon">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-          </svg>
-        </div>
+        <div class="brand-icon" data-brand-logo></div>
         <div class="brand-info">
-          <h1>Fisio em Casa</h1>
-          <span>Reabilitação Digital</span>
+          <span class="brand-title">Fisio em Casa</span>
+          <span class="brand-sub">Cuidado orientado</span>
         </div>
       </div>
-      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="Navegação lateral"></nav>
     </div>
 
     <div class="sidebar-footer">
       <div class="sidebar-user-card">
-        <div class="sidebar-user-avatar" id="sidebar-user-avatar">MS</div>
+        <div class="sidebar-user-avatar" id="sidebar-user-avatar" aria-hidden="true">MS</div>
         <div class="sidebar-user-details">
           <div class="sidebar-user-name" id="sidebar-user-name">Maria Silva</div>
           <div class="sidebar-user-role" id="sidebar-user-role">Paciente</div>
         </div>
       </div>
       <div class="sidebar-quick-actions">
-        <button class="sidebar-btn-sm" onclick="toggleTheme()" title="Alternar tema claro/escuro">
-          <span id="theme-icon">🌓</span> Modo
+        <button type="button" class="sidebar-btn-sm" data-action="toggle-theme" aria-label="Alternar tema claro ou escuro">
+          <span class="icon-sm" data-icon="moon"></span>
+          <span data-theme-label>Tema escuro</span>
         </button>
-        <button class="sidebar-btn-sm" onclick="doLogout()" title="Sair da conta">
-          Sair
+        <button type="button" class="sidebar-btn-sm" data-action="logout" aria-label="Sair da conta">
+          <span class="icon-sm" data-icon="logout"></span>
+          <span>Sair</span>
         </button>
       </div>
     </div>
   </aside>
 
-  <!-- APP CONTENT WRAPPER -->
+  <!-- MAIN CONTENT WRAPPER -->
   <div class="app-content-wrapper">
 
-    <!-- 1. TELA DE LOGIN (CLEAN, MODERNA & CENTRALIZADA) -->
-    <main class="screen active" id="s-login">
+    <!-- 1. LOGIN -->
+    <main class="screen active screen-auth" id="s-login">
       <div class="login-container">
-        
-        <div class="login-brand-header">
-          <div class="login-brand-logo">
-            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
-              <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
-              <path d="M9 12H4s.55-3.03 2-4.5c1.62-1.63 5-1.5 5-1.5"/>
-              <path d="M15 15v5s3.03-.55 4.5-2c1.63-1.62 1.5-5 1.5-5"/>
-            </svg>
-          </div>
+        <header class="login-brand-header">
+          <div class="login-brand-logo" data-brand-logo></div>
           <h1 class="login-brand-title">Fisio em Casa</h1>
-          <p class="login-brand-sub">Sua reabilitação fisioterapêutica com inteligência, segurança e acompanhamento profissional.</p>
-        </div>
+          <p class="login-brand-sub">Seus exercícios de fisioterapia em casa, com orientação clara e acompanhamento do profissional.</p>
+        </header>
 
-        <div class="card" style="box-shadow:var(--shadow-md);">
+        <form class="card card-elevated" id="login-form" novalidate>
           <div class="field">
-            <label for="login-email">E-mail de acesso</label>
+            <label for="login-email">E-mail</label>
             <div class="input-with-icon">
-              <span class="input-icon-left">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              </span>
-              <input type="email" id="login-email" placeholder="maria@fisioemcasa.com" autocomplete="email">
+              <span class="input-icon-left" data-icon="mail"></span>
+              <input type="email" id="login-email" placeholder="voce@fisioemcasa.com" autocomplete="email" required>
             </div>
+            <span class="field-error" id="err-login-email" hidden></span>
           </div>
 
           <div class="field">
             <label for="login-senha">Senha</label>
             <div class="input-with-icon has-right-icon">
-              <span class="input-icon-left">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              </span>
-              <input type="password" id="login-senha" placeholder="••••••••" autocomplete="current-password">
-              <span class="input-icon-right" id="btn-toggle-password" onclick="togglePasswordVisibility()" title="Visualizar senha">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              </span>
+              <span class="input-icon-left" data-icon="lock"></span>
+              <input type="password" id="login-senha" placeholder="Digite sua senha" autocomplete="current-password" required>
+              <button type="button" class="input-icon-right" id="btn-toggle-password" data-action="toggle-password" aria-label="Mostrar senha" aria-pressed="false" data-icon="eye"></button>
             </div>
+            <span class="field-error" id="err-login-senha" hidden></span>
           </div>
 
-          <p id="login-error" style="display:none; color:var(--danger); font-size:12.5px; font-weight:600; margin-bottom:12px;"></p>
+          <p class="form-error-banner" id="login-error" role="alert" hidden></p>
 
-          <button class="btn btn-primary" onclick="doLogin()">Entrar na plataforma</button>
-          
-          <div style="text-align:center; margin-top:14px;">
-            <button class="btn-ghost" onclick="show('s-signup')">Ainda não tem conta? Criar cadastro</button>
+          <button type="submit" class="btn btn-primary btn-lg">Entrar</button>
+
+          <div class="auth-footer-link">
+            <button type="button" class="btn-ghost" data-nav="s-signup">Ainda não tem conta? Criar cadastro</button>
           </div>
-        </div>
+        </form>
 
-        <!-- Seção Expansível de Demonstração -->
         <div class="demo-accounts-card">
-          <div class="demo-toggle-btn" onclick="toggleDemoAccounts()">
-            <span style="display:flex; align-items:center; gap:6px;">
-              <span>⚡</span> <span>Acessar com perfis de demonstração (1 clique)</span>
-            </span>
-            <span id="demo-chevron" style="transition:transform var(--transition-fast);">▾</span>
-          </div>
-          <div class="demo-list-wrapper" id="demo-accordion" style="display:block;">
-            <p style="font-size:11.5px; color:var(--text-muted); margin-bottom:4px;">Selecione um paciente ou o perfil profissional para testar:</p>
+          <button type="button" class="demo-toggle-btn" id="btn-demo-toggle" data-action="toggle-demo" aria-expanded="false" aria-controls="demo-accordion">
+            <span class="demo-toggle-label">Contas de demonstração (acesso em 1 clique)</span>
+            <span class="demo-chevron icon-sm" data-icon="chevronDown"></span>
+          </button>
+          <div class="demo-list-wrapper" id="demo-accordion" hidden>
+            <p class="demo-hint">Escolha um paciente ou a fisioterapeuta para testar (senha padrão: 1234):</p>
             <div class="demo-chip-row" id="demo-chips"></div>
           </div>
         </div>
-
       </div>
     </main>
 
-    <!-- 2. TELA DE CADASTRO -->
-    <section class="screen" id="s-signup">
-      <div class="container-constrained" style="max-width:480px; margin:auto;">
+    <!-- 2. CADASTRO -->
+    <section class="screen screen-auth" id="s-signup">
+      <div class="container-narrow">
         <div class="topbar">
-          <button class="backbtn" aria-label="Voltar ao login" onclick="show('s-login')">&larr;</button>
-          <h2>Criar conta</h2>
+          <button type="button" class="backbtn" aria-label="Voltar ao login" data-nav="s-login" data-icon="arrowLeft"></button>
+          <h1>Criar conta</h1>
         </div>
 
-        <form class="card" id="signup-form" novalidate onsubmit="event.preventDefault(); doSignup();" style="box-shadow:var(--shadow-md);">
+        <form class="card card-elevated" id="signup-form" novalidate>
           <div class="field">
-            <label>Tipo de perfil</label>
+            <label>Como você vai usar o aplicativo?</label>
             <div class="seg" role="radiogroup" aria-label="Tipo de perfil">
-              <button type="button" class="seg-btn active" id="signup-role-patient" onclick="setSignupRole('patient')">Paciente</button>
-              <button type="button" class="seg-btn" id="signup-role-physio" onclick="setSignupRole('physio')">Fisioterapeuta</button>
+              <button type="button" class="seg-btn active" id="signup-role-patient" role="radio" aria-checked="true" data-action="signup-role" data-role="patient">Paciente</button>
+              <button type="button" class="seg-btn" id="signup-role-physio" role="radio" aria-checked="false" data-action="signup-role" data-role="physio">Fisioterapeuta</button>
             </div>
           </div>
+
           <div class="field">
             <label for="signup-nome">Nome completo</label>
             <input type="text" id="signup-nome" placeholder="Seu nome completo" required minlength="2" autocomplete="name">
-            <span class="field-error" id="err-signup-nome" style="display:none; color:var(--danger); font-size:12px; font-weight:600;"></span>
+            <span class="field-error" id="err-signup-nome" hidden></span>
           </div>
+
           <div class="field">
             <label for="signup-email">E-mail</label>
             <input type="email" id="signup-email" placeholder="voce@email.com" required autocomplete="email">
-            <span class="field-error" id="err-signup-email" style="display:none; color:var(--danger); font-size:12px; font-weight:600;"></span>
+            <span class="field-error" id="err-signup-email" hidden></span>
           </div>
+
           <div class="field">
             <label for="signup-senha">Senha (mínimo 4 caracteres)</label>
             <input type="password" id="signup-senha" placeholder="Crie uma senha" required minlength="4" autocomplete="new-password">
-            <span class="field-error" id="err-signup-senha" style="display:none; color:var(--danger); font-size:12px; font-weight:600;"></span>
+            <span class="field-error" id="err-signup-senha" hidden></span>
           </div>
-          <button type="submit" class="btn btn-primary">Concluir cadastro e entrar</button>
+
+          <button type="submit" class="btn btn-primary btn-lg">Criar conta e entrar</button>
         </form>
-        <p class="footnote" style="text-align:center; margin-top:14px;">
-          Contas novas de paciente iniciam sem exercícios prescritos até a avaliação inicial do fisioterapeuta.
+
+        <p class="footnote footnote-center">
+          Contas novas de paciente começam sem rotina até a prescrição inicial do fisioterapeuta.
         </p>
       </div>
     </section>
 
-    <!-- 3. PAINEL DO PACIENTE (HOME) -->
+    <!-- 3. PAINEL DO PACIENTE (INÍCIO) -->
     <section class="screen" id="s-dash">
       <div class="container-constrained">
-        
-        <!-- Header do Paciente -->
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <header class="page-header">
           <div>
-            <div class="eyebrow" id="dash-greeting-time">BOM DIA</div>
-            <h1 style="font-size:24px; margin-top:2px;" id="dash-greeting">Olá, Maria</h1>
+            <p class="eyebrow" id="dash-greeting-time">Bom dia</p>
+            <h1 class="page-title" id="dash-greeting">Olá, Maria</h1>
           </div>
-          <div style="display:flex; align-items:center; gap:10px;">
+          <div class="header-actions">
             <span class="tag tag-teal" id="dash-condition">Gonartrose</span>
-            <div class="sidebar-user-avatar" style="width:40px; height:40px; font-size:14px; cursor:pointer;" onclick="show('s-perfil')" title="Abrir perfil">MS</div>
+            <button type="button" class="avatar-btn" id="dash-avatar-btn" data-nav="s-perfil" aria-label="Abrir meu perfil">MS</button>
           </div>
-        </div>
+        </header>
 
-        <!-- Resumo do Dia (Hero Card) -->
-        <div class="intro-card">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <section class="intro-card" aria-label="Resumo do treino de hoje">
+          <div class="intro-top">
             <div>
-              <span class="tag" style="background:rgba(255,255,255,0.18); color:#FFFFFF; margin-bottom:8px; border:none;">Plano de Hoje</span>
-              <h2 class="intro-title" style="font-size:22px;">Seu Treino Terapêutico</h2>
-              <p class="intro-sub">Mantenha a consistência para acelerar sua recuperação articular.</p>
+              <span class="intro-pill">Treino de hoje</span>
+              <h2 class="intro-title" id="dash-next-label">Próximo exercício</h2>
+              <p class="intro-sub">Faça no seu ritmo e respeite sempre o seu limite de conforto.</p>
             </div>
-            <div style="text-align:right;">
-              <span style="font-size:24px; font-weight:800; color:#FFFFFF;" id="dash-progress-pct">0%</span>
-            </div>
+            <div class="intro-pct" id="dash-progress-pct">0%</div>
           </div>
 
-          <div class="progressbar">
-            <div class="progressfill" id="dash-progress-fill" style="width:0%;"></div>
+          <div class="progressbar" aria-hidden="true">
+            <div class="progressfill" id="dash-progress-fill"></div>
           </div>
 
           <div class="intro-labels">
             <span id="dash-progress-txt">0 de 5 concluídos</span>
-            <span id="dash-total-time">≈ 0 min no total</span>
+            <span id="dash-total-time">≈ 15 min no total</span>
           </div>
-        </div>
 
-        <!-- Objetivo Terapêutico do Paciente -->
-        <div class="card" style="border-left:4px solid var(--primary); padding:16px 20px;">
-          <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
-            <span style="font-size:16px;">🎯</span>
-            <span style="font-weight:700; font-size:13px; color:var(--primary-700);">Objetivo do Seu Tratamento</span>
+          <div class="intro-cta">
+            <button type="button" class="btn btn-accent btn-lg" id="dash-start-btn" data-action="begin-training">
+              Começar treino de hoje →
+            </button>
           </div>
-          <p style="font-size:13px; color:var(--text-secondary); line-height:1.55;" id="dash-goal">—</p>
-        </div>
+        </section>
 
-        <!-- Lista do Treino de Hoje -->
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-            <h2 style="font-size:18px;">Exercícios de Hoje</h2>
-            <button class="btn-ghost" style="padding:4px 8px; font-size:12.5px;" onclick="show('s-exercicios')">Ver todos &rarr;</button>
+        <section class="goal-strip" aria-label="Objetivo do tratamento">
+          <span class="icon-md icon-primary" data-icon="target"></span>
+          <div>
+            <h2 class="strip-title">Seu objetivo</h2>
+            <p class="strip-text" id="dash-goal">—</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="dash-list-heading">
+          <div class="section-header">
+            <h2 class="section-title" id="dash-list-heading">Exercícios de hoje</h2>
+            <button type="button" class="btn-ghost btn-inline" data-nav="s-exercicios">Ver todos →</button>
           </div>
           <div id="dash-exlist"></div>
-        </div>
-
-        <!-- Botão Principal de Treino -->
-        <div style="padding-top:8px;">
-          <button class="btn btn-primary" id="dash-start-btn" style="padding:15px;" onclick="beginTraining()">
-            Começar treino agora &rarr;
-          </button>
-        </div>
-
+        </section>
       </div>
     </section>
 
@@ -229,525 +213,523 @@
     <section class="screen" id="s-exercicios">
       <div class="container-constrained">
         <div class="topbar">
-          <button class="backbtn" aria-label="Voltar" onclick="show('s-dash')">&larr;</button>
+          <button type="button" class="backbtn" aria-label="Voltar ao início" data-nav="s-dash" data-icon="arrowLeft"></button>
           <div>
-            <h2 style="font-size:20px;">Minha Rotina de Exercícios</h2>
-            <p style="font-size:12.5px; color:var(--text-muted);">Sua grade cinesioterapêutica prescrita pelo fisioterapeuta.</p>
+            <h1 class="page-title-sm">Meus exercícios</h1>
+            <p class="page-subtitle">Sua rotina orientada pelo fisioterapeuta.</p>
           </div>
         </div>
         <div id="exlist-full"></div>
       </div>
     </section>
 
-    <!-- 5. TELA DE EXERCÍCIO (EXPERIÊNCIA GUIADA & MODERNA) -->
+    <!-- 5. DETALHE DO EXERCÍCIO -->
     <section class="screen" id="s-exercise">
-      <div class="container-constrained" style="max-width:860px;">
-        
+      <div class="container-medium">
         <div class="topbar">
-          <button class="backbtn" aria-label="Voltar" onclick="exerciseBack()">&larr;</button>
-          <div style="flex:1;">
-            <div class="eyebrow" id="ex-category">Cinesioterapia Orientada</div>
-            <h2 style="font-size:20px;" id="ex-title">Exercício</h2>
+          <button type="button" class="backbtn" aria-label="Voltar" data-action="exercise-back" data-icon="arrowLeft"></button>
+          <div class="topbar-text">
+            <p class="eyebrow">Exercício orientado</p>
+            <h1 class="page-title-sm" id="ex-title">Exercício</h1>
           </div>
         </div>
 
-        <!-- Showcase Visual (GIF ou SVG Anatômico) -->
-        <div class="illus-stage" id="ex-gif-stage">
-          <img id="ex-gif-img" src="assets/gifs/agachamento.gif" alt="Demonstração do exercício" class="ex-gif">
-          <div id="ex-svg-container" style="display:none; width:100%; height:100%;"></div>
-          <div class="illus-caption" id="ex-gif-caption">Execução do movimento</div>
-        </div>
+        <figure class="illus-figure">
+          <div class="illus-stage" id="ex-media-stage"></div>
+          <figcaption class="illus-caption-below" id="ex-gif-caption">Execução do movimento</figcaption>
+        </figure>
 
-        <!-- Indicadores de Séries, Repetições e Duração -->
-        <div class="grid-3">
-          <div class="stat-widget" style="padding:14px; text-align:center;">
-            <div class="stat-widget-lbl">Séries e Repetições</div>
-            <div style="font-size:17px; font-weight:800; color:var(--text-main);" id="ex-sets">3 × 10</div>
+        <div class="ex-meta-strip">
+          <div class="ex-meta-cell">
+            <span class="ex-meta-label">Séries</span>
+            <strong class="ex-meta-value" id="ex-sets">3× 10</strong>
           </div>
-          <div class="stat-widget" style="padding:14px; text-align:center;">
-            <div class="stat-widget-lbl">Duração Estimada</div>
-            <div style="font-size:17px; font-weight:800; color:var(--text-main);" id="ex-time">~4 min</div>
+          <div class="ex-meta-cell">
+            <span class="ex-meta-label">Tempo</span>
+            <strong class="ex-meta-value" id="ex-time">~4 min</strong>
           </div>
-          <div class="stat-widget" style="padding:14px; text-align:center;">
-            <div class="stat-widget-lbl">Descanso Sugerido</div>
-            <div style="font-size:17px; font-weight:800; color:var(--primary);" id="ex-rest">45 s</div>
+          <div class="ex-meta-cell">
+            <span class="ex-meta-label">Descanso</span>
+            <strong class="ex-meta-value ex-meta-primary" id="ex-rest">45 s</strong>
           </div>
         </div>
 
-        <!-- Objetivo em Uma Frase -->
-        <div class="card" style="border-left:4px solid var(--primary); padding:16px 20px;">
-          <p style="font-weight:700; font-size:13px; color:var(--primary-700); margin-bottom:4px;">🎯 Objetivo do Exercício</p>
-          <p style="font-size:13.5px; color:var(--text-main); line-height:1.6;" id="ex-objective">—</p>
+        <div class="goal-strip">
+          <span class="icon-md icon-primary" data-icon="target"></span>
+          <div>
+            <h2 class="strip-title">Para que serve</h2>
+            <p class="strip-text" id="ex-objective">—</p>
+          </div>
         </div>
 
-        <!-- Passo a Passo Numerado -->
+        <div class="goal-strip goal-strip-note" id="ex-physio-note-card" hidden>
+          <span class="icon-md icon-primary" data-icon="clipboard"></span>
+          <div>
+            <h2 class="strip-title">Observação do seu fisioterapeuta</h2>
+            <p class="strip-text" id="ex-physio-note"></p>
+          </div>
+        </div>
+
         <div class="card">
-          <h3 style="font-size:15px; margin-bottom:12px;">Como Executar Corretamente</h3>
-          <ol id="ex-steps" style="padding-left:20px; line-height:1.75; font-size:13.5px; color:var(--text-secondary);"></ol>
+          <h2 class="card-title">Como fazer (passo a passo)</h2>
+          <ol class="steps-list" id="ex-steps"></ol>
         </div>
 
-        <!-- Cuidados e Alertas Clínicos -->
-        <div class="card" style="background:var(--warning-light); border-color:var(--warning-border);">
-          <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-            <span style="color:var(--warning);">⚠️</span>
-            <h3 style="font-size:14px; color:var(--warning-text);">Cuidados Importantes</h3>
+        <div class="alert-box alert-warning">
+          <div class="alert-header">
+            <span class="icon-md" data-icon="alert"></span>
+            <h2 class="alert-title">Cuidados importantes</h2>
           </div>
-          <ul id="ex-precautions" style="padding-left:20px; font-size:13px; color:var(--warning-text); line-height:1.65; margin:0;"></ul>
+          <ul class="precautions-list" id="ex-precautions"></ul>
         </div>
 
-        <!-- Ação Principal do Exercício -->
-        <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
-          <button class="btn btn-primary" id="ex-complete-btn" style="padding:15px; font-size:15px;" onclick="openCheckin()">
+        <div class="stack-sm">
+          <button type="button" class="btn btn-primary btn-lg" id="ex-complete-btn" data-action="open-checkin">
             Concluir exercício e avaliar →
           </button>
-          <button class="btn btn-secondary" id="ex-voltar-btn" style="display:none;" onclick="exerciseBack()">
+          <button type="button" class="btn btn-secondary btn-lg" id="ex-voltar-btn" data-action="exercise-back" hidden>
             Voltar à ficha do paciente
           </button>
         </div>
 
-        <!-- Ficha Técnica e Biomecânica (Discreta em Acordeão) -->
         <details class="tech-details">
           <summary>
-            <span>📋 Informações Técnicas &amp; Biomecânicas (Uso Profissional / A3)</span>
-            <span>▾</span>
+            <span class="summary-left">
+              <span class="icon-sm" data-icon="clipboard"></span>
+              <span>Para profissionais / A3 — Ficha biomecânica</span>
+            </span>
+            <span class="icon-sm summary-chevron" data-icon="chevronDown"></span>
           </summary>
           <div class="tech-details-content">
-            <p><b>Articulações:</b> <span id="ex-joints"></span></p>
-            <p style="margin-top:4px;"><b>Planos e Eixos:</b> <span id="ex-planes">Plano Sagital &middot; Eixo Látero-Lateral</span></p>
-            <p style="margin-top:4px;"><b>Movimentos:</b> <span id="ex-moves"></span></p>
-            <p style="margin-top:4px;"><b>Músculos Agonistas:</b> <span id="ex-muscles"></span></p>
-            <p style="margin-top:4px;"><b>Antagonistas &amp; Estabilizadores:</b> <span id="ex-antagonists-synergists"></span></p>
-            <p style="margin-top:4px;"><b>Tipo de Alavanca:</b> <span id="ex-lever">3ª Classe (Interpotente)</span></p>
-            <p style="margin-top:4px;"><b>Racional Clínico:</b> <span id="ex-why"></span></p>
+            <p><strong>Articulações:</strong> <span id="ex-joints"></span></p>
+            <p><strong>Planos e eixos:</strong> <span id="ex-planes"></span></p>
+            <p><strong>Movimentos:</strong> <span id="ex-moves"></span></p>
+            <p><strong>Músculos agonistas:</strong> <span id="ex-muscles"></span></p>
+            <p><strong>Antagonistas e estabilizadores:</strong> <span id="ex-antagonists-synergists"></span></p>
+            <p><strong>Contração:</strong> <span id="ex-contraction"></span></p>
+            <p><strong>Tipo de alavanca:</strong> <span id="ex-lever"></span></p>
+            <p><strong>Racional clínico:</strong> <span id="ex-why"></span></p>
           </div>
         </details>
-
       </div>
     </section>
 
-    <!-- 7. CONCLUSÃO DO EXERCÍCIO (CHECK-IN) -->
+    <!-- 6. CHECK-IN / AUTOAVALIAÇÃO -->
     <section class="screen" id="s-checkin">
-      <div class="container-constrained" style="max-width:540px; margin:auto;">
-        
-        <div style="text-align:center; padding:10px 0 16px;">
-          <div style="width:56px; height:56px; border-radius:50%; background:var(--success-light); color:var(--success); display:flex; align-items:center; justify-content:center; margin:0 auto 12px; font-size:26px; box-shadow:0 4px 12px rgba(16,185,129,0.2);">
-            ✓
-          </div>
-          <h2 style="font-size:22px;">Exercício Concluído!</h2>
-          <p style="font-size:13.5px; color:var(--text-muted); margin-top:4px;" id="check-exname">Exercício</p>
-          <p style="font-size:13px; font-weight:600; color:var(--primary); margin-top:2px;" id="check-exsets">3 séries × 10 repetições</p>
+      <div class="container-narrow">
+        <div class="checkin-hero">
+          <div class="checkin-icon-circle" data-icon="check"></div>
+          <h1 class="page-title-sm">Exercício concluído!</h1>
+          <p class="checkin-exname" id="check-exname">Exercício</p>
+          <p class="checkin-exsets" id="check-exsets">3× 10 repetições</p>
         </div>
 
-        <!-- Seletor de Percepção de Esforço -->
-        <div class="card" style="margin-bottom:14px;">
-          <p style="font-weight:700; font-size:13.5px; margin-bottom:12px;">Como você se sentiu durante a execução?</p>
-          <div class="seg">
-            <button class="seg-btn" onclick="setRating('facil',this)">Tranquilo</button>
-            <button class="seg-btn" onclick="setRating('medio',this)">Moderado</button>
-            <button class="seg-btn" onclick="setRating('dificil',this)">Difícil</button>
+        <div class="card">
+          <h2 class="card-title">Como foi a execução?</h2>
+          <div class="seg" role="group" aria-label="Percepção de esforço">
+            <button type="button" class="seg-btn active" data-action="set-rating" data-rating="facil" aria-pressed="true">Tranquilo</button>
+            <button type="button" class="seg-btn" data-action="set-rating" data-rating="medio" aria-pressed="false">Moderado</button>
+            <button type="button" class="seg-btn" data-action="set-rating" data-rating="dificil" aria-pressed="false">Difícil</button>
           </div>
         </div>
 
-        <!-- Campo de Observações do Paciente -->
-        <div class="card" style="margin-bottom:16px;">
-          <div class="field" style="margin-bottom:0;">
+        <div class="card">
+          <div class="field field-last">
             <label for="check-note">Observação pessoal (opcional)</label>
-            <textarea id="check-note" placeholder="Ex.: Senti o músculo trabalhar bem, sem dor na articulação..."></textarea>
+            <textarea id="check-note" placeholder="Ex.: Senti a musculatura trabalhar bem, sem dor..."></textarea>
           </div>
         </div>
 
-        <!-- Botões de Conclusão -->
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <button class="btn btn-primary" style="padding:14px;" onclick="saveCheckin('auto')">
+        <div class="stack-sm">
+          <button type="button" class="btn btn-primary btn-lg" data-action="save-checkin" data-dest="auto">
             Salvar e continuar treino
           </button>
-          <button class="btn btn-secondary" onclick="saveCheckin('evolucao')">
-            Salvar e ver minha evolução agora &rarr;
+          <button type="button" class="btn btn-secondary" data-action="save-checkin" data-dest="evolucao">
+            Salvar e ver minha evolução →
           </button>
         </div>
-
       </div>
     </section>
 
-    <!-- 8. EVOLUÇÃO DO PACIENTE -->
+    <!-- 7. EVOLUÇÃO DO PACIENTE -->
     <section class="screen" id="s-evolucao">
       <div class="container-constrained">
         <div class="topbar">
           <div>
-            <div class="eyebrow">ACOMPANHAMENTO</div>
-            <h2 style="font-size:22px;" id="ev-title">Minha Evolução</h2>
+            <p class="eyebrow">Acompanhamento</p>
+            <h1 class="page-title-sm" id="ev-title">Minha evolução</h1>
           </div>
         </div>
 
-        <!-- Grid de Métricas Principais -->
         <div class="grid-3">
           <div class="stat-widget">
             <div class="stat-widget-header">
-              <span class="stat-widget-lbl">Sessões Realizadas</span>
-              <span class="stat-widget-icon">📈</span>
+              <span class="stat-widget-lbl">Sessões realizadas</span>
+              <span class="stat-widget-icon" data-icon="chart"></span>
             </div>
-            <div class="stat-widget-num" id="ev-sessions">8</div>
+            <div class="stat-widget-num" id="ev-sessions">0</div>
           </div>
           <div class="stat-widget">
             <div class="stat-widget-header">
-              <span class="stat-widget-lbl">Exercícios Concluídos</span>
-              <span class="stat-widget-icon">🎯</span>
+              <span class="stat-widget-lbl">Exercícios concluídos</span>
+              <span class="stat-widget-icon" data-icon="checkCircle"></span>
             </div>
-            <div class="stat-widget-num" id="ev-completed">24</div>
+            <div class="stat-widget-num" id="ev-completed">0</div>
           </div>
           <div class="stat-widget">
             <div class="stat-widget-header">
-              <span class="stat-widget-lbl">Frequência Média</span>
-              <span class="stat-widget-icon">📅</span>
+              <span class="stat-widget-lbl">Frequência média</span>
+              <span class="stat-widget-icon" data-icon="calendar"></span>
             </div>
-            <div class="stat-widget-num" id="ev-freq">3×</div>
+            <div class="stat-widget-num" id="ev-freq">0×/sem</div>
           </div>
         </div>
 
-        <!-- Gráfico de Aderência Semanal -->
         <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <div class="section-header">
             <div>
-              <h3 style="font-size:15px;">Consistência Semanal</h3>
-              <p class="footnote">Frequência e adesão ao plano de cinesioterapia prescrito.</p>
+              <h2 class="card-title">Consistência semanal</h2>
+              <p class="footnote">Percentual calculado com base nos seus registros das últimas 4 semanas.</p>
             </div>
-            <span class="tag tag-green">Em dia</span>
+            <span class="tag tag-green" id="ev-status-badge">Em dia</span>
           </div>
           <div class="barwrap" id="ev-bars"></div>
         </div>
 
-        <!-- Insight Clínico da IA -->
-        <div class="card" style="border-left:4px solid var(--primary); background:var(--primary-light);">
-          <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
-            <span style="font-size:16px;">💡</span>
-            <p style="font-weight:700; font-size:13px; color:var(--primary-800);">Insight Clínico Inteligente</p>
+        <div class="goal-strip">
+          <span class="icon-md icon-primary" data-icon="info"></span>
+          <div>
+            <h2 class="strip-title">Resumo do período</h2>
+            <p class="strip-text" id="ev-insight">—</p>
           </div>
-          <p style="font-size:13px; color:var(--text-secondary); line-height:1.6;" id="ev-insight">&mdash;</p>
         </div>
 
-        <!-- Histórico Recente -->
         <div class="card">
-          <h3 style="font-size:15px; margin-bottom:12px;">Histórico das Últimas Sessões</h3>
+          <h2 class="card-title">Histórico das sessões</h2>
           <div id="ev-history"></div>
         </div>
-
       </div>
     </section>
 
-    <!-- 9. DASHBOARD DO FISIOTERAPEUTA -->
+    <!-- 8. PAINEL DO FISIOTERAPEUTA -->
     <section class="screen" id="s-physio-dash">
       <div class="container-constrained">
-        
-        <div class="intro-card" style="background:linear-gradient(135deg, #1E293B 0%, #0F172A 100%);">
-          <div class="eyebrow" style="color:#2DD4BF;">PAINEL PROFISSIONAL</div>
-          <h1 class="intro-title" id="physio-greeting">Olá, Dr. Ana Ribeiro</h1>
-          <p class="intro-sub" style="color:#94A3B8;">Visão geral dos pacientes em acompanhamento domiciliar.</p>
-          
-          <div class="grid-2" style="margin-top:20px;">
-            <div style="background:rgba(255,255,255,0.06); padding:12px 16px; border-radius:var(--radius-md);">
-              <div style="font-size:24px; font-weight:800; color:#FFFFFF;" id="physio-patient-count">5</div>
-              <div style="font-size:12px; color:#94A3B8;">Pacientes Ativos</div>
+        <section class="intro-card intro-card-physio">
+          <p class="intro-pill">Painel profissional</p>
+          <h1 class="intro-title" id="physio-greeting">Olá, Dra. Ana Ribeiro</h1>
+          <p class="intro-sub">Acompanhamento dos pacientes em rotina domiciliar.</p>
+
+          <div class="grid-2 physio-hero-stats">
+            <div class="physio-stat-pill">
+              <div class="physio-stat-num" id="physio-patient-count">5</div>
+              <div class="physio-stat-lbl">Pacientes ativos</div>
             </div>
-            <div style="background:rgba(255,255,255,0.06); padding:12px 16px; border-radius:var(--radius-md);">
-              <div style="font-size:24px; font-weight:800; color:#FFFFFF;" id="physio-session-count">33</div>
-              <div style="font-size:12px; color:#94A3B8;">Sessões Realizadas</div>
+            <div class="physio-stat-pill">
+              <div class="physio-stat-num" id="physio-session-count">0</div>
+              <div class="physio-stat-lbl">Sessões registradas</div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- Pacientes que Precisam de Atenção -->
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <h2 style="font-size:18px;">Pacientes que Requerem Atenção</h2>
-            <span class="tag tag-amber">Triagem Ativa</span>
+        <section aria-labelledby="triage-heading">
+          <div class="section-header">
+            <h2 class="section-title" id="triage-heading">Triagem — Pacientes que precisam de atenção</h2>
+            <span class="tag tag-coral" id="physio-triage-count">Alertas</span>
           </div>
           <div id="physio-attention"></div>
-        </div>
+        </section>
 
-        <button class="btn btn-secondary" onclick="show('s-physio-list')">
-          Ver todos os 5 pacientes cadastrados &rarr;
+        <button type="button" class="btn btn-secondary" id="physio-view-all-btn" data-nav="s-physio-list">
+          Ver todos os pacientes cadastrados →
         </button>
-
       </div>
     </section>
 
-    <!-- 10. LISTA DE PACIENTES (FISIOTERAPEUTA) -->
+    <!-- 9. LISTA DE PACIENTES (FISIOTERAPEUTA) -->
     <section class="screen" id="s-physio-list">
       <div class="container-constrained">
         <div class="topbar">
-          <button class="backbtn" aria-label="Voltar" onclick="show('s-physio-dash')">&larr;</button>
-          <div style="flex:1;">
-            <h2 style="font-size:20px;">Diretório de Pacientes</h2>
-            <p style="font-size:12.5px; color:var(--text-muted);">Acompanhamento da evolução clínica e adesão aos treinos.</p>
+          <button type="button" class="backbtn" aria-label="Voltar ao painel" data-nav="s-physio-dash" data-icon="arrowLeft"></button>
+          <div>
+            <h1 class="page-title-sm">Pacientes</h1>
+            <p class="page-subtitle">Selecione um paciente para acompanhar a evolução e ajustar a prescrição.</p>
           </div>
         </div>
 
-        <div id="physio-list"></div>
+        <div id="physio-list" class="stack-sm"></div>
       </div>
     </section>
 
-    <!-- 11. DETALHES DO PACIENTE (FISIOTERAPEUTA) -->
+    <!-- 10. DETALHES DO PACIENTE (FISIOTERAPEUTA) -->
     <section class="screen" id="s-physio-patient">
       <div class="container-constrained">
         <div class="topbar">
-          <button class="backbtn" aria-label="Voltar aos pacientes" onclick="show('s-physio-list')">&larr;</button>
+          <button type="button" class="backbtn" aria-label="Voltar" data-action="physio-patient-back" data-icon="arrowLeft"></button>
           <div>
-            <div class="eyebrow" id="pp-condition">Condição</div>
-            <h2 style="font-size:20px;" id="pp-name">Maria Silva</h2>
+            <p class="eyebrow" id="pp-condition">Condição</p>
+            <h1 class="page-title-sm" id="pp-name">Maria Silva</h1>
           </div>
         </div>
 
         <div class="grid-3">
-          <div class="stat-widget" style="padding:14px; text-align:center;">
+          <div class="stat-widget stat-center">
             <div class="stat-widget-lbl">Sessões</div>
-            <div class="stat-widget-num" id="pp-sessions">8</div>
+            <div class="stat-widget-num" id="pp-sessions">0</div>
           </div>
-          <div class="stat-widget" style="padding:14px; text-align:center;">
+          <div class="stat-widget stat-center">
             <div class="stat-widget-lbl">Concluídos</div>
-            <div class="stat-widget-num" id="pp-completed">24</div>
+            <div class="stat-widget-num" id="pp-completed">0</div>
           </div>
-          <div class="stat-widget" style="padding:14px; text-align:center;">
-            <div class="stat-widget-lbl">Aderência</div>
-            <div class="stat-widget-num" style="color:var(--primary);" id="pp-evolution">86%</div>
+          <div class="stat-widget stat-center">
+            <div class="stat-widget-lbl">Semana atual</div>
+            <div class="stat-widget-num stat-primary" id="pp-evolution">0%</div>
           </div>
         </div>
 
-        <div class="card" style="padding:14px 18px; font-size:13px;">
-          <b style="color:var(--text-main);">Última sessão:</b> <span id="pp-lastsession">hoje &middot; Agachamento</span>
+        <div class="card card-compact">
+          <p class="text-body"><strong>Último registro:</strong> <span id="pp-lastsession">—</span></p>
         </div>
 
-        <!-- Exercícios Prescritos -->
         <div class="card">
-          <h3 style="font-size:15px; margin-bottom:12px;">Exercícios Prescritos na Conduta</h3>
+          <div class="section-header">
+            <h2 class="card-title">Exercícios prescritos</h2>
+          </div>
           <div id="pp-exlist"></div>
         </div>
 
-        <!-- Insight da IA -->
-        <div class="card" style="border-left:4px solid var(--primary); background:var(--primary-light);">
-          <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
-            <span style="font-size:16px;">💡</span>
-            <p style="font-weight:700; font-size:13px; color:var(--primary-800);">Insight da IA</p>
+        <div class="goal-strip">
+          <span class="icon-md icon-primary" data-icon="info"></span>
+          <div>
+            <h2 class="strip-title">Resumo de acompanhamento</h2>
+            <p class="strip-text" id="pp-insight">—</p>
           </div>
-          <p style="font-size:13px; color:var(--text-secondary); line-height:1.6;" id="pp-insight">&mdash;</p>
         </div>
 
-        <!-- Bloco de Observações Clínicas do Fisioterapeuta -->
         <div class="card">
-          <h3 style="font-size:15px; margin-bottom:10px;">Observações e Ajustes Clínicos</h3>
+          <h2 class="card-title">Observações clínicas</h2>
           <div class="field">
+            <label for="pp-obs">Orientações e ajustes de conduta</label>
             <textarea id="pp-obs" placeholder="Registre orientações, modulação de cargas ou observações da evolução..."></textarea>
           </div>
-          <button class="btn btn-primary" onclick="savePhysioObservation()">Salvar orientação clínica</button>
+          <button type="button" class="btn btn-primary" data-action="save-physio-obs">Salvar observação clínica</button>
         </div>
-
       </div>
     </section>
 
-
-    <!-- 11B. EVOLUÇÃO CLÍNICA GERAL (FISIOTERAPEUTA) -->
+    <!-- 11. EVOLUÇÃO CLÍNICA GERAL (FISIOTERAPEUTA) -->
     <section class="screen" id="s-physio-evolucao">
       <div class="container-constrained">
         <div class="topbar">
           <div>
-            <div class="eyebrow">ACOMPANHAMENTO CLÍNICO</div>
-            <h2 style="font-size:22px;">Evolução Geral dos Pacientes</h2>
+            <p class="eyebrow">Visão geral</p>
+            <h1 class="page-title-sm">Evolução dos pacientes</h1>
           </div>
         </div>
 
         <div class="grid-3">
           <div class="stat-widget">
             <div class="stat-widget-header">
-              <span class="stat-widget-lbl">Adesão Média Semanal</span>
+              <span class="stat-widget-lbl">Adesão média semanal</span>
+              <span class="stat-widget-icon" data-icon="chart"></span>
             </div>
             <div class="stat-widget-num" id="phev-adherence">0%</div>
           </div>
           <div class="stat-widget">
             <div class="stat-widget-header">
-              <span class="stat-widget-lbl">Dor Média Relatada</span>
+              <span class="stat-widget-lbl">Dor média recente</span>
+              <span class="stat-widget-icon" data-icon="alert"></span>
             </div>
-            <div class="stat-widget-num" id="phev-pain">0/10</div>
+            <div class="stat-widget-num" id="phev-pain">—</div>
           </div>
           <div class="stat-widget">
             <div class="stat-widget-header">
-              <span class="stat-widget-lbl">Sessões Registradas</span>
+              <span class="stat-widget-lbl">Sessões registradas</span>
+              <span class="stat-widget-icon" data-icon="calendar"></span>
             </div>
             <div class="stat-widget-num" id="phev-sessions">0</div>
           </div>
         </div>
 
         <div class="card">
-          <h3 style="font-size:15px; margin-bottom:4px;">Adesão Consolidada (Últimas 4 Semanas)</h3>
-          <p class="footnote">Média semanal de conclusão entre todos os pacientes ativos.</p>
+          <h2 class="card-title">Adesão consolidada (4 semanas)</h2>
+          <p class="footnote">Média semanal de conclusão entre todos os pacientes acompanhados.</p>
           <div class="barwrap" id="phev-bars"></div>
         </div>
 
         <div class="card">
-          <h3 style="font-size:15px; margin-bottom:12px;">Resumo por Paciente</h3>
+          <h2 class="card-title">Resumo por paciente</h2>
           <div id="phev-patients"></div>
         </div>
       </div>
     </section>
 
-    <!-- 11C. PERFIL DO FISIOTERAPEUTA -->
+    <!-- 12. PERFIL DO FISIOTERAPEUTA -->
     <section class="screen" id="s-physio-perfil">
-      <div class="container-constrained" style="max-width:720px;">
+      <div class="container-medium">
         <div class="topbar">
-          <h2 style="font-size:22px;">Perfil Profissional</h2>
+          <h1 class="page-title-sm">Perfil profissional</h1>
         </div>
 
-        <div class="card" style="display:flex; align-items:center; gap:16px; padding:20px;">
-          <div class="sidebar-user-avatar" style="width:56px; height:56px; font-size:20px;" id="phperfil-avatar">AR</div>
+        <div class="card profile-id-card">
+          <div class="avatar-circle avatar-lg" id="phperfil-avatar" aria-hidden="true">AR</div>
           <div>
-            <h2 style="font-size:18px;" id="phperfil-nome">Dra. Ana Ribeiro</h2>
-            <span class="tag tag-teal" style="margin-top:4px;" id="phperfil-role">Fisioterapeuta · CREFITO-3 (demo)</span>
+            <h2 class="card-title-lg" id="phperfil-nome">Dra. Ana Ribeiro</h2>
+            <span class="tag tag-teal">Fisioterapeuta · Conta demonstração</span>
           </div>
         </div>
 
         <div class="card">
-          <h3 style="font-size:14px; margin-bottom:4px;">Preferências de Aparência</h3>
-          <p class="footnote" style="margin-bottom:12px;">Alterne entre o modo claro e o modo escuro conforme o ambiente.</p>
-          <button class="btn btn-secondary btn-sm" style="width:auto;" onclick="toggleTheme()">Alternar tema claro / escuro</button>
+          <h2 class="card-title">Aparência</h2>
+          <p class="footnote block-space">Alterne entre o tema claro e o tema escuro para melhor conforto visual.</p>
+          <button type="button" class="btn btn-secondary btn-auto" data-action="toggle-theme">
+            <span class="icon-sm" data-icon="moon"></span>
+            <span data-theme-label>Tema escuro</span>
+          </button>
         </div>
 
         <div class="card">
-          <h3 style="font-size:14px; margin-bottom:4px;">Gerenciamento de Dados Locais (JSON)</h3>
-          <p class="footnote" style="margin-bottom:12px;">Os registros deste protótipo ficam salvos apenas no navegador atual.</p>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="btn btn-secondary btn-sm" style="width:auto;" onclick="exportDatabaseJSON()">Baixar backup (.json)</button>
-            <button class="btn btn-ghost btn-sm" style="width:auto; color:var(--danger);" onclick="resetDemoDatabase()">Restaurar dados de fábrica</button>
+          <h2 class="card-title">Dados locais (JSON)</h2>
+          <p class="footnote block-space">Neste protótipo, os registros ficam gravados localmente no seu navegador.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-auto" data-action="export-json">
+              <span class="icon-sm" data-icon="download"></span>
+              <span>Baixar backup (.json)</span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-danger btn-auto" data-action="reset-demo">Restaurar dados iniciais</button>
           </div>
         </div>
 
-        <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
-          <button class="btn btn-secondary" onclick="show('s-sobre')">Sobre o Fisio em Casa</button>
-          <button class="btn btn-secondary" style="color:var(--danger);" onclick="doLogout()">Sair da conta</button>
+        <div class="stack-sm">
+          <button type="button" class="btn btn-secondary" data-nav="s-sobre">Sobre o Fisio em Casa</button>
+          <button type="button" class="btn btn-secondary btn-danger" data-action="logout">Sair da conta</button>
         </div>
       </div>
     </section>
 
-    <!-- 12. PERFIL DO PACIENTE (SEÇÃO 3.B) -->
+    <!-- 13. PERFIL DO PACIENTE -->
     <section class="screen" id="s-perfil">
-      <div class="container-constrained" style="max-width:720px;">
+      <div class="container-medium">
         <div class="topbar">
-          <h2 style="font-size:22px;">Perfil do Paciente</h2>
+          <h1 class="page-title-sm">Meu perfil</h1>
         </div>
 
-        <!-- Identificação do Paciente -->
-        <div class="card" style="display:flex; align-items:center; gap:16px; padding:20px;">
-          <div class="sidebar-user-avatar" style="width:56px; height:56px; font-size:20px;" id="perfil-avatar">MS</div>
+        <div class="card profile-id-card">
+          <div class="avatar-circle avatar-lg" id="perfil-avatar" aria-hidden="true">MS</div>
           <div>
-            <h2 style="font-size:18px;" id="perfil-nome">Maria Silva</h2>
-            <span class="tag tag-teal" style="margin-top:4px;" id="perfil-tipo">Paciente · Gonartrose</span>
+            <h2 class="card-title-lg" id="perfil-nome">Maria Silva</h2>
+            <span class="tag tag-teal" id="perfil-tipo">Paciente · Gonartrose</span>
           </div>
         </div>
 
-        <!-- Objetivo Terapêutico -->
-        <div class="card" style="border-left:4px solid var(--primary);">
-          <p style="font-weight:700; font-size:13px; color:var(--primary-700); margin-bottom:4px;">🎯 Objetivo Terapêutico Individualizado</p>
-          <p style="font-size:13px; color:var(--text-secondary); line-height:1.6;" id="perfil-objetivo">
-            Melhorar a mobilidade, reduzir o quadro álgico e fortalecer a musculatura estabilizadora.
-          </p>
+        <div class="goal-strip">
+          <span class="icon-md icon-primary" data-icon="target"></span>
+          <div>
+            <h2 class="strip-title">Objetivo do tratamento</h2>
+            <p class="strip-text" id="perfil-objetivo">—</p>
+          </div>
         </div>
 
-        <!-- Orientações Gerais -->
         <div class="card">
-          <p style="font-weight:700; font-size:13px; color:var(--text-main); margin-bottom:4px;">📋 Recomendações do Fisioterapeuta</p>
-          <p style="font-size:13px; color:var(--text-secondary); line-height:1.6;" id="perfil-orientacoes">
-            Evitar impacto repetitivo em superfícies rígidas e respeitar os limites de conforto.
-          </p>
+          <h2 class="card-title">Orientações do fisioterapeuta</h2>
+          <p class="text-body" id="perfil-orientacoes">—</p>
         </div>
 
-        <!-- Lista de Exercícios Prescritos -->
         <div class="card">
-          <h3 style="font-size:15px; margin-bottom:12px;">Exercícios Vinculados à Condição</h3>
+          <h2 class="card-title">Exercícios prescritos</h2>
           <div id="perfil-exlist"></div>
         </div>
 
-        <!-- Seletor Rápido de Pacientes -->
         <div class="card">
-          <h3 style="font-size:14px; margin-bottom:4px;">Alternar Paciente de Demonstração</h3>
-          <p class="footnote" style="margin-bottom:10px;">Experimente a rotina clínica de cada um dos 5 perfis:</p>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;" id="perfil-patient-chips"></div>
+          <h2 class="card-title">Trocar paciente de demonstração</h2>
+          <p class="footnote block-space">Experimente a rotina de cada um dos 5 perfis:</p>
+          <div class="chip-wrap" id="perfil-patient-chips"></div>
         </div>
 
-        <!-- Persistência e Backup (JSON) -->
         <div class="card">
-          <h3 style="font-size:14px; margin-bottom:4px;">Gerenciamento de Dados Locais (JSON)</h3>
-          <p class="footnote" style="margin-bottom:12px;">Armazenamento offline gravado no navegador com suporte a backup.</p>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="btn btn-secondary btn-sm" onclick="exportDatabaseJSON()">Baixar backup (.json)</button>
-            <button class="btn btn-ghost btn-sm" style="color:var(--danger);" onclick="resetDemoDatabase()">Restaurar dados de fábrica</button>
+          <h2 class="card-title">Aparência e dados locais</h2>
+          <p class="footnote block-space">Ajuste o tema visual ou salve um backup local em JSON.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-auto" data-action="toggle-theme">
+              <span class="icon-sm" data-icon="moon"></span>
+              <span data-theme-label>Tema escuro</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-auto" data-action="export-json">
+              <span class="icon-sm" data-icon="download"></span>
+              <span>Baixar backup (.json)</span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-danger btn-auto" data-action="reset-demo">Restaurar dados iniciais</button>
           </div>
         </div>
 
-        <!-- Sobre & Sair -->
-        <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
-          <button class="btn btn-secondary" onclick="show('s-sobre')">Sobre o Fisio em Casa</button>
-          <button class="btn btn-secondary" style="color:var(--danger);" onclick="doLogout()">Sair da conta</button>
+        <div class="stack-sm">
+          <button type="button" class="btn btn-secondary" data-nav="s-sobre">Sobre o Fisio em Casa</button>
+          <button type="button" class="btn btn-secondary btn-danger" data-action="logout">Sair da conta</button>
         </div>
-
       </div>
     </section>
 
-    <!-- 13. SOBRE A PLATAFORMA -->
+    <!-- 14. SOBRE A PLATAFORMA -->
     <section class="screen" id="s-sobre">
-      <div class="container-constrained" style="max-width:680px;">
+      <div class="container-medium">
         <div class="topbar">
-          <button class="backbtn" aria-label="Voltar ao perfil" onclick="sobreBack()">&larr;</button>
-          <h2 style="font-size:20px;">Sobre o Fisio em Casa</h2>
+          <button type="button" class="backbtn" aria-label="Voltar ao perfil" data-action="sobre-back" data-icon="arrowLeft"></button>
+          <h1 class="page-title-sm">Sobre o Fisio em Casa</h1>
         </div>
 
         <div class="card">
-          <h3 style="font-size:16px; margin-bottom:8px; color:var(--primary-700);">Missão do Projeto</h3>
-          <p style="font-size:13.5px; line-height:1.75; color:var(--text-secondary);">
-            O <b>Fisio em Casa</b> é uma plataforma digital de apoio à realização de exercícios terapêuticos domiciliares. O fluxo conecta o fisioterapeuta — que prescreve e ajusta a rotina — ao paciente, que executa os exercícios em casa com passo a passo claro e registra sua autoavaliação.
+          <h2 class="card-title">Missão do projeto</h2>
+          <p class="text-body">
+            O <strong>Fisio em Casa</strong> apoia a continuidade dos exercícios fisioterapêuticos no domicílio para adultos e idosos. O fluxo central conecta o fisioterapeuta — que prescreve e ajusta os exercícios — ao paciente, que segue o passo a passo e registra como se sentiu em cada treino.
           </p>
         </div>
 
         <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-            <h3 style="font-size:15px; color:var(--text-main);">Proposta Futura (Conceito): Visão Computacional &amp; Controle Motor</h3>
+          <div class="section-header">
+            <h2 class="card-title">Proposta futura (conceito): Visão computacional e controle motor</h2>
             <span class="tag tag-neutral">Conceito futuro</span>
           </div>
-          <p style="font-size:13px; line-height:1.65; color:var(--text-secondary); margin-bottom:10px;">
-            <b>Importante:</b> A versão atual <b>não utiliza câmera nem inteligência artificial</b> para avaliar movimentos. Como evolução futura de pesquisa, o projeto estuda a integração com <b>Google MediaPipe Pose Landmarker</b> (estimativa de 33 pontos anatômicos) para oferecer biofeedback extrínseco em tempo real como apoio ao fisioterapeuta.
+          <p class="text-body block-space">
+            <strong>Importante:</strong> a versão atual <strong>não utiliza câmera nem inteligência artificial</strong> para analisar movimentos. Como proposta futura de pesquisa, o grupo estuda o uso do <strong>Google MediaPipe Pose Landmarker</strong> (rastreamento de pontos corporais) como apoio visual ao paciente, sempre subordinado à prescrição do fisioterapeuta.
           </p>
-          <p style="font-size:13px; line-height:1.65; color:var(--text-secondary);">
-            <b>Ciclo de Controle Motor em Alça Fechada (Schmidt &amp; Wrisberg):</b> Execução do paciente → Análise do padrão de movimento → Feedback extrínseco (Conhecimento de Performance e de Resultados) → Ajuste sensório-motor (feedforward) → Nova execução mais segura.
+          <p class="text-body">
+            <strong>Ciclo de Controle Motor em Alça Fechada (Schmidt &amp; Wrisberg):</strong> Execução do paciente → Análise do movimento → Feedback extrínseco (Conhecimento de Performance e de Resultados) → Ajuste sensório-motor (feedforward) → Nova execução mais segura.
           </p>
         </div>
 
         <div class="card">
-          <h3 style="font-size:15px; margin-bottom:6px; color:var(--text-main);">Privacidade e Armazenamento Local</h3>
-          <p style="font-size:13px; line-height:1.65; color:var(--text-secondary);">
-            Este é um protótipo acadêmico com armazenamento local simulado no navegador (<code>localStorage</code>). Nenhum dado clínico, e-mail ou senha é enviado a servidores externos. Em um produto real de saúde, o sistema exigiria autenticação criptografada em servidor seguro e conformidade completa com a LGPD.
+          <h2 class="card-title">Privacidade e armazenamento local</h2>
+          <p class="text-body">
+            Este protótipo acadêmico salva as informações apenas no navegador atual (<code>localStorage</code>), sem envio para servidores externos. Em um produto comercial de saúde, seriam aplicados autenticação segura em servidor, criptografia e adequação integral à LGPD.
           </p>
         </div>
 
-        <div class="card" style="background:var(--warning-light); border-color:var(--warning-border);">
-          <h3 style="font-size:14px; color:var(--warning-text); margin-bottom:4px;">Aviso Ético e Clínico</h3>
-          <p style="font-size:12.5px; color:var(--warning-text); line-height:1.6;">
-            Os exercícios apresentados possuem caráter educativo e devem ser prescritos e acompanhados por um fisioterapeuta. O aplicativo não diagnostica e não substitui a avaliação presencial profissional.
+        <div class="alert-box alert-warning">
+          <div class="alert-header">
+            <span class="icon-md" data-icon="alert"></span>
+            <h2 class="alert-title">Aviso ético e clínico</h2>
+          </div>
+          <p class="alert-text">
+            Os exercícios têm caráter educativo e dependem da avaliação, liberação e acompanhamento de um fisioterapeuta. O aplicativo não realiza diagnóstico e não substitui a consulta presencial.
           </p>
         </div>
 
-        <p class="footnote" style="text-align:center; margin-top:16px;">
-          Projeto Acadêmico &mdash; UC Movimento Humano &middot; Universidade São Judas Tadeu (USJT).
+        <p class="footnote footnote-center">
+          Projeto Acadêmico — UC Movimento Humano · Universidade São Judas Tadeu (USJT).
         </p>
       </div>
     </section>
 
-    <!-- BARRAS DE NAVEGAÇÃO MOBILE (< 992px) -->
-    <nav class="navbar" id="nav-patient" style="display:none;" aria-label="Navegação do paciente"></nav>
-    <nav class="navbar" id="nav-physio" style="display:none;" aria-label="Navegação do fisioterapeuta"></nav>
+    <!-- NAVEGAÇÃO MOBILE (< 992px) -->
+    <nav class="navbar" id="nav-patient" hidden aria-label="Navegação do paciente"></nav>
+    <nav class="navbar" id="nav-physio" hidden aria-label="Navegação do fisioterapeuta"></nav>
 
-  </div> <!-- /.app-content-wrapper -->
+  </div>
 
-  <!-- TOAST NOTIFICATION CONTAINER -->
-  <div id="app-toast"></div>
+  <!-- TOAST ACESSÍVEL -->
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-</div> <!-- /#app -->
+</div>
 
-<script src="js/app.js"></script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

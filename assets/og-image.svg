@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#FAF8F4"/>
+  <rect x="64" y="64" width="1072" height="502" rx="32" fill="#0F766E"/>
+  <circle cx="980" cy="180" r="180" fill="#134E4A" opacity="0.55"/>
+  <circle cx="1040" cy="480" r="140" fill="#E8775A" opacity="0.18"/>
+  <g transform="translate(130, 145)">
+    <rect width="88" height="88" rx="22" fill="#FAF8F4"/>
+    <path d="M20 43L44 23L68 43" stroke="#0F766E" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M28 40V64C28 66.2 29.8 68 32 68H56C58.2 68 60 66.2 60 64V40" stroke="#0F766E" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M36 57C36 50 40.5 45.5 46.5 45.5C50 45.5 52.2 47.4 53.2 50" stroke="#E8775A" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="46.5" cy="38" r="4" fill="#E8775A"/>
+  </g>
+  <text x="130" y="315" fill="#FAF8F4" font-family="Georgia, serif" font-size="68" font-weight="700">Fisio em Casa</text>
+  <text x="130" y="378" fill="#D5ECE7" font-family="sans-serif" font-size="30" font-weight="400">Exercícios fisioterapêuticos domiciliares com passo a passo claro,</text>
+  <text x="130" y="420" fill="#D5ECE7" font-family="sans-serif" font-size="30" font-weight="400">prescrição profissional e acompanhamento de evolução.</text>
+  <rect x="130" y="468" width="320" height="44" rx="22" fill="#E8775A"/>
+  <text x="290" y="497" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="20" font-weight="700">Movimento Humano · USJT</text>
+</svg>
