@@ -1,6 +1,6 @@
 /**
  * Biblioteca dos 20 exercícios fisioterapêuticos domiciliares
- * Contém instruções simples para o paciente e ficha biomecânica completa para profissionais.
+ * Contém instruções simples para o paciente, configuração da ilustração paramétrica SVG e ficha biomecânica completa.
  */
 
 export const REGION_LABELS = {
@@ -25,7 +25,6 @@ export const EXERCISES = [
     "durationMin": 3,
     "time": "~3 min",
     "isIsometric": true,
-    "visualType": "svg",
     "caption": "Perna estendida com toalha sob o joelho ↔ Pressão para baixo",
     "steps": [
       "Sente-se com as costas apoiadas e a perna estendida à frente sobre a cama ou tapete.",
@@ -47,7 +46,58 @@ export const EXERCISES = [
     "contraction": "Isométrica (tensão muscular contínua sem alteração no comprimento da fibra).",
     "lever": "3ª Classe em equilíbrio isométrico contra resistência da superfície.",
     "why": "Fundamental nas fases iniciais de gonartrose e pós-operatório imediato de LCA. Mantém o tônus da coxa sem gerar atrito na cartilagem articular.",
-    "svgId": "svg-isometria-quadriceps"
+    "illustration": {
+      "view": "side",
+      "viewReason": "Vista lateral mostra a perna estendida com a toalha sob o joelho.",
+      "props": [
+        "mat",
+        "towel_knee"
+      ],
+      "targetMuscle": "quadriceps",
+      "isometricHold": "Segure 6 s",
+      "phaseLabels": [
+        "Pressione contra a toalha",
+        "Mantenha a coxa firme",
+        "Relaxe devagar"
+      ],
+      "ariaDescription": "Pessoa sentada no colchonete com a perna esticada e toalha enrolada sob o joelho, contraindo a frente da coxa.",
+      "keyframes": [
+        {
+          "px": 152,
+          "py": 191,
+          "torso": -136,
+          "headTilt": 10,
+          "hipL": -3,
+          "kneeL": 2,
+          "footL": -75,
+          "hipR": -4,
+          "kneeR": 2,
+          "footR": -75,
+          "armL": 114,
+          "elbowL": 68,
+          "armR": 108,
+          "elbowR": 64,
+          "towelPress": 0
+        },
+        {
+          "px": 152,
+          "py": 191,
+          "torso": -136,
+          "headTilt": 10,
+          "hipL": -3,
+          "kneeL": 2,
+          "footL": -75,
+          "hipR": 0,
+          "kneeR": 0,
+          "footR": -94,
+          "armL": 114,
+          "elbowL": 68,
+          "armR": 108,
+          "elbowR": 64,
+          "towelPress": 3.5
+        }
+      ]
+    }
   },
   {
     "id": "slr",
@@ -62,7 +112,6 @@ export const EXERCISES = [
     "durationMin": 4,
     "time": "~4 min",
     "isIsometric": false,
-    "visualType": "gif",
     "caption": "Deitado ↔ Elevação com joelho estendido até 45°",
     "steps": [
       "Deite-se de costas em uma superfície firme, com uma perna flexionada e a outra esticada.",
@@ -84,7 +133,55 @@ export const EXERCISES = [
     "contraction": "Concêntrica no quadril com isometria contínua do quadríceps na extensão do joelho.",
     "lever": "3ª Classe (Interpotente) com braço de resistência longo, exigindo torque motor estável.",
     "why": "Padrão de ouro na reabilitação de LCA e artrose femoropatelar: estimula o quadríceps sem permitir o deslizamento patelar sob carga flexionada.",
-    "gif": "assets/gifs/slr.gif"
+    "illustration": {
+      "view": "side",
+      "viewReason": "Vista lateral evidencia o joelho esticado subindo até 45° sem tirar a lombar do colchonete.",
+      "props": [
+        "mat"
+      ],
+      "targetMuscle": "quadriceps",
+      "phaseLabels": [
+        "Eleve a perna reta",
+        "Segure no alto",
+        "Desça devagar",
+        "Respire e prepare"
+      ],
+      "ariaDescription": "Pessoa deitada de costas no colchonete com uma perna dobrada e a outra subindo esticada até 45 graus.",
+      "keyframes": [
+        {
+          "px": 162,
+          "py": 192,
+          "torso": 180,
+          "headTilt": 0,
+          "hipL": -44,
+          "kneeL": 54,
+          "footL": 0,
+          "hipR": 0,
+          "kneeR": 0,
+          "footR": -88,
+          "armL": 8,
+          "elbowL": 4,
+          "armR": 8,
+          "elbowR": 4
+        },
+        {
+          "px": 162,
+          "py": 192,
+          "torso": 180,
+          "headTilt": 0,
+          "hipL": -44,
+          "kneeL": 54,
+          "footL": 0,
+          "hipR": -43,
+          "kneeR": -43,
+          "footR": -131,
+          "armL": 8,
+          "elbowL": 4,
+          "armR": 8,
+          "elbowR": 4
+        }
+      ]
+    }
   },
   {
     "id": "sentar_levantar",
@@ -99,7 +196,6 @@ export const EXERCISES = [
     "durationMin": 4,
     "time": "~4 min",
     "isIsometric": false,
-    "visualType": "gif",
     "caption": "Posição sentada com tronco ereto ↔ Extensão completa em pé",
     "steps": [
       "Sente-se no terço anterior de uma cadeira firme e estável, com pés apoiados na largura dos quadris.",
@@ -121,7 +217,71 @@ export const EXERCISES = [
     "contraction": "Concêntrica na subida (vencendo a gravidade); Excêntrica na descida controlada.",
     "lever": "3ª Classe (Interpotente) — Potência muscular aplicada entre o fulcro e a carga corporal.",
     "why": "Exercício de transferência funcional primordial em gonartrose e geriatria. Promove força de quadríceps com segurança contra quedas.",
-    "gif": "assets/gifs/agachamento.gif"
+    "illustration": {
+      "view": "side",
+      "viewReason": "Vista lateral mostra a inclinação do tronco à frente ao levantar da cadeira.",
+      "props": [
+        "chair"
+      ],
+      "targetMuscle": "quadriceps",
+      "phaseLabels": [
+        "Levante com firmeza",
+        "Fique ereto",
+        "Sente devagar",
+        "Apoie na cadeira"
+      ],
+      "ariaDescription": "Pessoa levantando e sentando devagar em uma cadeira comum de casa.",
+      "keyframes": [
+        {
+          "px": 134,
+          "py": 156,
+          "torso": -88,
+          "headTilt": 2,
+          "hipL": 11,
+          "kneeL": 88,
+          "footL": 0,
+          "hipR": 11,
+          "kneeR": 88,
+          "footR": 0,
+          "armL": 62,
+          "elbowL": 16,
+          "armR": 58,
+          "elbowR": 14
+        },
+        {
+          "px": 154,
+          "py": 140,
+          "torso": -64,
+          "headTilt": -14,
+          "hipL": 42,
+          "kneeL": 94,
+          "footL": 0,
+          "hipR": 42,
+          "kneeR": 94,
+          "footR": 0,
+          "armL": 36,
+          "elbowL": 10,
+          "armR": 32,
+          "elbowR": 8
+        },
+        {
+          "px": 176,
+          "py": 122,
+          "torso": -90,
+          "headTilt": 0,
+          "hipL": 90,
+          "kneeL": 90,
+          "footL": 0,
+          "hipR": 90,
+          "kneeR": 90,
+          "footR": 0,
+          "armL": 90,
+          "elbowL": 86,
+          "armR": 88,
+          "elbowR": 84
+        }
+      ]
+    }
   },
   {
     "id": "ponte",
@@ -136,7 +296,6 @@ export const EXERCISES = [
     "durationMin": 4,
     "time": "~4 min",
     "isIsometric": false,
-    "visualType": "gif",
     "caption": "Pelve no solo ↔ Elevação alinhada com joelhos e ombros",
     "steps": [
       "Deite-se de barriga para cima com os joelhos flexionados a 90° e os pés bem apoiados no solo.",
@@ -158,7 +317,55 @@ export const EXERCISES = [
     "contraction": "Concêntrica na elevação; Isométrica no pico; Excêntrica no retorno lento.",
     "lever": "3ª Classe com apoio escápulo-torácico e pés, elevando a massa pélvica.",
     "why": "Indispensável na lombalgia crônica, artrose de joelho e pós-op de LCA: ativa os glúteos sem compressão anterior no joelho ou hiperlordose lombar.",
-    "gif": "assets/gifs/ponte.gif"
+    "illustration": {
+      "view": "side",
+      "viewReason": "Vista lateral mostra a elevação do quadril até alinhar ombros, pelve e joelhos.",
+      "props": [
+        "mat"
+      ],
+      "targetMuscle": "glutes",
+      "phaseLabels": [
+        "Eleve o quadril",
+        "Contraia os glúteos",
+        "Desça vértebra por vértebra",
+        "Apoie e respire"
+      ],
+      "ariaDescription": "Pessoa deitada de costas no colchonete com joelhos dobrados elevando o quadril em ponte.",
+      "keyframes": [
+        {
+          "px": 162,
+          "py": 192,
+          "torso": 180,
+          "headTilt": 0,
+          "hipL": -42,
+          "kneeL": 52,
+          "footL": 0,
+          "hipR": -42,
+          "kneeR": 52,
+          "footR": 0,
+          "armL": 8,
+          "elbowL": 4,
+          "armR": 8,
+          "elbowR": 4
+        },
+        {
+          "px": 164,
+          "py": 162,
+          "torso": 148,
+          "headTilt": 26,
+          "hipL": 2,
+          "kneeL": 74,
+          "footL": 0,
+          "hipR": 2,
+          "kneeR": 74,
+          "footR": 0,
+          "armL": 8,
+          "elbowL": 4,
+          "armR": 8,
+          "elbowR": 4
+        }
+      ]
+    }
   },
   {
     "id": "joelho_extensao",
@@ -173,7 +380,6 @@ export const EXERCISES = [
     "durationMin": 3,
     "time": "~3 min",
     "isIsometric": false,
-    "visualType": "gif",
     "caption": "Joelho a 90° sentado ↔ Extensão controlada",
     "steps": [
       "Sente-se com as costas apoiadas na cadeira e os pés apoiados no chão.",
@@ -194,7 +400,55 @@ export const EXERCISES = [
     "contraction": "Concêntrica na subida; Isométrica no topo; Excêntrica na descida resistindo à gravidade.",
     "lever": "3ª Classe (Interpotente) com fulcro no joelho e resistência distal da perna.",
     "why": "Permite isolamento do quadríceps com controle milimétrico de amplitude, fundamental na artrose e no ganho de extensão pós-LCA.",
-    "gif": "assets/gifs/joelho.gif"
+    "illustration": {
+      "view": "side",
+      "viewReason": "Vista lateral mostra o joelho esticando completamente sentado na cadeira comum.",
+      "props": [
+        "chair"
+      ],
+      "targetMuscle": "quadriceps",
+      "phaseLabels": [
+        "Estique a perna",
+        "Segure esticado",
+        "Dobre devagar",
+        "Relaxe no chão"
+      ],
+      "ariaDescription": "Pessoa sentada em uma cadeira doméstica esticando um joelho para frente até alinhar a perna.",
+      "keyframes": [
+        {
+          "px": 134,
+          "py": 156,
+          "torso": -90,
+          "headTilt": 0,
+          "hipL": 11,
+          "kneeL": 88,
+          "footL": 0,
+          "hipR": 11,
+          "kneeR": 88,
+          "footR": 0,
+          "armL": 78,
+          "elbowL": 22,
+          "armR": 74,
+          "elbowR": 20
+        },
+        {
+          "px": 134,
+          "py": 156,
+          "torso": -90,
+          "headTilt": 0,
+          "hipL": 11,
+          "kneeL": 88,
+          "footL": 0,
+          "hipR": 4,
+          "kneeR": 2,
+          "footR": -88,
+          "armL": 78,
+          "elbowL": 22,
+          "armR": 74,
+          "elbowR": 20
+        }
+      ]
+    }
   },
   {
     "id": "bird_dog",
@@ -209,7 +463,6 @@ export const EXERCISES = [
     "durationMin": 4,
     "time": "~4 min",
     "isIsometric": false,
-    "visualType": "svg",
     "caption": "Quatro apoios ↔ Extensão simultânea de braço e perna opostos",
     "steps": [
       "Fique em quatro apoios, com as mãos sob os ombros e os joelhos sob os quadris.",
@@ -231,7 +484,55 @@ export const EXERCISES = [
     "contraction": "Isométrica no tronco com dinâmica nas extremidades.",
     "lever": "Sistema composto de alavancas com base de apoio reduzida em dois pontos diagonais.",
     "why": "Exercício de padrão ouro de McGill para coluna: gera alto recrutamento muscular dos estabilizadores com compressão axial mínima nos discos intervertebrais.",
-    "svgId": "svg-bird-dog"
+    "illustration": {
+      "view": "side",
+      "viewReason": "Vista lateral evidencia a coluna neutra enquanto braço e perna opostos se estendem.",
+      "props": [
+        "mat"
+      ],
+      "targetMuscle": "core",
+      "phaseLabels": [
+        "Estenda braço e perna opostos",
+        "Mantenha o tronco firme",
+        "Volte ao apoio",
+        "Troque o lado"
+      ],
+      "ariaDescription": "Pessoa em quatro apoios no colchonete estendendo um braço para frente e a perna oposta para trás.",
+      "keyframes": [
+        {
+          "px": 130,
+          "py": 147,
+          "torso": 0,
+          "headTilt": -6,
+          "hipL": 94,
+          "kneeL": 168,
+          "footL": 176,
+          "hipR": 90,
+          "kneeR": 168,
+          "footR": 176,
+          "armL": 92,
+          "elbowL": 90,
+          "armR": 88,
+          "elbowR": 90
+        },
+        {
+          "px": 130,
+          "py": 147,
+          "torso": 0,
+          "headTilt": -6,
+          "hipL": 176,
+          "kneeL": 178,
+          "footL": 100,
+          "hipR": 90,
+          "kneeR": 168,
+          "footR": 176,
+          "armL": 92,
+          "elbowL": 90,
+          "armR": -4,
+          "elbowR": -4
+        }
+      ]
+    }
   },
   {
     "id": "gato_vaca",
@@ -246,7 +547,6 @@ export const EXERCISES = [
     "durationMin": 3,
     "time": "~3 min",
     "isIsometric": false,
-    "visualType": "svg",
     "caption": "Flexão global da coluna (gato) ↔ Extensão suave controlada (vaca)",
     "steps": [
       "Posicione-se em quatro apoios com pulsos abaixo dos ombros e joelhos abaixo dos quadris.",
@@ -267,7 +567,57 @@ export const EXERCISES = [
     "contraction": "Alternância dinâmica entre contração excêntrica e concêntrica suave.",
     "lever": "Cadeia intersegmentar de alavancas da coluna vertebral.",
     "why": "Restaura o ritmo lombo-pélvico e estimula mecanorreceptores discais sem carga axial pesada, reduzindo a dor crônica por hipomobilidade.",
-    "svgId": "svg-gato-vaca"
+    "illustration": {
+      "view": "side",
+      "viewReason": "Vista lateral mostra a flexão e a extensão suave de toda a coluna vertebral.",
+      "props": [
+        "mat"
+      ],
+      "targetMuscle": "spine",
+      "phaseLabels": [
+        "Arredonde as costas (Gato)",
+        "Mantenha respirando",
+        "Relaxe e olhe à frente (Vaca)",
+        "Respire devagar"
+      ],
+      "ariaDescription": "Pessoa em quatro apoios no colchonete alternando entre arredondar e estender suavemente as costas.",
+      "keyframes": [
+        {
+          "px": 130,
+          "py": 147,
+          "torso": 0,
+          "spineCurve": 14,
+          "headTilt": -18,
+          "hipL": 94,
+          "kneeL": 168,
+          "footL": 176,
+          "hipR": 90,
+          "kneeR": 168,
+          "footR": 176,
+          "armL": 92,
+          "elbowL": 90,
+          "armR": 88,
+          "elbowR": 90
+        },
+        {
+          "px": 130,
+          "py": 147,
+          "torso": 0,
+          "spineCurve": -20,
+          "headTilt": 26,
+          "hipL": 94,
+          "kneeL": 168,
+          "footL": 176,
+          "hipR": 90,
+          "kneeR": 168,
+          "footR": 176,
+          "armL": 92,
+          "elbowL": 90,
+          "armR": 88,
+          "elbowR": 90
+        }
+      ]
+    }
   },
   {
     "id": "contracao_abdominal",
@@ -282,7 +632,6 @@ export const EXERCISES = [
     "durationMin": 3,
     "time": "~3 min",
     "isIsometric": true,
-    "visualType": "svg",
     "caption": "Deitado de costas ↔ Puxar o umbigo em direção à coluna",
     "steps": [
       "Deite-se de costas com joelhos dobrados e pés apoiados no chão.",
@@ -304,7 +653,57 @@ export const EXERCISES = [
     "contraction": "Isométrica sustentada dos músculos estabilizadores profundos.",
     "lever": "Sistema hidrostático tóraco-lombar de contenção de cargas espinhais.",
     "why": "O transverso abdominal cria uma cinta de contenção que reduz em até 40% a sobrecarga nos discos lombares, sendo a base do tratamento da lombalgia.",
-    "svgId": "svg-contracao-abdominal"
+    "illustration": {
+      "view": "side",
+      "viewReason": "Vista lateral mostra a postura deitada com joelhos dobrados e ativação suave do abdômen.",
+      "props": [
+        "mat"
+      ],
+      "targetMuscle": "core",
+      "isometricHold": "Segure 8 s",
+      "phaseLabels": [
+        "Recolha suavemente o umbigo",
+        "Respire sem prender o ar",
+        "Relaxe o abdômen"
+      ],
+      "ariaDescription": "Pessoa deitada no colchonete com joelhos dobrados e mãos sobre a barriga ativando o abdômen profundo.",
+      "keyframes": [
+        {
+          "px": 162,
+          "py": 192,
+          "torso": 180,
+          "spineCurve": -4,
+          "headTilt": 0,
+          "hipL": -42,
+          "kneeL": 52,
+          "footL": 0,
+          "hipR": -42,
+          "kneeR": 52,
+          "footR": 0,
+          "armL": 18,
+          "elbowL": -18,
+          "armR": 20,
+          "elbowR": -16
+        },
+        {
+          "px": 162,
+          "py": 192,
+          "torso": 180,
+          "spineCurve": 5,
+          "headTilt": 0,
+          "hipL": -42,
+          "kneeL": 52,
+          "footL": 0,
+          "hipR": -42,
+          "kneeR": 52,
+          "footR": 0,
+          "armL": 18,
+          "elbowL": -12,
+          "armR": 20,
+          "elbowR": -10
+        }
+      ]
+    }
   },
   {
     "id": "mobilidade_pelvica",
@@ -319,7 +718,6 @@ export const EXERCISES = [
     "durationMin": 3,
     "time": "~3 min",
     "isIsometric": false,
-    "visualType": "svg",
     "caption": "Achatamento lombar (retroversão) ↔ Curvatura suave (antiversão)",
     "steps": [
       "Deite-se de barriga para cima com os joelhos dobrados e os pés apoiados no chão.",
@@ -340,7 +738,57 @@ export const EXERCISES = [
     "contraction": "Dinâmica isotônica suave de baixa carga.",
     "lever": "1ª Classe funcional (gangorra pélvica sobre as cabeças femorais).",
     "why": "Alivia a pressão nos forames intervertebrais, desativa espasmos reflexos paravertebrais e melhora o controle proprioceptivo postural.",
-    "svgId": "svg-mobilidade-pelvica"
+    "illustration": {
+      "view": "side",
+      "viewReason": "Vista lateral evidencia a báscula suave do quadril aproximando e afastando a lombar do colchonete.",
+      "props": [
+        "mat"
+      ],
+      "targetMuscle": "core",
+      "phaseLabels": [
+        "Encoste a lombar no chão",
+        "Segure suave",
+        "Volte à curva natural",
+        "Relaxe o quadril"
+      ],
+      "ariaDescription": "Pessoa deitada no colchonete com joelhos dobrados fazendo leve báscula pélvica.",
+      "keyframes": [
+        {
+          "px": 162,
+          "py": 192,
+          "torso": 180,
+          "spineCurve": -10,
+          "headTilt": 0,
+          "hipL": -42,
+          "kneeL": 52,
+          "footL": 0,
+          "hipR": -42,
+          "kneeR": 52,
+          "footR": 0,
+          "armL": 8,
+          "elbowL": 4,
+          "armR": 8,
+          "elbowR": 4
+        },
+        {
+          "px": 162,
+          "py": 188,
+          "torso": 176,
+          "spineCurve": 6,
+          "headTilt": 0,
+          "hipL": -38,
+          "kneeL": 54,
+          "footL": 0,
+          "hipR": -38,
+          "kneeR": 54,
+          "footR": 0,
+          "armL": 8,
+          "elbowL": 4,
+          "armR": 8,
+          "elbowR": 4
+        }
+      ]
+    }
   },
   {
     "id": "tandem",
@@ -355,7 +803,6 @@ export const EXERCISES = [
     "durationMin": 3,
     "time": "~3 min",
     "isIsometric": true,
-    "visualType": "svg",
     "caption": "Pés alinhados pé ante pé ↔ Manutenção do equilíbrio vertical",
     "steps": [
       "Fique em pé próximo a um suporte seguro (parede ou encosto de cadeira).",
@@ -377,7 +824,49 @@ export const EXERCISES = [
     "contraction": "Isométrica reflexa de unidades motoras estabilizadoras.",
     "lever": "Pêndulo invertido com fulcro na base estreita dos pés.",
     "why": "Exercício de alta evidência científica para redução do risco de quedas. Estimula as estratégias de tornozelo e quadril essenciais na geriatria.",
-    "svgId": "svg-tandem"
+    "illustration": {
+      "view": "front",
+      "viewReason": "Vista frontal mostra os pés alinhados em linha reta (base estreita) e o apoio lateral na cadeira.",
+      "props": [
+        "chair_support_left"
+      ],
+      "targetMuscle": "calves",
+      "isometricHold": "Mantenha 20 s",
+      "phaseLabels": [
+        "Alinhe um pé na frente do outro",
+        "Olhe para um ponto fixo",
+        "Relaxe o apoio"
+      ],
+      "ariaDescription": "Pessoa em pé de frente com um pé logo à frente do outro mantendo o equilíbrio ao lado de uma cadeira de apoio.",
+      "keyframes": [
+        {
+          "px": 166,
+          "py": 122,
+          "hipL": 94,
+          "kneeL": 90,
+          "hipR": 86,
+          "kneeR": 90,
+          "armL": 134,
+          "elbowL": 166,
+          "armR": 76,
+          "elbowR": 82,
+          "tandemMode": true
+        },
+        {
+          "px": 168,
+          "py": 122,
+          "hipL": 94,
+          "kneeL": 90,
+          "hipR": 86,
+          "kneeR": 90,
+          "armL": 132,
+          "elbowL": 164,
+          "armR": 72,
+          "elbowR": 78,
+          "tandemMode": true
+        }
+      ]
+    }
   },
   {
     "id": "marcha",
@@ -392,7 +881,6 @@ export const EXERCISES = [
     "durationMin": 4,
     "time": "~4 min",
     "isIsometric": false,
-    "visualType": "gif",
     "caption": "Apoio no solo ↔ Elevação alternada dos joelhos",
     "steps": [
       "Fique em pé próximo a um suporte fixo se precisar de equilíbrio.",
@@ -413,7 +901,55 @@ export const EXERCISES = [
     "contraction": "Alternância dinâmica concêntrica e excêntrica entre membros.",
     "lever": "1ª e 3ª classes combinadas nos ciclos de marcha.",
     "why": "Essencial para prevenir o 'arrastar dos pés' e quedas em idosos, fortalecendo a fase de balanço da deambulação.",
-    "gif": "assets/gifs/marcha.gif"
+    "illustration": {
+      "view": "side",
+      "viewReason": "Vista lateral evidencia a altura confortável do joelho com apoio seguro no encosto da cadeira.",
+      "props": [
+        "chair_support_right"
+      ],
+      "targetMuscle": "quadriceps",
+      "phaseLabels": [
+        "Eleve o joelho devagar",
+        "Equilibre por um instante",
+        "Apoie o pé no chão",
+        "Prepare a outra perna"
+      ],
+      "ariaDescription": "Pessoa em pé apoiando a mão no encosto de uma cadeira e elevando o joelho na marcha estacionária.",
+      "keyframes": [
+        {
+          "px": 152,
+          "py": 121,
+          "torso": -90,
+          "headTilt": 0,
+          "hipL": 90,
+          "kneeL": 90,
+          "footL": 0,
+          "hipR": 90,
+          "kneeR": 90,
+          "footR": 0,
+          "armL": 44,
+          "elbowL": 20,
+          "armR": 44,
+          "elbowR": 20
+        },
+        {
+          "px": 152,
+          "py": 121,
+          "torso": -90,
+          "headTilt": 0,
+          "hipL": 90,
+          "kneeL": 90,
+          "footL": 0,
+          "hipR": 14,
+          "kneeR": 92,
+          "footR": 4,
+          "armL": 44,
+          "elbowL": 20,
+          "armR": 44,
+          "elbowR": 20
+        }
+      ]
+    }
   },
   {
     "id": "panturrilha",
@@ -428,7 +964,6 @@ export const EXERCISES = [
     "durationMin": 3,
     "time": "~3 min",
     "isIsometric": false,
-    "visualType": "gif",
     "caption": "Calcanhares no chão ↔ Elevação na ponta dos pés",
     "steps": [
       "Fique em pé próximo a uma parede ou cadeira para apoio com pés paralelos.",
@@ -449,7 +984,55 @@ export const EXERCISES = [
     "contraction": "Concêntrica na subida; Excêntrica no retorno lento ao chão.",
     "lever": "2ª Classe (Inter-resistente) — Apoio nos metatarsos, resistência no tornozelo e força no tendão calcâneo. Alta vantagem de força.",
     "why": "A panturrilha é a principal responsável pelo impulso para caminhar e pelo equilíbrio em pé contra a força da gravidade.",
-    "gif": "assets/gifs/panturrilha.gif"
+    "illustration": {
+      "view": "side",
+      "viewReason": "Vista lateral evidencia a elevação dos calcanhares com apoio leve no encosto da cadeira.",
+      "props": [
+        "chair_support_right"
+      ],
+      "targetMuscle": "calves",
+      "phaseLabels": [
+        "Suba na ponta dos pés",
+        "Segure no alto",
+        "Desça os calcanhares devagar",
+        "Apoie por completo"
+      ],
+      "ariaDescription": "Pessoa em pé segurando no encosto de uma cadeira enquanto eleva os calcanhares trabalhando as panturrilhas.",
+      "keyframes": [
+        {
+          "px": 152,
+          "py": 121,
+          "torso": -90,
+          "headTilt": 0,
+          "hipL": 90,
+          "kneeL": 90,
+          "footL": 0,
+          "hipR": 90,
+          "kneeR": 90,
+          "footR": 0,
+          "armL": 44,
+          "elbowL": 20,
+          "armR": 44,
+          "elbowR": 20
+        },
+        {
+          "px": 152,
+          "py": 110,
+          "torso": -90,
+          "headTilt": 0,
+          "hipL": 90,
+          "kneeL": 90,
+          "footL": 28,
+          "hipR": 90,
+          "kneeR": 90,
+          "footR": 28,
+          "armL": 52,
+          "elbowL": 32,
+          "armR": 52,
+          "elbowR": 32
+        }
+      ]
+    }
   },
   {
     "id": "caminhada_lateral",
@@ -464,7 +1047,6 @@ export const EXERCISES = [
     "durationMin": 3,
     "time": "~3 min",
     "isIsometric": false,
-    "visualType": "svg",
     "caption": "Passos laterais com joelhos semiflexionados mantendo o alinhamento",
     "steps": [
       "Fique em pé com os pés na largura dos ombros e joelhos levemente destravados.",
@@ -486,7 +1068,57 @@ export const EXERCISES = [
     "contraction": "Alternância dinâmica no plano frontal.",
     "lever": "3ª Classe nas coxofemorais.",
     "why": "O glúteo médio é o guardião do equilíbrio frontal. Seu fortalecimento previne o colapso do joelho e quedas laterais em idosos.",
-    "svgId": "svg-caminhada-lateral"
+    "illustration": {
+      "view": "front",
+      "viewReason": "Vista frontal é essencial pois o passo lateral e a abdução de quadril ocorrem no plano frontal.",
+      "props": [],
+      "targetMuscle": "hip_abductors",
+      "phaseLabels": [
+        "Dê um passo para o lado",
+        "Estabilize o quadril",
+        "Aproxime a outra perna",
+        "Mantenha o tronco reto"
+      ],
+      "ariaDescription": "Pessoa vista de frente realizando passo lateral controlado mantendo os joelhos levemente soltos.",
+      "keyframes": [
+        {
+          "px": 134,
+          "py": 124,
+          "hipL": 94,
+          "kneeL": 90,
+          "hipR": 86,
+          "kneeR": 90,
+          "armL": 106,
+          "elbowL": 82,
+          "armR": 74,
+          "elbowR": 98
+        },
+        {
+          "px": 160,
+          "py": 126,
+          "hipL": 102,
+          "kneeL": 94,
+          "hipR": 64,
+          "kneeR": 84,
+          "armL": 112,
+          "elbowL": 86,
+          "armR": 68,
+          "elbowR": 94
+        },
+        {
+          "px": 184,
+          "py": 124,
+          "hipL": 94,
+          "kneeL": 90,
+          "hipR": 86,
+          "kneeR": 90,
+          "armL": 106,
+          "elbowL": 82,
+          "armR": 74,
+          "elbowR": 98
+        }
+      ]
+    }
   },
   {
     "id": "rotacao_externa_ombro",
@@ -501,7 +1133,6 @@ export const EXERCISES = [
     "durationMin": 4,
     "time": "~4 min",
     "isIsometric": false,
-    "visualType": "gif",
     "caption": "Cotovelo colado a 90° ↔ Rotação externa do antebraço",
     "steps": [
       "Fique em pé com postura alinhada e escápulas suavemente encaixadas para trás e para baixo.",
@@ -523,7 +1154,56 @@ export const EXERCISES = [
     "contraction": "Concêntrica na rotação externa; Excêntrica no retorno lento à posição inicial.",
     "lever": "3ª Classe com fulcro na cabeça umeral e potência na fossa infraespinal.",
     "why": "Fundamental na tendinopatia do manguito rotador: descomprime o espaço subacromial ao puxar a cabeça do úmero para baixo e para trás durante movimentos do braço.",
-    "gif": "assets/gifs/ombro.gif"
+    "illustration": {
+      "view": "side",
+      "viewReason": "Vista lateral mostra o cotovelo fixo junto ao corpo com toalha e a faixa elástica presa na porta.",
+      "props": [
+        "door_band",
+        "towel_elbow"
+      ],
+      "targetMuscle": "rotator_cuff",
+      "phaseLabels": [
+        "Abra o antebraço para fora",
+        "Segure mantendo o cotovelo junto",
+        "Volte controlando a faixa",
+        "Relaxe o ombro"
+      ],
+      "ariaDescription": "Pessoa em pé com toalha dobrada sob o braço puxando faixa elástica presa na maçaneta em rotação externa.",
+      "keyframes": [
+        {
+          "px": 164,
+          "py": 121,
+          "torso": -90,
+          "headTilt": 0,
+          "hipL": 90,
+          "kneeL": 90,
+          "footL": 0,
+          "hipR": 90,
+          "kneeR": 90,
+          "footR": 0,
+          "armL": 92,
+          "elbowL": 92,
+          "armR": 90,
+          "elbowR": 176
+        },
+        {
+          "px": 164,
+          "py": 121,
+          "torso": -90,
+          "headTilt": 0,
+          "hipL": 90,
+          "kneeL": 90,
+          "footL": 0,
+          "hipR": 90,
+          "kneeR": 90,
+          "footR": 0,
+          "armL": 92,
+          "elbowL": 92,
+          "armR": 90,
+          "elbowR": 12
+        }
+      ]
+    }
   },
   {
     "id": "retracao_escapular",
@@ -538,7 +1218,6 @@ export const EXERCISES = [
     "durationMin": 3,
     "time": "~3 min",
     "isIsometric": false,
-    "visualType": "svg",
     "caption": "Ombros neutros ↔ Adução e retração ativa das escápulas",
     "steps": [
       "Sente-se ou fique em pé com a coluna ereta e braços soltos ao lado do corpo.",
@@ -560,7 +1239,47 @@ export const EXERCISES = [
     "contraction": "Concêntrica com sustentação isométrica no pico de contração.",
     "lever": "1ª e 3ª classes no cíngulo escapular.",
     "why": "A escápula é a base anatômica do braço. Reposicioná-la aumenta o espaço subacromial, impedindo o pinçamento dos tendões do manguito.",
-    "svgId": "svg-retracao-escapular"
+    "illustration": {
+      "view": "back",
+      "viewReason": "Vista posterior permite visualizar claramente a aproximação das escápulas nas costas.",
+      "props": [],
+      "targetMuscle": "scapular",
+      "phaseLabels": [
+        "Aproxime as escápulas",
+        "Segure com os ombros baixos",
+        "Relaxe devagar",
+        "Respire tranquilo"
+      ],
+      "ariaDescription": "Pessoa vista de costas aproximando suavemente as escápulas mantendo os ombros longe das orelhas.",
+      "keyframes": [
+        {
+          "px": 160,
+          "py": 122,
+          "hipL": 92,
+          "kneeL": 90,
+          "hipR": 88,
+          "kneeR": 90,
+          "armL": 108,
+          "elbowL": 96,
+          "armR": 72,
+          "elbowR": 84,
+          "scapulaSqueeze": 0
+        },
+        {
+          "px": 160,
+          "py": 122,
+          "hipL": 92,
+          "kneeL": 90,
+          "hipR": 88,
+          "kneeR": 90,
+          "armL": 100,
+          "elbowL": 78,
+          "armR": 80,
+          "elbowR": 102,
+          "scapulaSqueeze": 1
+        }
+      ]
+    }
   },
   {
     "id": "remada_elastico",
@@ -575,7 +1294,6 @@ export const EXERCISES = [
     "durationMin": 4,
     "time": "~4 min",
     "isIsometric": false,
-    "visualType": "svg",
     "caption": "Braços estendidos à frente ↔ Tração dos cotovelos para trás",
     "steps": [
       "Sente-se com as pernas estendidas e passe o elástico ao redor dos pés (ou prenda em um ponto firme à sua frente).",
@@ -597,7 +1315,55 @@ export const EXERCISES = [
     "contraction": "Concêntrica na tração elástica; Excêntrica no retorno alongado sob controle.",
     "lever": "3ª Classe com braços de resistência atuando sobre o membro superior.",
     "why": "Promove o reequilíbrio muscular anterior/posterior do tórax, essencial para reduzir a tensão nos tendões do manguito rotador.",
-    "svgId": "svg-remada-elastico"
+    "illustration": {
+      "view": "side",
+      "viewReason": "Vista lateral mostra a puxada horizontal dos cotovelos para trás com faixa presa na porta.",
+      "props": [
+        "door_band"
+      ],
+      "targetMuscle": "back_lats",
+      "phaseLabels": [
+        "Puxe os cotovelos para trás",
+        "Aperte suavemente as costas",
+        "Estenda devagar",
+        "Mantenha o tronco firme"
+      ],
+      "ariaDescription": "Pessoa em pé puxando uma faixa elástica presa na maçaneta da porta com os cotovelos junto ao tronco.",
+      "keyframes": [
+        {
+          "px": 192,
+          "py": 121,
+          "torso": -90,
+          "headTilt": 0,
+          "hipL": 90,
+          "kneeL": 90,
+          "footL": 180,
+          "hipR": 90,
+          "kneeR": 90,
+          "footR": 180,
+          "armL": 152,
+          "elbowL": 176,
+          "armR": 148,
+          "elbowR": 176
+        },
+        {
+          "px": 192,
+          "py": 121,
+          "torso": -90,
+          "headTilt": 0,
+          "hipL": 90,
+          "kneeL": 90,
+          "footL": 180,
+          "hipR": 90,
+          "kneeR": 90,
+          "footR": 180,
+          "armL": 70,
+          "elbowL": 172,
+          "armR": 64,
+          "elbowR": 172
+        }
+      ]
+    }
   },
   {
     "id": "pendular_codman",
@@ -612,7 +1378,6 @@ export const EXERCISES = [
     "durationMin": 3,
     "time": "~3 min",
     "isIsometric": false,
-    "visualType": "svg",
     "caption": "Tronco inclinado apoiado ↔ Braço solto oscilando por gravidade",
     "steps": [
       "Incline o tronco para a frente e apoie a mão saudável sobre uma mesa ou cadeira firme.",
@@ -634,7 +1399,55 @@ export const EXERCISES = [
     "contraction": "Sem contração ativa do ombro afetado (movimento cinético puramente inercial).",
     "lever": "Pêndulo simples gravitacional suspenso.",
     "why": "O exercício pendular de Codman é clássico e indispensável em fases dolorosas de tendinite do ombro: afasta a cabeça do úmero do acrômio, estimula o líquido sinovial e alivia a dor sem exigir força do tendão machucado.",
-    "svgId": "svg-pendular-codman"
+    "illustration": {
+      "view": "side",
+      "viewReason": "Vista lateral mostra o tronco inclinado apoiado na mesa e o braço solto balançando sem esforço.",
+      "props": [
+        "table"
+      ],
+      "targetMuscle": "shoulder",
+      "phaseLabels": [
+        "Deixe o braço balançar solto",
+        "Movimento bem suave",
+        "Balanço para o outro lado",
+        "Relaxe o ombro"
+      ],
+      "ariaDescription": "Pessoa inclinada apoiando uma mão sobre uma mesa doméstica enquanto o outro braço pende solto em pêndulo.",
+      "keyframes": [
+        {
+          "px": 124,
+          "py": 124,
+          "torso": -28,
+          "headTilt": 26,
+          "hipL": 96,
+          "kneeL": 90,
+          "footL": 0,
+          "hipR": 82,
+          "kneeR": 92,
+          "footR": 0,
+          "armL": 24,
+          "elbowL": 42,
+          "armR": 108,
+          "elbowR": 108
+        },
+        {
+          "px": 124,
+          "py": 124,
+          "torso": -28,
+          "headTilt": 26,
+          "hipL": 96,
+          "kneeL": 90,
+          "footL": 0,
+          "hipR": 82,
+          "kneeR": 92,
+          "footR": 0,
+          "armL": 24,
+          "elbowL": 42,
+          "armR": 72,
+          "elbowR": 72
+        }
+      ]
+    }
   },
   {
     "id": "elevacao_assistida_braco",
@@ -649,7 +1462,6 @@ export const EXERCISES = [
     "durationMin": 3,
     "time": "~3 min",
     "isIsometric": false,
-    "visualType": "svg",
     "caption": "Braço apoiado/segurado ↔ Elevação assistida até o limite confortável",
     "steps": [
       "Sente-se com boa postura segurando um bastão com as duas mãos (ou segure o punho do braço lesionado com a mão saudável).",
@@ -671,7 +1483,55 @@ export const EXERCISES = [
     "contraction": "Ativo-assistida (o braço são auxilia a erguer o braço lesionado).",
     "lever": "3ª Classe com assistência externa reduzindo o braço de força resistente.",
     "why": "O plano da escápula alinha a cabeça umeral sem atrito contra o acrômio, permitindo ganho de amplitude de movimento mesmo em fases inflamatórias.",
-    "svgId": "svg-elevacao-assistida"
+    "illustration": {
+      "view": "side",
+      "viewReason": "Vista lateral evidencia o arco suave de elevação dos braços com ajuda de um bastão.",
+      "props": [
+        "stick"
+      ],
+      "targetMuscle": "shoulder",
+      "phaseLabels": [
+        "Eleve os braços juntos",
+        "Segure na altura confortável",
+        "Desça bem devagar",
+        "Relaxe os ombros"
+      ],
+      "ariaDescription": "Pessoa em pé segurando um bastão doméstico com as duas mãos e elevando os braços até altura confortável.",
+      "keyframes": [
+        {
+          "px": 152,
+          "py": 121,
+          "torso": -90,
+          "headTilt": 0,
+          "hipL": 90,
+          "kneeL": 90,
+          "footL": 0,
+          "hipR": 90,
+          "kneeR": 90,
+          "footR": 0,
+          "armL": 76,
+          "elbowL": 62,
+          "armR": 74,
+          "elbowR": 60
+        },
+        {
+          "px": 152,
+          "py": 121,
+          "torso": -90,
+          "headTilt": 0,
+          "hipL": 90,
+          "kneeL": 90,
+          "footL": 0,
+          "hipR": 90,
+          "kneeR": 90,
+          "footR": 0,
+          "armL": -52,
+          "elbowL": -52,
+          "armR": -54,
+          "elbowR": -54
+        }
+      ]
+    }
   },
   {
     "id": "deslizamento_calcanhar",
@@ -686,7 +1546,6 @@ export const EXERCISES = [
     "durationMin": 4,
     "time": "~4 min",
     "isIsometric": false,
-    "visualType": "svg",
     "caption": "Perna estendida ↔ Deslizamento do calcanhar em direção aos glúteos",
     "steps": [
       "Deite-se de barriga para cima com as pernas estendidas sobre uma superfície lisa (ou use uma meia).",
@@ -708,7 +1567,55 @@ export const EXERCISES = [
     "contraction": "Concêntrica dos isquiotibiais com suporte de contato da superfície.",
     "lever": "3ª Classe com eliminação da gravidade pelo deslizamento na maca ou solo.",
     "why": "O pós-operatório de LCA exige ganho precoce e seguro de flexão. O deslizamento do calcanhar elimina forças gravitacionais bruscas e protege o enxerto recém-implantado.",
-    "svgId": "svg-deslizamento-calcanhar"
+    "illustration": {
+      "view": "side",
+      "viewReason": "Vista lateral evidencia o calcanhar deslizando rente ao colchonete dobrando o joelho sem impacto.",
+      "props": [
+        "mat"
+      ],
+      "targetMuscle": "hamstrings_knee",
+      "phaseLabels": [
+        "Deslize o calcanhar para perto",
+        "Segure no limite confortável",
+        "Estique devagar",
+        "Relaxe a perna"
+      ],
+      "ariaDescription": "Pessoa deitada no colchonete deslizando o calcanhar em direção ao quadril para dobrar suavemente o joelho.",
+      "keyframes": [
+        {
+          "px": 160,
+          "py": 192,
+          "torso": 180,
+          "headTilt": 0,
+          "hipL": 0,
+          "kneeL": 0,
+          "footL": -86,
+          "hipR": 0,
+          "kneeR": 0,
+          "footR": -86,
+          "armL": 8,
+          "elbowL": 4,
+          "armR": 8,
+          "elbowR": 4
+        },
+        {
+          "px": 160,
+          "py": 192,
+          "torso": 180,
+          "headTilt": 0,
+          "hipL": 0,
+          "kneeL": 0,
+          "footL": -86,
+          "hipR": -48,
+          "kneeR": 54,
+          "footR": 0,
+          "armL": 8,
+          "elbowL": 4,
+          "armR": 8,
+          "elbowR": 4
+        }
+      ]
+    }
   },
   {
     "id": "step_up",
@@ -723,7 +1630,6 @@ export const EXERCISES = [
     "durationMin": 4,
     "time": "~4 min",
     "isIsometric": false,
-    "visualType": "svg",
     "caption": "Pé apoiado no degrau ↔ Elevação corporal até extensão completa",
     "steps": [
       "Fique em pé de frente para um degrau baixo e estável, com as mãos livres ou próximas a um apoio.",
@@ -745,7 +1651,55 @@ export const EXERCISES = [
     "contraction": "Concêntrica vigorosa na subida; Excêntrica amortecida na descida.",
     "lever": "3ª Classe em cadeia fechada monopodal.",
     "why": "Exercício avançado e funcional para pós-op de LCA: restaura a força da perna necessária para subir escadas e saltar com estabilização ligamentar.",
-    "svgId": "svg-step-up"
+    "illustration": {
+      "view": "side",
+      "viewReason": "Vista lateral evidencia a subida controlada no degrau baixo com tronco estável.",
+      "props": [
+        "step"
+      ],
+      "targetMuscle": "quadriceps",
+      "phaseLabels": [
+        "Suba no degrau com controle",
+        "Estenda a perna no alto",
+        "Desça devagar sem impacto",
+        "Apoie no chão"
+      ],
+      "ariaDescription": "Pessoa subindo e descendo de um degrau baixo doméstico com controle do joelho.",
+      "keyframes": [
+        {
+          "px": 146,
+          "py": 123,
+          "torso": -84,
+          "headTilt": 0,
+          "hipL": 92,
+          "kneeL": 90,
+          "footL": 0,
+          "hipR": 40,
+          "kneeR": 88,
+          "footR": 0,
+          "armL": 80,
+          "elbowL": 62,
+          "armR": 76,
+          "elbowR": 58
+        },
+        {
+          "px": 196,
+          "py": 107,
+          "torso": -90,
+          "headTilt": 0,
+          "hipL": 94,
+          "kneeL": 96,
+          "footL": 0,
+          "hipR": 88,
+          "kneeR": 90,
+          "footR": 0,
+          "armL": 90,
+          "elbowL": 84,
+          "armR": 88,
+          "elbowR": 82
+        }
+      ]
+    }
   }
 ];
 

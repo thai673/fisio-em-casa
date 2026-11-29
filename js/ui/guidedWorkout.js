@@ -1,7 +1,7 @@
 import { store } from '../store.js';
 import { show } from '../router.js';
 import { ICONS } from './icons.js';
-import { mountExerciseStage } from './mediaPreview.js';
+import { mountExerciseStage, unmountExerciseStage } from './mediaPreview.js';
 import { openCheckin } from './checkin.js';
 import { showToast } from './toast.js';
 
@@ -230,6 +230,9 @@ export function guidedAddRest(seconds = 15) {
 export function exitGuidedWorkout() {
   stopGuidedTimers();
   const stage = document.getElementById('guided-media-stage');
-  if (stage) delete stage.dataset.exId;
+  if (stage) {
+    unmountExerciseStage(stage);
+    delete stage.dataset.exId;
+  }
   show('s-exercise');
 }

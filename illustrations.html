@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Página de QA — Padronização das 20 ilustrações paramétricas SVG do Fisio em Casa.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <title>QA das 20 Ilustrações — Fisio em Casa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="qa-body">
+  <main class="qa-shell">
+    <header class="qa-header">
+      <div>
+        <p class="eyebrow">Controle de qualidade visual (Fase 4)</p>
+        <h1 class="page-title">Padronização das 20 Ilustrações Paramétricas</h1>
+        <p class="page-subtitle">Mesmo personagem (4:3 · viewBox 320×240 · chão y=210), cores por tokens CSS e equipamentos domésticos.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary btn-sm btn-auto" id="qa-theme-btn">Alternar tema</button>
+        <button type="button" class="btn btn-secondary btn-sm btn-auto" id="qa-guides-btn" aria-pressed="false">Mostrar guia do chão (y=210)</button>
+        <button type="button" class="btn btn-secondary btn-sm btn-auto" id="qa-reduced-btn" aria-pressed="false">Simular movimento reduzido</button>
+        <a class="btn btn-primary btn-sm btn-auto" href="index.html">Abrir aplicativo →</a>
+      </div>
+    </header>
+
+    <section class="qa-grid" id="qa-grid" aria-label="Grade dos 20 exercícios ilustrados"></section>
+  </main>
+
+  <script type="module">
+    import { EXERCISES, REGION_LABELS } from './js/data/exercises.js';
+    import { mountIllustrationPlayer, setForceReducedPreview } from './js/illustrations/player.js';
+    import { loadInitialTheme, toggleTheme } from './js/store.js';
+    import { escapeHTML } from './js/utils.js';
+
+    loadInitialTheme();
+
+    const grid = document.getElementById('qa-grid');
+    let reducedOn = false;
+
+    function renderAll() {
+      grid.innerHTML = EXERCISES.map((ex, i) => {
+        const illus = ex.illustration;
+        const viewLabel = illus.view === 'front' ? 'Frontal' : (illus.view === 'back' ? 'Posterior' : 'Lateral');
+        const propsLabel = illus.props && illus.props.length ? illus.props.join(', ') : 'sem objeto';
+        return `
+          <article class="qa-card">
+            <div class="qa-card-head">
+              <div>
+                <p class="eyebrow">#${i + 1} · ${escapeHTML(REGION_LABELS[ex.region] || ex.region)}</p>
+                <h2 class="workout-title">${escapeHTML(ex.name)}</h2>
+              </div>
+              <span class="tag tag-teal">${viewLabel}</span>
+            </div>
+            <div id="qa-stage-${escapeHTML(ex.id)}"></div>
+            <p class="footnote"><strong>Câmera:</strong> ${escapeHTML(illus.viewReason || '')}</p>
+            <div class="qa-meta-row">
+              <span class="tag tag-neutral">Músculo: ${escapeHTML(illus.targetMuscle)}</span>
+              <span class="tag tag-neutral">Objetos: ${escapeHTML(propsLabel)}</span>
+              ${illus.isometricHold ? `<span class="tag tag-amber">${escapeHTML(illus.isometricHold)}</span>` : '<span class="tag tag-green">Loop 3 s</span>'}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      EXERCISES.forEach(ex => {
+        const el = document.getElementById(`qa-stage-${ex.id}`);
+        mountIllustrationPlayer(el, ex);
+      });
+    }
+
+    document.getElementById('qa-theme-btn').addEventListener('click', toggleTheme);
+    document.getElementById('qa-guides-btn').addEventListener('click', e => {
+      const pressed = e.currentTarget.getAttribute('aria-pressed') === 'true';
+      e.currentTarget.setAttribute('aria-pressed', String(!pressed));
+      grid.classList.toggle('qa-show-guides', !pressed);
+    });
+    document.getElementById('qa-reduced-btn').addEventListener('click', e => {
+      reducedOn = !reducedOn;
+      e.currentTarget.setAttribute('aria-pressed', String(reducedOn));
+      setForceReducedPreview(reducedOn);
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
