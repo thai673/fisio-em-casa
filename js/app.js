@@ -1667,276 +1667,281 @@ const EXERCISE_SVGS = {
   "svg-step-up": "\n<svg viewBox=\"0 0 270 190\" class=\"ex-svg-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Solo -->\n  <line x1=\"20\" y1=\"160\" x2=\"250\" y2=\"160\" stroke=\"#cbd5e1\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  <!-- Degrau baixo (Step) -->\n  <rect x=\"140\" y=\"125\" width=\"80\" height=\"35\" rx=\"3\" fill=\"#e2e6e1\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n  <!-- Pessoa subindo com pé no degrau -->\n  <circle cx=\"120\" cy=\"40\" r=\"13\" fill=\"#0a5f55\"/>\n  <line x1=\"120\" y1=\"53\" x2=\"120\" y2=\"105\" stroke=\"#12241f\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n  <!-- Perna de apoio no degrau -->\n  <path d=\"M 120 105 L 150 115 L 160 125\" stroke=\"#0d7d6f\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <!-- Perna posterior no chão -->\n  <line x1=\"120\" y1=\"105\" x2=\"100\" y2=\"160\" stroke=\"#12241f\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <!-- Seta indicando subida vertical e alinhamento do joelho -->\n  <path d=\"M 150 95 L 150 75\" stroke=\"#dfb066\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  <polygon points=\"146,78 154,78 150,70\" fill=\"#dfb066\"/>\n  <text x=\"135\" y=\"24\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#0d7d6f\" text-anchor=\"middle\">Step-up (Subida no Degrau)</text>\n  <text x=\"135\" y=\"175\" font-family=\"sans-serif\" font-size=\"9.5\" fill=\"#57685f\" text-anchor=\"middle\">Joelho alinhado com o segundo dedo do pé</text>\n</svg>\n"
 };
 
-// PACIENTES DE DEMONSTRAÇÃO
-const DEFAULT_PATIENTS = [
-  {
-    "id": "maria",
-    "name": "Maria Silva",
-    "condition": "Gonartrose (osteoartrose de joelho)",
-    "objective": "Melhorar a mobilidade, reduzir a dor e fortalecer os membros inferiores com foco na articulação do joelho e estabilidade funcional.",
-    "guidelines": "Evitar impacto repetitivo em superfícies rígidas. Realizar os exercícios em dias alternados ou conforme tolerância. Respeitar o limite de dor (não ultrapassar sensação de desconforto leve, escala de dor até 3/10). Manter compressas mornas antes do treino para relaxamento e frias após caso haja inchaço leve.",
-    "exercises": [
-      "isometria_quadriceps",
-      "slr",
-      "sentar_levantar",
-      "ponte",
-      "joelho_extensao"
-    ],
-    "sessions": 8,
-    "completed": 24,
-    "evolution": 86,
-    "freq": "3×",
-    "weekly": [
-      65,
-      72,
-      80,
-      86
-    ],
-    "lastSession": "hoje · Contração isométrica do quadríceps · Tranquilo",
-    "insight": "Maria relatou execuções mais tranquilas e ganho progressivo de arco de movimento nas últimas 3 sessões — momento favorável para progressão sob supervisão.",
-    "obs": "Paciente apresentou melhora no recrutamento do vasto medial e menor queixa dolorosa ao sentar e levantar.",
-    "history": [
-      {
-        "label": "Sessão 8 — Contração isométrica do quadríceps",
-        "rating": "Tranquilo",
-        "note": "Consegui sustentar os 6 segundos sem dor"
-      },
-      {
-        "label": "Sessão 7 — Sentar e levantar da cadeira",
-        "rating": "Tranquilo",
-        "note": "Descida bem controlada"
-      },
-      {
-        "label": "Sessão 6 — Elevação da perna estendida",
-        "rating": "Moderado",
-        "note": "Leve cansaço na coxa na última série"
-      }
-    ]
-  },
-  {
-    "id": "joao",
-    "name": "João Pereira",
-    "condition": "Lombalgia crônica",
-    "objective": "Melhorar a estabilidade da coluna vertebral, aumentar a mobilidade segmentar e desenvolver a força da musculatura estabilizadora profunda (core).",
-    "guidelines": "Evitar movimentos súbitos de flexão com torção do tronco. Não permanecer sentado na mesma posição por mais de 50 minutos contínuos. Priorizar a ativação suave do transverso abdominal durante todas as atividades domésticas e suspender qualquer exercício que provoque irradiação para a perna (ciatalgia).",
-    "exercises": [
-      "ponte",
-      "bird_dog",
-      "gato_vaca",
-      "contracao_abdominal",
-      "mobilidade_pelvica"
-    ],
-    "sessions": 5,
-    "completed": 15,
-    "evolution": 68,
-    "freq": "2×",
-    "weekly": [
-      50,
-      58,
-      63,
-      68
-    ],
-    "lastSession": "ontem · Bird Dog · Moderado",
-    "insight": "João reportou menor rigidez matinal após a sequência de gato-vaca e ativação do transverso — boa resposta aos exercícios de descompressão axial.",
-    "obs": "Refere alívio ao final da mobilidade pélvica; orientado a não ultrapassar a linha neutra da coluna durante o Bird Dog.",
-    "history": [
-      {
-        "label": "Sessão 5 — Bird Dog",
-        "rating": "Moderado",
-        "note": "Senti a lombar mais firme"
-      },
-      {
-        "label": "Sessão 4 — Gato-vaca",
-        "rating": "Tranquilo",
-        "note": "Alívio da rigidez nas costas"
-      },
-      {
-        "label": "Sessão 3 — Contração abdominal",
-        "rating": "Tranquilo",
-        "note": "Respiração coordenada"
-      }
-    ]
-  },
-  {
-    "id": "antonio",
-    "name": "Antônio Costa",
-    "condition": "Risco de queda e alteração do equilíbrio",
-    "objective": "Melhorar o equilíbrio estático e dinâmico, aperfeiçoar a coordenação motora e aumentar a força dos membros inferiores para prevenção de quedas.",
-    "guidelines": "Realizar sempre os exercícios próximo a uma parede, mesa ou corrimão firme para apoio imediato caso necessário. Usar calçados fechados e antiderrapantes com boa sustentação. Garantir ambiente bem iluminado e livre de tapetes soltos ou obstáculos no chão durante a prática.",
-    "exercises": [
-      "sentar_levantar",
-      "tandem",
-      "marcha",
-      "panturrilha",
-      "caminhada_lateral"
-    ],
-    "sessions": 10,
-    "completed": 32,
-    "evolution": 78,
-    "freq": "4×",
-    "weekly": [
-      60,
-      66,
-      72,
-      78
-    ],
-    "lastSession": "há 2 dias · Equilíbrio em tandem · Tranquilo",
-    "insight": "Antônio mantém assiduidade exemplar, com melhora significativa na estratégia de tornozelo e na velocidade da marcha estacionária.",
-    "obs": "Maior confiança e estabilidade percebida na transferência de sentar e levantar. Manter suporte próximo no tandem.",
-    "history": [
-      {
-        "label": "Sessão 10 — Equilíbrio em tandem",
-        "rating": "Tranquilo",
-        "note": "Consegui 20s com apoio leve de um dedo"
-      },
-      {
-        "label": "Sessão 9 — Marcha estacionária",
-        "rating": "Tranquilo",
-        "note": "Ritmo constante"
-      },
-      {
-        "label": "Sessão 8 — Elevação dos calcanhares",
-        "rating": "Tranquilo",
-        "note": "Equilíbrio firme"
-      }
-    ]
-  },
-  {
-    "id": "beatriz",
-    "name": "Beatriz Nunes",
-    "condition": "Tendinopatia do manguito rotador",
-    "objective": "Melhorar a mobilidade glenoumeral, descompressão do espaço subacromial e fortalecer a musculatura estabilizadora e rotadora do ombro.",
-    "guidelines": "Evitar carregar pesos acima da linha dos ombros no dia a dia. Não dormir apoiada sobre o ombro dolorido. Realizar o exercício pendular de Codman logo no início para alívio e lubrificação articular. Reduzir a tensão do elástico imediatamente caso ocorra pinçamento ou dor aguda na ponta do ombro.",
-    "exercises": [
-      "rotacao_externa_ombro",
-      "retracao_escapular",
-      "remada_elastico",
-      "pendular_codman",
-      "elevacao_assistida_braco"
-    ],
-    "sessions": 6,
-    "completed": 18,
-    "evolution": 64,
-    "freq": "3×",
-    "weekly": [
-      40,
-      48,
-      56,
-      64
-    ],
-    "lastSession": "hoje · Exercício pendular de Codman · Tranquilo",
-    "insight": "Beatriz apresentou melhora na retração escapular e no alívio de dor após iniciar o treino pelo pêndulo de Codman — manter elástico leve na rotação externa.",
-    "obs": "Dor bem controlada quando respeitado o plano da escápula. Estimular a ancoragem escapular antes de iniciar a remada.",
-    "history": [
-      {
-        "label": "Sessão 6 — Exercício pendular de Codman",
-        "rating": "Tranquilo",
-        "note": "Alívio imediato no ombro"
-      },
-      {
-        "label": "Sessão 5 — Retração escapular",
-        "rating": "Tranquilo",
-        "note": "Postura bem alinhada"
-      },
-      {
-        "label": "Sessão 4 — Rotação externa com elástico",
-        "rating": "Moderado",
-        "note": "Usei elástico mais leve como orientado"
-      }
-    ]
-  },
-  {
-    "id": "carla",
-    "name": "Carla Mendes",
-    "condition": "Pós-operatório de reconstrução do ligamento cruzado anterior (LCA)",
-    "objective": "Recuperar a mobilidade articular (arco de flexão e extensão completa), recuperar a força muscular e restabelecer o controle neuromuscular e proprioceptivo.",
-    "guidelines": "A liberação e progressão de cada exercício depende rigorosamente do tempo pós-cirúrgico e da avaliação do fisioterapeuta. Não forçar a flexão além do limite estipulado no protocolo. Manter o joelho protegido contra qualquer movimento brusco de torção (pivô) ou valgo dinâmico acentuado. Aplicar crioterapia (gelo) após os treinos conforme prescrição médica/fisioterapêutica.",
-    "exercises": [
-      "isometria_quadriceps",
-      "deslizamento_calcanhar",
-      "slr",
-      "ponte",
-      "step_up"
-    ],
-    "sessions": 7,
-    "completed": 21,
-    "evolution": 70,
-    "freq": "3×",
-    "weekly": [
-      45,
-      54,
-      62,
-      70
-    ],
-    "lastSession": "ontem · Deslizamento do calcanhar · Tranquilo",
-    "insight": "Carla atingiu 95° de flexão no deslizamento de calcanhar sem efusão articular pós-treino — excelente transição para exercícios em cadeia fechada como a ponte.",
-    "obs": "Boa ativação do VMO na isometria e controle seguro no SLR. Step-up autorizado apenas em degrau baixo de 10 cm com foco anti-valgo.",
-    "history": [
-      {
-        "label": "Sessão 7 — Deslizamento do calcanhar",
-        "rating": "Tranquilo",
-        "note": "Joelho dobrou com facilidade sem inchaço"
-      },
-      {
-        "label": "Sessão 6 — Contração isométrica do quadríceps",
-        "rating": "Tranquilo",
-        "note": "Força firme na toalha"
-      },
-      {
-        "label": "Sessão 5 — Elevação da perna estendida",
-        "rating": "Tranquilo",
-        "note": "Joelho bem travado"
-      }
-    ]
-  }
-];
+// HELPERS DE SEGURANÇA E DATAS
+function escapeHTML(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function daysAgoISO(days) {
+  const d = new Date();
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() - days);
+  return d.toISOString().slice(0, 10);
+}
+
+function daysBetweenISO(isoDate) {
+  if (!isoDate) return 999;
+  const today = new Date();
+  today.setHours(12, 0, 0, 0);
+  const parts = isoDate.split('-').map(Number);
+  if (parts.length !== 3) return 999;
+  const target = new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0, 0);
+  return Math.max(0, Math.round((today - target) / 86400000));
+}
+
+function formatRelativeDay(isoDate) {
+  const diff = daysBetweenISO(isoDate);
+  if (diff === 0) return 'hoje';
+  if (diff === 1) return 'ontem';
+  if (diff < 999) return `há ${diff} dias`;
+  return 'sem registro';
+}
+
+function parseMinutes(ex) {
+  if (!ex) return 3;
+  if (typeof ex.durationMin === 'number') return ex.durationMin;
+  const m = String(ex.time || '').match(/(\d+)/);
+  return m ? parseInt(m[1], 10) : 3;
+}
+
+function getExerciseRestSec(ex) {
+  if (!ex) return 45;
+  if (typeof ex.restSec === 'number') return ex.restSec;
+  const id = ex.id || '';
+  if (['gato_vaca', 'mobilidade_pelvica', 'pendular_codman', 'deslizamento_calcanhar'].includes(id)) return 30;
+  if (['sentar_levantar', 'step_up', 'ponte', 'slr'].includes(id)) return 60;
+  return 45;
+}
+
+// PACIENTES DE DEMONSTRAÇÃO (com datas reais relativas a hoje para triagem e cálculos dinâmicos)
+function buildDefaultPatients() {
+  return [
+    {
+      id: 'maria',
+      name: 'Maria Silva',
+      condition: 'Gonartrose (osteoartrose de joelho)',
+      objective: 'Melhorar a mobilidade, reduzir a dor e fortalecer os membros inferiores com foco na articulação do joelho e estabilidade funcional.',
+      guidelines: 'Evitar impacto repetitivo em superfícies rígidas. Realizar os exercícios em dias alternados ou conforme tolerância. Respeitar o limite de dor (não ultrapassar desconforto leve, até 3/10). Manter compressas mornas antes do treino para relaxamento e frias após caso haja inchaço leve.',
+      exercises: ['isometria_quadriceps', 'slr', 'sentar_levantar', 'ponte', 'joelho_extensao'],
+      targetPerWeek: 3,
+      obs: 'Paciente apresentou melhora no recrutamento do vasto medial e menor queixa dolorosa ao sentar e levantar.',
+      history: [
+        { date: daysAgoISO(0), exerciseId: 'isometria_quadriceps', label: 'Contração isométrica do quadríceps', rating: 'Tranquilo', pain: 2, completedAll: 'sim', durationMin: 3, note: 'Consegui sustentar os 6 segundos sem dor' },
+        { date: daysAgoISO(2), exerciseId: 'sentar_levantar', label: 'Sentar e levantar da cadeira', rating: 'Tranquilo', pain: 2, completedAll: 'sim', durationMin: 4, note: 'Descida bem controlada' },
+        { date: daysAgoISO(4), exerciseId: 'slr', label: 'Elevação da perna estendida (SLR)', rating: 'Moderado', pain: 3, completedAll: 'sim', durationMin: 4, note: 'Leve cansaço na coxa na última série' },
+        { date: daysAgoISO(8), exerciseId: 'ponte', label: 'Ponte de glúteo', rating: 'Tranquilo', pain: 2, completedAll: 'sim', durationMin: 4, note: 'Sem desconforto' },
+        { date: daysAgoISO(10), exerciseId: 'joelho_extensao', label: 'Extensão de joelho sentada', rating: 'Tranquilo', pain: 3, completedAll: 'sim', durationMin: 3, note: '' },
+        { date: daysAgoISO(12), exerciseId: 'sentar_levantar', label: 'Sentar e levantar da cadeira', rating: 'Moderado', pain: 3, completedAll: 'sim', durationMin: 4, note: '' },
+        { date: daysAgoISO(16), exerciseId: 'isometria_quadriceps', label: 'Contração isométrica do quadríceps', rating: 'Tranquilo', pain: 3, completedAll: 'sim', durationMin: 3, note: '' },
+        { date: daysAgoISO(18), exerciseId: 'ponte', label: 'Ponte de glúteo', rating: 'Moderado', pain: 4, completedAll: 'sim', durationMin: 4, note: '' },
+        { date: daysAgoISO(23), exerciseId: 'slr', label: 'Elevação da perna estendida (SLR)', rating: 'Moderado', pain: 4, completedAll: 'sim', durationMin: 4, note: '' },
+        { date: daysAgoISO(25), exerciseId: 'joelho_extensao', label: 'Extensão de joelho sentada', rating: 'Tranquilo', pain: 3, completedAll: 'sim', durationMin: 3, note: '' }
+      ]
+    },
+    {
+      id: 'joao',
+      name: 'João Pereira',
+      condition: 'Lombalgia crônica',
+      objective: 'Melhorar a estabilidade da coluna, aumentar a mobilidade e fortalecer a musculatura abdominal profunda.',
+      guidelines: 'Evitar movimentos súbitos de flexão com torção do tronco. Não permanecer sentado na mesma posição por mais de 50 minutos contínuos. Suspender qualquer exercício que provoque irradiação para a perna.',
+      exercises: ['ponte', 'bird_dog', 'gato_vaca', 'contracao_abdominal', 'mobilidade_pelvica'],
+      targetPerWeek: 3,
+      obs: 'Refere alívio ao final da mobilidade pélvica; orientado a não arquear a lombar durante o Bird Dog.',
+      history: [
+        { date: daysAgoISO(4), exerciseId: 'bird_dog', label: 'Bird Dog (quatro apoios contralateral)', rating: 'Moderado', pain: 4, completedAll: 'parcial', durationMin: 4, note: 'Semana corrida no trabalho, fiz 2 séries' },
+        { date: daysAgoISO(9), exerciseId: 'gato_vaca', label: 'Gato-vaca (mobilidade da coluna)', rating: 'Tranquilo', pain: 3, completedAll: 'sim', durationMin: 3, note: 'Alívio da rigidez nas costas' },
+        { date: daysAgoISO(11), exerciseId: 'contracao_abdominal', label: 'Contração abdominal (ativação do transverso)', rating: 'Tranquilo', pain: 3, completedAll: 'sim', durationMin: 3, note: 'Respiração coordenada' },
+        { date: daysAgoISO(16), exerciseId: 'mobilidade_pelvica', label: 'Mobilidade pélvica (báscula de quadril)', rating: 'Tranquilo', pain: 4, completedAll: 'sim', durationMin: 3, note: '' },
+        { date: daysAgoISO(19), exerciseId: 'ponte', label: 'Ponte de glúteo', rating: 'Moderado', pain: 4, completedAll: 'sim', durationMin: 4, note: '' },
+        { date: daysAgoISO(24), exerciseId: 'gato_vaca', label: 'Gato-vaca (mobilidade da coluna)', rating: 'Tranquilo', pain: 5, completedAll: 'sim', durationMin: 3, note: '' }
+      ]
+    },
+    {
+      id: 'antonio',
+      name: 'Antônio Costa',
+      condition: 'Risco de queda e alteração do equilíbrio',
+      objective: 'Melhorar o equilíbrio, a coordenação motora e a força das pernas para prevenir quedas no dia a dia.',
+      guidelines: 'Realizar sempre os exercícios próximo a uma cadeira firme, mesa ou parede para apoio imediato. Usar calçados fechados e antiderrapantes. Garantir ambiente bem iluminado e sem tapetes soltos.',
+      exercises: ['sentar_levantar', 'tandem', 'marcha', 'panturrilha', 'caminhada_lateral'],
+      targetPerWeek: 3,
+      obs: 'Maior confiança e estabilidade percebida ao sentar e levantar. Manter apoio próximo no equilíbrio em tandem.',
+      history: [
+        { date: daysAgoISO(1), exerciseId: 'tandem', label: 'Equilíbrio em tandem', rating: 'Tranquilo', pain: 1, completedAll: 'sim', durationMin: 3, note: 'Consegui 20s com apoio leve de um dedo' },
+        { date: daysAgoISO(2), exerciseId: 'marcha', label: 'Marcha estacionária', rating: 'Tranquilo', pain: 0, completedAll: 'sim', durationMin: 4, note: 'Ritmo constante' },
+        { date: daysAgoISO(4), exerciseId: 'panturrilha', label: 'Elevação dos calcanhares (panturrilha)', rating: 'Tranquilo', pain: 1, completedAll: 'sim', durationMin: 3, note: 'Equilíbrio firme' },
+        { date: daysAgoISO(8), exerciseId: 'caminhada_lateral', label: 'Caminhada lateral', rating: 'Tranquilo', pain: 1, completedAll: 'sim', durationMin: 3, note: '' },
+        { date: daysAgoISO(10), exerciseId: 'sentar_levantar', label: 'Sentar e levantar da cadeira', rating: 'Tranquilo', pain: 1, completedAll: 'sim', durationMin: 4, note: '' },
+        { date: daysAgoISO(12), exerciseId: 'marcha', label: 'Marcha estacionária', rating: 'Tranquilo', pain: 1, completedAll: 'sim', durationMin: 4, note: '' },
+        { date: daysAgoISO(16), exerciseId: 'tandem', label: 'Equilíbrio em tandem', rating: 'Moderado', pain: 1, completedAll: 'sim', durationMin: 3, note: '' },
+        { date: daysAgoISO(19), exerciseId: 'panturrilha', label: 'Elevação dos calcanhares (panturrilha)', rating: 'Tranquilo', pain: 1, completedAll: 'sim', durationMin: 3, note: '' },
+        { date: daysAgoISO(22), exerciseId: 'sentar_levantar', label: 'Sentar e levantar da cadeira', rating: 'Moderado', pain: 2, completedAll: 'sim', durationMin: 4, note: '' },
+        { date: daysAgoISO(25), exerciseId: 'caminhada_lateral', label: 'Caminhada lateral', rating: 'Tranquilo', pain: 1, completedAll: 'sim', durationMin: 3, note: '' }
+      ]
+    },
+    {
+      id: 'beatriz',
+      name: 'Beatriz Nunes',
+      condition: 'Tendinopatia do manguito rotador',
+      objective: 'Melhorar a mobilidade e fortalecer a musculatura estabilizadora do ombro sem sobrecarga.',
+      guidelines: 'Evitar carregar pesos acima da linha dos ombros no dia a dia. Não dormir apoiada sobre o ombro dolorido. Iniciar pelo exercício pendular de Codman e reduzir a tensão da faixa elástica caso sinta fisgada.',
+      exercises: ['rotacao_externa_ombro', 'retracao_escapular', 'remada_elastico', 'pendular_codman', 'elevacao_assistida_braco'],
+      targetPerWeek: 3,
+      obs: 'Avaliar redução da tensão da faixa elástica na rotação externa caso a dor acima de 5/10 persista.',
+      history: [
+        { date: daysAgoISO(1), exerciseId: 'rotacao_externa_ombro', label: 'Rotação externa com faixa elástica', rating: 'Difícil', pain: 7, completedAll: 'parcial', durationMin: 4, note: 'Senti fisgada na ponta do ombro na 3ª série e parei' },
+        { date: daysAgoISO(3), exerciseId: 'pendular_codman', label: 'Exercício pendular de Codman', rating: 'Tranquilo', pain: 3, completedAll: 'sim', durationMin: 3, note: 'Alívio imediato no ombro' },
+        { date: daysAgoISO(8), exerciseId: 'retracao_escapular', label: 'Retração escapular', rating: 'Tranquilo', pain: 3, completedAll: 'sim', durationMin: 3, note: 'Postura bem alinhada' },
+        { date: daysAgoISO(11), exerciseId: 'remada_elastico', label: 'Remada com elástico', rating: 'Moderado', pain: 4, completedAll: 'sim', durationMin: 4, note: 'Usei elástico mais leve como orientado' },
+        { date: daysAgoISO(17), exerciseId: 'elevacao_assistida_braco', label: 'Elevação assistida do braço', rating: 'Moderado', pain: 4, completedAll: 'sim', durationMin: 3, note: '' },
+        { date: daysAgoISO(24), exerciseId: 'pendular_codman', label: 'Exercício pendular de Codman', rating: 'Tranquilo', pain: 3, completedAll: 'sim', durationMin: 3, note: '' }
+      ]
+    },
+    {
+      id: 'carla',
+      name: 'Carla Mendes',
+      condition: 'Pós-operatório de reconstrução do LCA',
+      objective: 'Recuperar a mobilidade do joelho, restaurar a força da coxa e retomar o controle motor com segurança.',
+      guidelines: 'A liberação e progressão de cada exercício dependem rigorosamente do tempo pós-cirúrgico e da avaliação do fisioterapeuta. Não forçar flexão além do limite orientado e evitar movimentos de torção no joelho.',
+      exercises: ['isometria_quadriceps', 'deslizamento_calcanhar', 'slr', 'ponte', 'step_up'],
+      targetPerWeek: 3,
+      obs: 'Boa ativação do quadríceps na isometria e controle seguro no SLR. Step-up autorizado apenas em degrau baixo de 10 cm.',
+      history: [
+        { date: daysAgoISO(1), exerciseId: 'deslizamento_calcanhar', label: 'Deslizamento do calcanhar (Heel slide)', rating: 'Tranquilo', pain: 2, completedAll: 'sim', durationMin: 4, note: 'Joelho dobrou com facilidade sem inchaço' },
+        { date: daysAgoISO(2), exerciseId: 'isometria_quadriceps', label: 'Contração isométrica do quadríceps', rating: 'Tranquilo', pain: 2, completedAll: 'sim', durationMin: 3, note: 'Força firme na toalha' },
+        { date: daysAgoISO(5), exerciseId: 'slr', label: 'Elevação da perna estendida (SLR)', rating: 'Moderado', pain: 3, completedAll: 'sim', durationMin: 4, note: 'Joelho bem travado' },
+        { date: daysAgoISO(9), exerciseId: 'ponte', label: 'Ponte de glúteo', rating: 'Tranquilo', pain: 2, completedAll: 'sim', durationMin: 4, note: '' },
+        { date: daysAgoISO(11), exerciseId: 'step_up', label: 'Subida no degrau (Step-up)', rating: 'Moderado', pain: 3, completedAll: 'sim', durationMin: 4, note: 'Degrau baixo com apoio no corrimão' },
+        { date: daysAgoISO(16), exerciseId: 'deslizamento_calcanhar', label: 'Deslizamento do calcanhar (Heel slide)', rating: 'Moderado', pain: 3, completedAll: 'sim', durationMin: 4, note: '' },
+        { date: daysAgoISO(23), exerciseId: 'isometria_quadriceps', label: 'Contração isométrica do quadríceps', rating: 'Tranquilo', pain: 3, completedAll: 'sim', durationMin: 3, note: '' }
+      ]
+    }
+  ];
+}
 
 // BANCO DE USUÁRIOS
 const DEFAULT_USERS_DB = [
-  {
-    "email": "maria@fisioemcasa.com",
-    "pass": "1234",
-    "role": "patient",
-    "patientId": "maria"
-  },
-  {
-    "email": "joao@fisioemcasa.com",
-    "pass": "1234",
-    "role": "patient",
-    "patientId": "joao"
-  },
-  {
-    "email": "antonio@fisioemcasa.com",
-    "pass": "1234",
-    "role": "patient",
-    "patientId": "antonio"
-  },
-  {
-    "email": "beatriz@fisioemcasa.com",
-    "pass": "1234",
-    "role": "patient",
-    "patientId": "beatriz"
-  },
-  {
-    "email": "carla@fisioemcasa.com",
-    "pass": "1234",
-    "role": "patient",
-    "patientId": "carla"
-  },
-  {
-    "email": "ana@fisioemcasa.com",
-    "pass": "1234",
-    "role": "physio",
-    "nome": "Dr. Ana Ribeiro"
-  }
+  { email: 'maria@fisioemcasa.com', pass: '1234', role: 'patient', patientId: 'maria' },
+  { email: 'joao@fisioemcasa.com', pass: '1234', role: 'patient', patientId: 'joao' },
+  { email: 'antonio@fisioemcasa.com', pass: '1234', role: 'patient', patientId: 'antonio' },
+  { email: 'beatriz@fisioemcasa.com', pass: '1234', role: 'patient', patientId: 'beatriz' },
+  { email: 'carla@fisioemcasa.com', pass: '1234', role: 'patient', patientId: 'carla' },
+  { email: 'ana@fisioemcasa.com', pass: '1234', role: 'physio', nome: 'Dra. Ana Ribeiro' }
 ];
 
 // Dados mutáveis em memória
-let PATIENTS = JSON.parse(JSON.stringify(DEFAULT_PATIENTS));
+let PATIENTS = buildDefaultPatients();
 let USERS_DB = JSON.parse(JSON.stringify(DEFAULT_USERS_DB));
 
-const STORAGE_KEY_PATIENTS = 'fisio_em_casa_patients_v4';
-const STORAGE_KEY_USERS = 'fisio_em_casa_users_v4';
+const STORAGE_KEY_PATIENTS = 'fisio_em_casa_patients_v5';
+const STORAGE_KEY_USERS = 'fisio_em_casa_users_v5';
+
+// CÁLCULOS DINÂMICOS A PARTIR DO HISTÓRICO REAL
+function computePatientMetrics(p) {
+  const hist = Array.isArray(p.history) ? p.history : [];
+  const target = p.targetPerWeek || 3;
+
+  // Datas únicas de treino (sessões) e total de exercícios concluídos
+  const uniqueDates = new Set(hist.map(h => h.date).filter(Boolean));
+  const totalSessions = uniqueDates.size || hist.length;
+  const completedCount = hist.length;
+
+  // Aderência nas últimas 4 semanas (S1 = mais antiga ... S4 = semana atual)
+  const weekDaySets = [new Set(), new Set(), new Set(), new Set()];
+  hist.forEach(h => {
+    const diff = daysBetweenISO(h.date);
+    if (diff < 28) {
+      const weekFromNow = Math.floor(diff / 7); // 0 = esta semana, 3 = há 4 semanas
+      const idx = 3 - weekFromNow;
+      if (idx >= 0 && idx <= 3) weekDaySets[idx].add(h.date);
+    }
+  });
+  const weekly = weekDaySets.map(set => Math.min(100, Math.round((set.size / target) * 100)));
+  const currentWeekAdherence = weekly[3];
+  const avgAdherence = Math.round(weekly.reduce((a, b) => a + b, 0) / 4);
+
+  // Frequência semanal real (dias treinados nos últimos 28 dias / 4)
+  const totalDays28 = weekDaySets.reduce((sum, s) => sum + s.size, 0);
+  const avgFreq = totalDays28 > 0 ? Math.max(1, Math.round(totalDays28 / 4)) : 0;
+  const freqLabel = avgFreq > 0 ? `${avgFreq}×/sem` : '0×/sem';
+
+  // Dor média recente (últimas 5 entradas com dor registrada)
+  const painEntries = hist.slice(0, 5).map(h => h.pain).filter(v => typeof v === 'number');
+  const avgPain = painEntries.length
+    ? Number((painEntries.reduce((a, b) => a + b, 0) / painEntries.length).toFixed(1))
+    : null;
+
+  // Última sessão e dias sem treinar
+  const latest = hist[0] || null;
+  const daysSinceLast = latest ? daysBetweenISO(latest.date) : 999;
+  const lastSessionText = latest
+    ? `${formatRelativeDay(latest.date)} · ${latest.label} · ${latest.rating}${typeof latest.pain === 'number' ? ` · dor ${latest.pain}/10` : ''}`
+    : 'Nenhuma sessão registrada ainda';
+
+  // Resumo automático baseado nos dados reais
+  let summaryText = 'Ainda não há sessões registradas para analisar a evolução.';
+  if (latest) {
+    if (latest.rating === 'Difícil' || (typeof latest.pain === 'number' && latest.pain >= 6)) {
+      summaryText = `Na última sessão (${formatRelativeDay(latest.date)}), houve relato de maior esforço${typeof latest.pain === 'number' ? ` e dor ${latest.pain}/10` : ''}. Recomenda-se revisão da carga pelo fisioterapeuta.`;
+    } else if (daysSinceLast >= 3) {
+      summaryText = `Último treino registrado ${formatRelativeDay(latest.date)}. Retomar a rotina em ritmo confortável ajuda a manter os ganhos obtidos.`;
+    } else if (currentWeekAdherence >= 80) {
+      summaryText = `Boa regularidade nesta semana (${currentWeekAdherence}% da meta), com dor média controlada${avgPain !== null ? ` (${avgPain}/10)` : ''}.`;
+    } else {
+      summaryText = `Evolução estável com ${totalSessions} sessões registradas e dor média ${avgPain !== null ? `${avgPain}/10` : 'não informada'}.`;
+    }
+  }
+
+  return {
+    totalSessions,
+    completedCount,
+    weekly,
+    currentWeekAdherence,
+    avgAdherence,
+    avgPain,
+    daysSinceLast,
+    freqLabel,
+    lastSessionText,
+    latest,
+    summaryText
+  };
+}
+
+// TRIAGEM CLÍNICA REAL DO FISIOTERAPEUTA
+function evaluateTriage(p) {
+  const m = computePatientMetrics(p);
+  const reasons = [];
+  let severity = 'ok';
+
+  if (m.latest && typeof m.latest.pain === 'number' && m.latest.pain >= 6) {
+    reasons.push(`Relatou dor ${m.latest.pain}/10 (${formatRelativeDay(m.latest.date)})`);
+    severity = 'high';
+  }
+  if (m.latest && m.latest.rating === 'Difícil') {
+    reasons.push(`Última sessão avaliada como "Difícil"`);
+    severity = 'high';
+  }
+  if (m.daysSinceLast >= 3 && m.latest) {
+    reasons.push(`${m.daysSinceLast} dias sem treinar`);
+    if (severity !== 'high') severity = 'medium';
+  }
+  if (p.exercises.length > 0 && m.currentWeekAdherence < 50) {
+    reasons.push(`Adesão semanal de ${m.currentWeekAdherence}%`);
+    if (severity !== 'high') severity = 'medium';
+  }
+
+  return {
+    needsAttention: reasons.length > 0,
+    reasons,
+    severity,
+    metrics: m
+  };
+}
 
 // Persistência em JSON via LocalStorage do Navegador
 function saveStorage() {
@@ -1955,7 +1960,7 @@ function loadStorage() {
     if (savedPatients) {
       PATIENTS = JSON.parse(savedPatients);
     } else {
-      PATIENTS = JSON.parse(JSON.stringify(DEFAULT_PATIENTS));
+      PATIENTS = buildDefaultPatients();
       saveStorage();
     }
     if (savedUsers) {
@@ -1966,17 +1971,19 @@ function loadStorage() {
     }
   } catch (err) {
     console.warn('Erro ao carregar dados do LocalStorage:', err);
+    PATIENTS = buildDefaultPatients();
+    USERS_DB = JSON.parse(JSON.stringify(DEFAULT_USERS_DB));
   }
 }
 
-// Exporta base em arquivo JSON para download real
 function exportDatabaseJSON() {
   const data = {
     app: 'Fisio em Casa',
+    schemaVersion: 5,
     academicInfo: 'Projeto A3 - Movimento Humano / USJT',
     exportDate: new Date().toISOString(),
     patients: PATIENTS,
-    users: USERS_DB
+    users: USERS_DB.map(({ email, role, patientId, nome }) => ({ email, role, patientId, nome }))
   };
   const jsonStr = JSON.stringify(data, null, 2);
   const blob = new Blob([jsonStr], { type: 'application/json' });
@@ -1988,41 +1995,42 @@ function exportDatabaseJSON() {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+  showToast('Backup JSON baixado com sucesso!', 'success');
 }
 
-// Restaura os dados originais
 function resetDemoDatabase() {
   if (confirm('Deseja restaurar os dados de demonstração originais com os 5 pacientes?')) {
-    PATIENTS = JSON.parse(JSON.stringify(DEFAULT_PATIENTS));
+    PATIENTS = buildDefaultPatients();
     USERS_DB = JSON.parse(JSON.stringify(DEFAULT_USERS_DB));
     saveStorage();
-    alert('Dados de demonstração restaurados com sucesso!');
-    location.reload();
+    showToast('Dados de demonstração restaurados!', 'success');
+    setTimeout(() => location.reload(), 400);
   }
 }
 
 let state = {
   role: 'patient',
+  physioName: 'Dra. Ana Ribeiro',
+  signupRole: 'patient',
   completed: {},
   current: EXERCISES[0],
   rating: null,
   exerciseOrigin: 'dash',
-  currentPatient: null,
-  iaAnalysisCompleted: false,
-  isCompensationSimulated: false,
-  isSkeletonVisible: true,
-  currentMotorStep: 1
+  patientOrigin: 'physio-list',
+  currentPatient: null
 };
 
 // UI HELPER: TOAST NOTIFICATIONS
+let toastTimer = null;
 function showToast(message, type = 'info') {
   const toast = document.getElementById('app-toast');
   if (!toast) return;
   toast.textContent = message;
   toast.className = 'show ' + type;
-  setTimeout(() => {
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
     toast.className = '';
-  }, 3200);
+  }, 2400);
 }
 
 // UI HELPER: PASSWORD VISIBILITY TOGGLE
@@ -2030,7 +2038,7 @@ function togglePasswordVisibility() {
   const pwdInput = document.getElementById('login-senha');
   const btn = document.getElementById('btn-toggle-password');
   if (!pwdInput) return;
-  
+
   if (pwdInput.type === 'password') {
     pwdInput.type = 'text';
     if (btn) btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
@@ -2045,7 +2053,7 @@ function toggleDemoAccounts() {
   const accordion = document.getElementById('demo-accordion');
   const chevron = document.getElementById('demo-chevron');
   if (!accordion) return;
-  
+
   const isHidden = accordion.style.display === 'none';
   accordion.style.display = isHidden ? 'block' : 'none';
   if (chevron) {
@@ -2062,7 +2070,7 @@ function toggleTheme() {
   try {
     localStorage.setItem('fisio_theme', next);
   } catch (e) {}
-  
+
   const icon = document.getElementById('theme-icon');
   if (icon) icon.textContent = next === 'dark' ? '☀️' : '🌓';
 }
@@ -2092,7 +2100,7 @@ function initApp() {
       ['s-exercicios', 'list', 'Exercícios'],
       ['s-evolucao', 'chart', 'Evolução'],
       ['s-perfil', 'person', 'Perfil']
-    ].map(([id, ic, label]) => 
+    ].map(([id, ic, label]) =>
       `<button class="navitem" onclick="show('${id}')"><span class="ic">${ICONS[ic]}</span>${label}</button>`
     ).join('');
   }
@@ -2101,9 +2109,9 @@ function initApp() {
     navPhysio.innerHTML = [
       ['s-physio-dash', 'home', 'Início'],
       ['s-physio-list', 'list', 'Pacientes'],
-      ['s-evolucao', 'chart', 'Evolução'],
-      ['s-perfil', 'person', 'Perfil']
-    ].map(([id, ic, label]) => 
+      ['s-physio-evolucao', 'chart', 'Evolução'],
+      ['s-physio-perfil', 'person', 'Perfil']
+    ].map(([id, ic, label]) =>
       `<button class="navitem" onclick="show('${id}')"><span class="ic">${ICONS[ic]}</span>${label}</button>`
     ).join('');
   }
@@ -2120,19 +2128,19 @@ function renderLoginDemoCards() {
     const pMatch = PATIENTS.find(p => p.id === u.patientId);
     if (u.role === 'physio') {
       return `
-        <div class="demo-user-card physio-chip" onclick="quickLogin('${u.email}')">
-          <div style="font-weight:700; color:var(--primary-700); font-size:13px;">${u.nome}</div>
+        <div class="demo-user-card physio-chip" onclick="quickLogin('${escapeHTML(u.email)}')">
+          <div style="font-weight:700; color:var(--primary-700); font-size:13px;">${escapeHTML(u.nome)}</div>
           <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">Acesso Profissional Fisioterapeuta</div>
         </div>
       `;
     }
     return `
-      <div class="demo-user-card" onclick="quickLogin('${u.email}')">
+      <div class="demo-user-card" onclick="quickLogin('${escapeHTML(u.email)}')">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-weight:700; color:var(--text-main); font-size:13px;">${pMatch ? pMatch.name : u.email}</span>
+          <span style="font-weight:700; color:var(--text-main); font-size:13px;">${escapeHTML(pMatch ? pMatch.name : u.email)}</span>
           <span class="tag tag-teal" style="font-size:10px;">${pMatch ? pMatch.exercises.length : 0} treinos</span>
         </div>
-        <div style="font-size:11.5px; color:var(--primary-700); font-weight:600; margin-top:3px;">${pMatch ? pMatch.condition : 'Paciente'}</div>
+        <div style="font-size:11.5px; color:var(--primary-700); font-weight:600; margin-top:3px;">${escapeHTML(pMatch ? pMatch.condition : 'Paciente')}</div>
       </div>
     `;
   }).join('');
@@ -2146,23 +2154,55 @@ function show(id) {
     target.classList.add('active');
     target.scrollTop = 0;
   }
+  if (id === 's-dash') renderDashboard();
   if (id === 's-evolucao') renderEvolution();
   if (id === 's-exercicios') renderExerciciosScreen();
   if (id === 's-perfil') renderProfileScreen();
+  if (id === 's-physio-dash') {
+    renderAttention();
+    const phCount = document.getElementById('physio-patient-count');
+    if (phCount) phCount.textContent = PATIENTS.length;
+    const phSess = document.getElementById('physio-session-count');
+    if (phSess) phSess.textContent = PATIENTS.reduce((sum, p) => sum + computePatientMetrics(p).totalSessions, 0);
+  }
+  if (id === 's-physio-list') renderPatientList();
+  if (id === 's-physio-evolucao') renderPhysioEvolution();
+  if (id === 's-physio-perfil') renderPhysioProfile();
   syncNav(id);
+}
+
+function sobreBack() {
+  show(state.role === 'physio' ? 's-physio-perfil' : 's-perfil');
+}
+
+// RESOLVE ABA ATIVA RESPEITANDO A ORIGEM
+function getActiveTabId(screenId) {
+  if (state.role === 'patient') {
+    if (screenId === 's-exercise' || screenId === 's-checkin') {
+      if (state.exerciseOrigin === 'exercicios') return 's-exercicios';
+      if (state.exerciseOrigin === 'perfil') return 's-perfil';
+      return 's-dash';
+    }
+    if (screenId === 's-sobre') return 's-perfil';
+    return screenId;
+  } else {
+    if (screenId === 's-physio-patient' || screenId === 's-exercise') {
+      if (state.patientOrigin === 'physio-dash') return 's-physio-dash';
+      if (state.patientOrigin === 'physio-evolucao') return 's-physio-evolucao';
+      return 's-physio-list';
+    }
+    if (screenId === 's-sobre') return 's-physio-perfil';
+    return screenId;
+  }
 }
 
 // SINCRONIZAÇÃO DE NAVEGAÇÃO (DESKTOP SIDEBAR + MOBILE BOTTOM BAR)
 function syncNav(id) {
   const isAuthScreen = (id === 's-login' || id === 's-signup');
   const sidebar = document.getElementById('app-sidebar');
-  
+
   if (sidebar) {
-    if (isAuthScreen) {
-      sidebar.classList.remove('show-sidebar');
-    } else {
-      sidebar.classList.add('show-sidebar');
-    }
+    sidebar.classList.toggle('show-sidebar', !isAuthScreen);
   }
 
   const navPatient = document.getElementById('nav-patient');
@@ -2174,6 +2214,8 @@ function syncNav(id) {
     return;
   }
 
+  const activeTabId = getActiveTabId(id);
+
   // Define itens da sidebar
   const sidebarNav = document.getElementById('sidebar-nav');
   if (sidebarNav) {
@@ -2183,50 +2225,44 @@ function syncNav(id) {
       { id: 's-evolucao', icon: 'chart', label: 'Minha Evolução' },
       { id: 's-perfil', icon: 'person', label: 'Meu Perfil' }
     ] : [
-      { id: 's-physio-dash', icon: 'home', label: 'Dashboard Geral' },
-      { id: 's-physio-list', icon: 'list', label: 'Diretório de Pacientes' },
-      { id: 's-evolucao', icon: 'chart', label: 'Evolução Clínica' },
-      { id: 's-perfil', icon: 'person', label: 'Configurações' }
+      { id: 's-physio-dash', icon: 'home', label: 'Painel Geral' },
+      { id: 's-physio-list', icon: 'list', label: 'Pacientes' },
+      { id: 's-physio-evolucao', icon: 'chart', label: 'Evolução Clínica' },
+      { id: 's-physio-perfil', icon: 'person', label: 'Perfil Profissional' }
     ];
 
-    const currentScreenId = id;
-    sidebarNav.innerHTML = navItems.map(item => {
-      const isAct = (item.id === currentScreenId) || 
-                    (item.id === 's-dash' && ['s-exercise', 's-ia-analysis', 's-checkin'].includes(currentScreenId)) ||
-                    (item.id === 's-physio-dash' && currentScreenId === 's-physio-patient');
-      return `
-        <button class="sidebar-nav-item ${isAct ? 'active' : ''}" onclick="show('${item.id}')">
-          ${ICONS[item.icon]}
-          <span>${item.label}</span>
-        </button>
-      `;
-    }).join('');
+    sidebarNav.innerHTML = navItems.map(item => `
+      <button class="sidebar-nav-item ${item.id === activeTabId ? 'active' : ''}" onclick="show('${item.id}')">
+        ${ICONS[item.icon]}
+        <span>${item.label}</span>
+      </button>
+    `).join('');
   }
 
   // Atualiza usuário na sidebar
   const sbAvatar = document.getElementById('sidebar-user-avatar');
   const sbName = document.getElementById('sidebar-user-name');
   const sbRole = document.getElementById('sidebar-user-role');
-  
+
   if (state.role === 'patient' && state.currentPatient) {
     const initials = state.currentPatient.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
     if (sbAvatar) sbAvatar.textContent = initials;
     if (sbName) sbName.textContent = state.currentPatient.name;
     if (sbRole) sbRole.textContent = state.currentPatient.condition;
   } else if (state.role === 'physio') {
-    if (sbAvatar) sbAvatar.textContent = 'AR';
-    if (sbName) sbName.textContent = 'Dr. Ana Ribeiro';
+    const initials = state.physioName.replace(/^Dra?\.\s*/i, '').split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'AR';
+    if (sbAvatar) sbAvatar.textContent = initials;
+    if (sbName) sbName.textContent = state.physioName;
     if (sbRole) sbRole.textContent = 'Fisioterapeuta';
   }
 
   // Sincroniza barra mobile
   const activeBar = state.role === 'patient' ? navPatient : navPhysio;
   if (activeBar && activeBar.style.display !== 'none') {
-    const map = state.role === 'patient'
-      ? { 's-dash': 0, 's-exercicios': 1, 's-exercise': 1, 's-ia-analysis': 1, 's-checkin': 1, 's-evolucao': 2, 's-perfil': 3, 's-sobre': 3 }
-      : { 's-physio-dash': 0, 's-physio-list': 1, 's-physio-patient': 1, 's-exercise': 1, 's-ia-analysis': 1, 's-evolucao': 2, 's-perfil': 3, 's-sobre': 3 };
-
-    const idx = map[id];
+    const order = state.role === 'patient'
+      ? ['s-dash', 's-exercicios', 's-evolucao', 's-perfil']
+      : ['s-physio-dash', 's-physio-list', 's-physio-evolucao', 's-physio-perfil'];
+    const idx = order.indexOf(activeTabId);
     activeBar.querySelectorAll('.navitem').forEach((b, i) => b.classList.toggle('active', i === idx));
   }
 }
@@ -2239,48 +2275,83 @@ function doLogout() {
   showToast('Sessão encerrada com sucesso.', 'info');
 }
 
+// CADASTRO COM ESCOLHA DE PERFIL E VALIDAÇÃO COMPLETA
+function setSignupRole(role) {
+  state.signupRole = role;
+  const btnP = document.getElementById('signup-role-patient');
+  const btnF = document.getElementById('signup-role-physio');
+  if (btnP) btnP.classList.toggle('active', role === 'patient');
+  if (btnF) btnF.classList.toggle('active', role === 'physio');
+}
+
+function setFieldError(id, msg) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (msg) {
+    el.textContent = msg;
+    el.style.display = 'block';
+  } else {
+    el.textContent = '';
+    el.style.display = 'none';
+  }
+}
+
 function doSignup() {
   const nome = document.getElementById('signup-nome').value.trim();
-  const email = document.getElementById('signup-email').value.trim();
+  const email = document.getElementById('signup-email').value.trim().toLowerCase();
   const senha = document.getElementById('signup-senha').value;
 
-  if (!nome) {
-    alert('Por favor, informe seu nome completo.');
-    return;
+  setFieldError('err-signup-nome', '');
+  setFieldError('err-signup-email', '');
+  setFieldError('err-signup-senha', '');
+
+  let hasError = false;
+  if (nome.length < 2) {
+    setFieldError('err-signup-nome', 'Informe seu nome completo (mínimo 2 caracteres).');
+    hasError = true;
   }
-  if (!email) {
-    alert('Por favor, informe seu e-mail.');
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    setFieldError('err-signup-email', 'Digite um endereço de e-mail válido.');
+    hasError = true;
+  } else if (USERS_DB.some(u => u.email.toLowerCase() === email)) {
+    setFieldError('err-signup-email', 'Este e-mail já está cadastrado.');
+    hasError = true;
+  }
+  if (!senha || senha.length < 4) {
+    setFieldError('err-signup-senha', 'A senha deve ter pelo menos 4 caracteres.');
+    hasError = true;
+  }
+
+  if (hasError) return;
+
+  if (state.signupRole === 'physio') {
+    USERS_DB.push({ email, pass: senha, role: 'physio', nome });
+    saveStorage();
+    renderLoginDemoCards();
+    goPhysio(nome);
+    showToast('Conta profissional criada com sucesso!', 'success');
     return;
   }
 
   const id = 'novo-' + Date.now();
   const novo = {
-    id: id,
+    id,
     name: nome,
     condition: 'Em avaliação inicial',
-    objective: 'Aguardando avaliação cinético-funcional com fisioterapeuta.',
-    guidelines: 'Aguardando definição da conduta cinesioterapêutica individualizada.',
+    objective: 'Aguardando avaliação com fisioterapeuta.',
+    guidelines: 'Aguardando definição da rotina de exercícios pelo fisioterapeuta.',
     exercises: [],
-    sessions: 0,
-    completed: 0,
-    evolution: 0,
-    freq: '—',
-    weekly: [0, 0, 0, 0],
-    lastSession: '—',
-    insight: 'Ainda não há dados suficientes para gerar um insight — aguardando a prescrição do fisioterapeuta.',
+    targetPerWeek: 3,
     obs: '',
     history: []
   };
 
   PATIENTS.push(novo);
-  USERS_DB.push({
-    email: email,
-    pass: senha || '1234',
-    role: 'patient',
-    patientId: id
-  });
+  USERS_DB.push({ email, pass: senha, role: 'patient', patientId: id });
 
   saveStorage();
+  renderLoginDemoCards();
   goPatient(id);
   showToast('Cadastro realizado com sucesso!', 'success');
 }
@@ -2303,7 +2374,7 @@ function doLogin() {
 
   const user = USERS_DB.find(u => u.email.toLowerCase() === email);
   if (!user || user.pass !== senha) {
-    err.textContent = 'E-mail ou senha inválidos. Utilize uma das contas de demonstração.';
+    err.textContent = 'E-mail ou senha inválidos. Verifique os dados ou use uma conta de demonstração.';
     err.style.display = 'block';
     return;
   }
@@ -2314,7 +2385,7 @@ function doLogin() {
   } else {
     goPatient(user.patientId);
   }
-  showToast(`Bem-vindo(a) ao Fisio em Casa!`, 'success');
+  showToast('Bem-vindo(a) ao Fisio em Casa!', 'success');
 }
 
 function quickLogin(email) {
@@ -2339,20 +2410,18 @@ function goPatient(patientId) {
   document.getElementById('nav-patient').style.display = 'flex';
   document.getElementById('nav-physio').style.display = 'none';
 
-  // Atualiza dados na tela de perfil e dashboard
   const pNome = document.getElementById('perfil-nome');
   if (pNome) pNome.textContent = p.name;
-  
+
   const pTipo = document.getElementById('perfil-tipo');
   if (pTipo) pTipo.textContent = 'Paciente · ' + p.condition;
-  
+
   const dGreeting = document.getElementById('dash-greeting');
   if (dGreeting) dGreeting.textContent = 'Olá, ' + p.name.split(' ')[0];
-  
+
   const dCond = document.getElementById('dash-condition');
   if (dCond) dCond.textContent = p.condition;
-  
-  // Saudação por horário
+
   const hour = new Date().getHours();
   const timeGreeting = hour < 12 ? 'BOM DIA' : (hour < 18 ? 'BOA TARDE' : 'BOA NOITE');
   const dTime = document.getElementById('dash-greeting-time');
@@ -2367,26 +2436,20 @@ function goPatient(patientId) {
 
 function goPhysio(nome) {
   state.role = 'physio';
+  state.physioName = nome || 'Dra. Ana Ribeiro';
   state.currentPatient = null;
 
   document.getElementById('nav-physio').style.display = 'flex';
   document.getElementById('nav-patient').style.display = 'none';
 
-  const n = nome || 'Dr. Ana Ribeiro';
-  const pNome = document.getElementById('perfil-nome');
-  if (pNome) pNome.textContent = n;
-  
-  const pTipo = document.getElementById('perfil-tipo');
-  if (pTipo) pTipo.textContent = 'Fisioterapeuta';
-  
   const phGreeting = document.getElementById('physio-greeting');
-  if (phGreeting) phGreeting.textContent = 'Olá, ' + n;
-  
+  if (phGreeting) phGreeting.textContent = 'Olá, ' + state.physioName;
+
   const phCount = document.getElementById('physio-patient-count');
   if (phCount) phCount.textContent = PATIENTS.length;
-  
+
   const phSess = document.getElementById('physio-session-count');
-  if (phSess) phSess.textContent = PATIENTS.reduce((sum, p) => sum + p.sessions, 0);
+  if (phSess) phSess.textContent = PATIENTS.reduce((sum, p) => sum + computePatientMetrics(p).totalSessions, 0);
 
   renderPatientList();
   renderAttention();
@@ -2394,23 +2457,32 @@ function goPhysio(nome) {
 }
 
 function renderAttention() {
-  const flagged = PATIENTS.filter(p => p.history && p.history[0] && p.history[0].rating === 'Difícil');
+  const flagged = PATIENTS.map(p => ({ patient: p, triage: evaluateTriage(p) }))
+    .filter(item => item.triage.needsAttention)
+    .sort((a, b) => (a.triage.severity === 'high' ? -1 : 1));
+
   const box = document.getElementById('physio-attention');
   if (!box) return;
 
   if (flagged.length === 0) {
-    box.innerHTML = '<p class="footnote" style="padding:16px; background:var(--bg-surface-alt); border-radius:var(--radius-md); text-align:center;">Todos os pacientes apresentaram execução confortável nas últimas sessões.</p>';
+    box.innerHTML = '<p class="footnote" style="padding:16px; background:var(--bg-surface-alt); border-radius:var(--radius-md); text-align:center;">Todos os pacientes estão em dia e sem alertas de dor ou dificuldade.</p>';
     return;
   }
-  box.innerHTML = flagged.map(p => `
-    <div class="exrow" onclick="openPatient('${p.id}')">
-      <div>
-        <div class="exname">${p.name}</div>
-        <div class="exsets">${p.condition} &middot; Última sessão relatada como desafiadora</div>
+
+  box.innerHTML = flagged.map(({ patient: p, triage }) => {
+    const tagClass = triage.severity === 'high' ? 'tag-coral' : 'tag-amber';
+    const tagText = triage.severity === 'high' ? 'Prioridade alta' : 'Acompanhar';
+    return `
+      <div class="exrow" onclick="openPatient('${escapeHTML(p.id)}', 'physio-dash')">
+        <div>
+          <div class="exname">${escapeHTML(p.name)}</div>
+          <div class="exsets">${escapeHTML(p.condition)}</div>
+          <div style="font-size:12px; color:var(--danger-text); font-weight:600; margin-top:4px;">${escapeHTML(triage.reasons.join(' · '))}</div>
+        </div>
+        <span class="tag ${tagClass}">${tagText}</span>
       </div>
-      <span class="tag tag-coral">Atenção Prioritária</span>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 
 function renderPatientList() {
@@ -2419,17 +2491,23 @@ function renderPatientList() {
 
   list.innerHTML = PATIENTS.map(p => {
     const initials = p.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-    const isAttention = p.history && p.history[0] && p.history[0].rating === 'Difícil';
-    const badge = isAttention ? '<span class="tag tag-coral">Requer atenção</span>' : `<span class="tag tag-teal">${p.evolution}% adesão</span>`;
-    
+    const triage = evaluateTriage(p);
+    const m = triage.metrics;
+    const badge = triage.severity === 'high'
+      ? '<span class="tag tag-coral">Requer atenção</span>'
+      : (triage.severity === 'medium'
+        ? '<span class="tag tag-amber">Baixa adesão</span>'
+        : `<span class="tag tag-teal">${m.currentWeekAdherence}% esta semana</span>`);
+
     return `
-      <div class="card card-hover" style="margin-bottom:12px; cursor:pointer;" onclick="openPatient('${p.id}')">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div class="card card-hover" style="margin-bottom:12px; cursor:pointer;" onclick="openPatient('${escapeHTML(p.id)}', 'physio-list')">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
           <div style="display:flex; align-items:center; gap:12px;">
-            <div class="sidebar-user-avatar">${initials}</div>
+            <div class="sidebar-user-avatar">${escapeHTML(initials)}</div>
             <div>
-              <div class="exname" style="font-size:15px;">${p.name}</div>
-              <div class="exsets">${p.condition} &middot; ${p.exercises.length} exercícios prescritos</div>
+              <div class="exname" style="font-size:15px;">${escapeHTML(p.name)}</div>
+              <div class="exsets">${escapeHTML(p.condition)} · ${p.exercises.length} exercícios</div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Último treino: ${escapeHTML(m.lastSessionText)}</div>
             </div>
           </div>
           <div>${badge}</div>
@@ -2439,18 +2517,78 @@ function renderPatientList() {
   }).join('');
 }
 
-function openPatient(id) {
+function renderPhysioEvolution() {
+  const allMetrics = PATIENTS.map(p => ({ patient: p, m: computePatientMetrics(p), triage: evaluateTriage(p) }));
+  const totalSessions = allMetrics.reduce((sum, x) => sum + x.m.totalSessions, 0);
+  const avgAdherence = allMetrics.length
+    ? Math.round(allMetrics.reduce((sum, x) => sum + x.m.currentWeekAdherence, 0) / allMetrics.length)
+    : 0;
+  const pains = allMetrics.map(x => x.m.avgPain).filter(v => v !== null);
+  const avgPain = pains.length ? (pains.reduce((a, b) => a + b, 0) / pains.length).toFixed(1) : '—';
+
+  const elAdh = document.getElementById('phev-adherence');
+  if (elAdh) elAdh.textContent = `${avgAdherence}%`;
+  const elPain = document.getElementById('phev-pain');
+  if (elPain) elPain.textContent = avgPain === '—' ? '—' : `${avgPain}/10`;
+  const elSess = document.getElementById('phev-sessions');
+  if (elSess) elSess.textContent = totalSessions;
+
+  const weeklyAvg = [0, 1, 2, 3].map(w => {
+    if (!allMetrics.length) return 0;
+    return Math.round(allMetrics.reduce((s, x) => s + x.m.weekly[w], 0) / allMetrics.length);
+  });
+
+  const bars = document.getElementById('phev-bars');
+  if (bars) {
+    bars.innerHTML = weeklyAvg.map((v, i) => `
+      <div class="barcol">
+        <div class="bar" style="height:${Math.max(v, 4)}%;"></div>
+        <div class="bar-lbl">S${i + 1} · ${v}%</div>
+      </div>
+    `).join('');
+  }
+
+  const list = document.getElementById('phev-patients');
+  if (list) {
+    list.innerHTML = allMetrics.map(({ patient: p, m, triage }) => {
+      const tagClass = triage.severity === 'high' ? 'tag-coral' : (triage.severity === 'medium' ? 'tag-amber' : 'tag-green');
+      const tagText = triage.severity === 'high' ? 'Atenção' : (triage.severity === 'medium' ? 'Acompanhar' : 'Estável');
+      return `
+        <div class="exrow" onclick="openPatient('${escapeHTML(p.id)}', 'physio-evolucao')">
+          <div>
+            <div class="exname">${escapeHTML(p.name)}</div>
+            <div class="exsets">${m.totalSessions} sessões · Semana: ${m.currentWeekAdherence}% · Dor média: ${m.avgPain !== null ? m.avgPain + '/10' : '—'}</div>
+          </div>
+          <span class="tag ${tagClass}">${tagText}</span>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+function renderPhysioProfile() {
+  const nome = state.physioName || 'Dra. Ana Ribeiro';
+  const initials = nome.replace(/^Dra?\.\s*/i, '').split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'AR';
+  const av = document.getElementById('phperfil-avatar');
+  if (av) av.textContent = initials;
+  const nm = document.getElementById('phperfil-nome');
+  if (nm) nm.textContent = nome;
+}
+
+function openPatient(id, origin) {
   const p = PATIENTS.find(pt => pt.id === id);
   if (!p) return;
   state.currentPatient = p;
+  state.patientOrigin = origin || 'physio-list';
+  const m = computePatientMetrics(p);
 
   document.getElementById('pp-name').textContent = p.name;
   document.getElementById('pp-condition').textContent = p.condition;
-  document.getElementById('pp-sessions').textContent = p.sessions;
-  document.getElementById('pp-completed').textContent = p.completed;
-  document.getElementById('pp-evolution').textContent = p.evolution + '%';
-  document.getElementById('pp-lastsession').textContent = p.lastSession;
-  document.getElementById('pp-insight').textContent = p.insight;
+  document.getElementById('pp-sessions').textContent = m.totalSessions;
+  document.getElementById('pp-completed').textContent = m.completedCount;
+  document.getElementById('pp-evolution').textContent = m.currentWeekAdherence + '%';
+  document.getElementById('pp-lastsession').textContent = m.lastSessionText;
+  document.getElementById('pp-insight').textContent = m.summaryText;
   document.getElementById('pp-obs').value = p.obs || '';
 
   const ppExList = document.getElementById('pp-exlist');
@@ -2458,12 +2596,12 @@ function openPatient(id) {
     ppExList.innerHTML = p.exercises.length ? p.exercises.map(exid => {
       const ex = EXERCISES.find(e => e.id === exid);
       if (!ex) return '';
-      return `<div class="exrow" onclick="openExercise('${ex.id}', 'physio')">
+      return `<div class="exrow" onclick="openExercise('${escapeHTML(ex.id)}', 'physio')">
         <div>
-          <div class="exname">${ex.name}</div>
-          <div class="exsets">${ex.objective || ex.why}</div>
+          <div class="exname">${escapeHTML(ex.name)}</div>
+          <div class="exsets">${escapeHTML(ex.objective || ex.why)}</div>
         </div>
-        <span class="exsets" style="font-weight:700; color:var(--primary);">${ex.sets}</span>
+        <span class="exsets" style="font-weight:700; color:var(--primary);">${escapeHTML(ex.sets)}</span>
       </div>`;
     }).join('') : '<p class="footnote">Nenhum exercício prescrito ainda.</p>';
   }
@@ -2476,7 +2614,7 @@ function savePhysioObservation() {
   const obs = document.getElementById('pp-obs').value.trim();
   state.currentPatient.obs = obs;
   saveStorage();
-  showToast('Orientação clínica do fisioterapeuta registrada com sucesso!', 'success');
+  showToast('Orientação clínica registrada com sucesso!', 'success');
 }
 
 function myExercises() {
@@ -2484,11 +2622,15 @@ function myExercises() {
   return ids.map(id => EXERCISES.find(e => e.id === id)).filter(Boolean);
 }
 
-// RENDERIZAÇÃO DO DASHBOARD DO PACIENTE COM CARDS MODERNOS
+// RENDERIZAÇÃO DO DASHBOARD DO PACIENTE
 function renderDashboard() {
   const mine = myExercises();
   const list = document.getElementById('dash-exlist');
   if (!list) return;
+
+  const totalMin = mine.reduce((sum, ex) => sum + parseMinutes(ex), 0);
+  const totalTimeEl = document.getElementById('dash-total-time');
+  if (totalTimeEl) totalTimeEl.textContent = `≈ ${totalMin} min no total`;
 
   if (mine.length === 0) {
     list.innerHTML = '<p class="footnote" style="text-align:center; padding:24px; background:var(--bg-surface); border-radius:var(--radius-lg);">Seu fisioterapeuta ainda não definiu sua rotina de exercícios.</p>';
@@ -2501,41 +2643,41 @@ function renderDashboard() {
   }
 
   document.getElementById('dash-start-btn').style.display = 'block';
-  
-  // Renderiza cards em grid moderno
+
   list.innerHTML = `
     <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:14px;">
       ${mine.map(ex => {
         const done = state.completed[ex.id];
         const tagClass = done ? 'tag-green' : 'tag-neutral';
         const tagText = done ? '✓ Concluído' : 'Pendente';
-        
-        // Miniatura visual
+
         let thumbHtml = '';
         if (ex.visualType === 'gif' && ex.gif) {
-          thumbHtml = `<img src="${ex.gif}" alt="${ex.name}" style="width:100%; height:100%; object-fit:cover;">`;
+          thumbHtml = `<img src="${escapeHTML(ex.gif)}" alt="${escapeHTML(ex.name)}" style="width:100%; height:100%; object-fit:cover;">`;
         } else {
           thumbHtml = `<div style="transform:scale(0.85); width:100%;">${EXERCISE_SVGS[ex.svgId] || ''}</div>`;
         }
 
+        const shortObj = ex.objective ? (ex.objective.length > 75 ? ex.objective.substring(0, 75) + '...' : ex.objective) : ex.why;
+
         return `
-          <div class="workout-card" onclick="openExercise('${ex.id}', 'dash')">
+          <div class="workout-card" onclick="openExercise('${escapeHTML(ex.id)}', 'dash')">
             <div class="workout-thumb">
               ${thumbHtml}
               <div class="workout-badge"><span class="tag ${tagClass}">${tagText}</span></div>
             </div>
             <div class="workout-info">
-              <div class="workout-title">${ex.name}</div>
+              <div class="workout-title">${escapeHTML(ex.name)}</div>
               <div style="font-size:12px; color:var(--text-muted); line-height:1.45; margin-bottom:4px;">
-                ${ex.objective ? (ex.objective.length > 75 ? ex.objective.substring(0, 75) + '...' : ex.objective) : ex.why}
+                ${escapeHTML(shortObj)}
               </div>
               <div class="workout-meta">
-                <span>🔄 ${ex.sets}</span>
-                <span>⏱ ${ex.time}</span>
+                <span>${escapeHTML(ex.sets)}</span>
+                <span>${escapeHTML(ex.time)}</span>
               </div>
             </div>
-            <button class="btn btn-secondary btn-sm" style="margin-top:auto;">
-              ${done ? 'Revisar exercício' : 'Iniciar exercício &rarr;'}
+            <button type="button" class="btn btn-secondary btn-sm" style="margin-top:auto;">
+              ${done ? 'Revisar exercício' : 'Iniciar exercício →'}
             </button>
           </div>
         `;
@@ -2543,18 +2685,18 @@ function renderDashboard() {
     </div>
   `;
 
-  const doneCount = Object.keys(state.completed).length;
+  const doneCount = mine.filter(ex => state.completed[ex.id]).length;
   const pctValue = Math.round((doneCount / mine.length) * 100);
   document.getElementById('dash-progress-fill').style.width = pctValue + '%';
   document.getElementById('dash-progress-txt').textContent = `${doneCount} de ${mine.length} concluídos`;
-  
+
   const pctEl = document.getElementById('dash-progress-pct');
   if (pctEl) pctEl.textContent = `${pctValue}%`;
 
   const btn = document.getElementById('dash-start-btn');
-  btn.textContent = doneCount === 0 
-    ? 'Começar treino de hoje &rarr;' 
-    : (doneCount < mine.length ? 'Continuar treino de hoje &rarr;' : 'Treino concluído! Ver evolução &rarr;');
+  btn.textContent = doneCount === 0
+    ? 'Começar treino de hoje →'
+    : (doneCount < mine.length ? 'Continuar treino de hoje →' : 'Treino concluído! Ver evolução →');
 }
 
 // RENDERIZAÇÃO DA TELA MEUS EXERCÍCIOS
@@ -2574,32 +2716,34 @@ function renderExerciciosScreen() {
         const done = state.completed[ex.id];
         const tagClass = done ? 'tag-green' : 'tag-neutral';
         const tagText = done ? '✓ Concluído' : 'Pendente';
-        
+
         let thumbHtml = '';
         if (ex.visualType === 'gif' && ex.gif) {
-          thumbHtml = `<img src="${ex.gif}" alt="${ex.name}" style="width:100%; height:100%; object-fit:cover;">`;
+          thumbHtml = `<img src="${escapeHTML(ex.gif)}" alt="${escapeHTML(ex.name)}" style="width:100%; height:100%; object-fit:cover;">`;
         } else {
           thumbHtml = `<div style="transform:scale(0.85); width:100%;">${EXERCISE_SVGS[ex.svgId] || ''}</div>`;
         }
 
+        const shortObj = ex.objective ? (ex.objective.length > 75 ? ex.objective.substring(0, 75) + '...' : ex.objective) : ex.why;
+
         return `
-          <div class="workout-card" onclick="openExercise('${ex.id}', 'exercicios')">
+          <div class="workout-card" onclick="openExercise('${escapeHTML(ex.id)}', 'exercicios')">
             <div class="workout-thumb">
               ${thumbHtml}
               <div class="workout-badge"><span class="tag ${tagClass}">${tagText}</span></div>
             </div>
             <div class="workout-info">
-              <div class="workout-title">${ex.name}</div>
+              <div class="workout-title">${escapeHTML(ex.name)}</div>
               <div style="font-size:12px; color:var(--text-muted); line-height:1.45; margin-bottom:4px;">
-                ${ex.objective ? (ex.objective.length > 75 ? ex.objective.substring(0, 75) + '...' : ex.objective) : ex.why}
+                ${escapeHTML(shortObj)}
               </div>
               <div class="workout-meta">
-                <span>🔄 ${ex.sets}</span>
-                <span>⏱ ${ex.time}</span>
+                <span>${escapeHTML(ex.sets)}</span>
+                <span>${escapeHTML(ex.time)}</span>
               </div>
             </div>
-            <button class="btn btn-secondary btn-sm" style="margin-top:auto;">
-              ${done ? 'Ver instruções' : 'Praticar &rarr;'}
+            <button type="button" class="btn btn-secondary btn-sm" style="margin-top:auto;">
+              ${done ? 'Ver instruções' : 'Praticar →'}
             </button>
           </div>
         `;
@@ -2634,30 +2778,30 @@ function renderProfileScreen() {
   const exListEl = document.getElementById('perfil-exlist');
   if (exListEl) {
     const mine = myExercises();
-    exListEl.innerHTML = mine.map(ex => `
-      <div class="exrow" onclick="openExercise('${ex.id}', 'perfil')">
+    exListEl.innerHTML = mine.length ? mine.map(ex => `
+      <div class="exrow" onclick="openExercise('${escapeHTML(ex.id)}', 'perfil')">
         <div>
-          <div class="exname">${ex.name}</div>
-          <div class="exsets">${ex.sets} &middot; ${ex.time}</div>
+          <div class="exname">${escapeHTML(ex.name)}</div>
+          <div class="exsets">${escapeHTML(ex.sets)} · ${escapeHTML(ex.time)}</div>
         </div>
-        <span class="tag tag-teal" style="font-size:11px;">Visualizar &rarr;</span>
+        <span class="tag tag-teal" style="font-size:11px;">Visualizar →</span>
       </div>
-    `).join('');
+    `).join('') : '<p class="footnote">Nenhum exercício prescrito ainda.</p>';
   }
 
   const chipsEl = document.getElementById('perfil-patient-chips');
   if (chipsEl) {
     chipsEl.innerHTML = PATIENTS.map(pt => `
-      <button class="btn btn-secondary btn-sm ${pt.id === p.id ? 'btn-primary' : ''}" style="width:auto;" onclick="goPatient('${pt.id}')">
-        ${pt.name} (${pt.condition.split('(')[0].trim()})
+      <button type="button" class="btn btn-secondary btn-sm ${pt.id === p.id ? 'btn-primary' : ''}" style="width:auto;" onclick="goPatient('${escapeHTML(pt.id)}')">
+        ${escapeHTML(pt.name)} (${escapeHTML(pt.condition.split('(')[0].trim())})
       </button>
     `).join('');
   }
 }
 
 function beginTraining() {
-  const doneCount = Object.keys(state.completed).length;
   const mine = myExercises();
+  const doneCount = mine.filter(ex => state.completed[ex.id]).length;
   if (doneCount >= mine.length) {
     show('s-evolucao');
     return;
@@ -2674,12 +2818,14 @@ function openExercise(id, origin) {
 
   state.current = ex;
   state.exerciseOrigin = origin || 'dash';
-  state.iaAnalysisCompleted = false;
 
   document.getElementById('ex-title').textContent = ex.name;
   document.getElementById('ex-sets').textContent = ex.sets;
   document.getElementById('ex-time').textContent = ex.time;
-  
+
+  const restEl = document.getElementById('ex-rest');
+  if (restEl) restEl.textContent = `${getExerciseRestSec(ex)} segundos`;
+
   const objEl = document.getElementById('ex-objective');
   if (objEl) objEl.textContent = ex.objective || ex.why;
 
@@ -2689,27 +2835,26 @@ function openExercise(id, origin) {
       'Respeite a sensação de conforto e não insista em movimentos com dor aguda.',
       'Mantenha a respiração suave durante toda a execução.',
       'Consulte seu fisioterapeuta caso sinta insegurança na postura.'
-    ]).map(p => `<li>${p}</li>`).join('');
+    ]).map(p => `<li>${escapeHTML(p)}</li>`).join('');
   }
 
   document.getElementById('ex-joints').textContent = ex.joints;
-  
+
   const planesEl = document.getElementById('ex-planes');
   if (planesEl) planesEl.textContent = ex.planes || 'Plano Sagital · Eixo Látero-Lateral';
-  
+
   document.getElementById('ex-moves').textContent = ex.moves;
   document.getElementById('ex-muscles').textContent = ex.muscles;
-  
+
   const antSynEl = document.getElementById('ex-antagonists-synergists');
   if (antSynEl) antSynEl.textContent = ex.antagonistsSynergists || 'Antagonistas e estabilizadores articulares.';
-  
+
   const leverEl = document.getElementById('ex-lever');
   if (leverEl) leverEl.textContent = ex.lever || '3ª Classe (Interpotente)';
-  
-  document.getElementById('ex-why').textContent = ex.why;
-  document.getElementById('ex-steps').innerHTML = ex.steps.map(s => `<li>${s}</li>`).join('');
 
-  // Demonstração visual: GIF ou SVG vetorial anatômico
+  document.getElementById('ex-why').textContent = ex.why;
+  document.getElementById('ex-steps').innerHTML = ex.steps.map(s => `<li>${escapeHTML(s)}</li>`).join('');
+
   const gifImg = document.getElementById('ex-gif-img');
   const svgContainer = document.getElementById('ex-svg-container');
   const gifCaption = document.getElementById('ex-gif-caption');
@@ -2725,7 +2870,7 @@ function openExercise(id, origin) {
     if (gifImg) gifImg.style.display = 'none';
     if (svgContainer) {
       svgContainer.style.display = 'block';
-      svgContainer.innerHTML = EXERCISE_SVGS[ex.svgId] || '<p class="footnote">Ilustração anatômica em preparação.</p>';
+      svgContainer.innerHTML = EXERCISE_SVGS[ex.svgId] || '<p class="footnote">Ilustração indisponível.</p>';
     }
   }
 
@@ -2737,240 +2882,6 @@ function openExercise(id, origin) {
   document.getElementById('ex-complete-btn').style.display = fromPhysio ? 'none' : 'block';
   document.getElementById('ex-voltar-btn').style.display = fromPhysio ? 'block' : 'none';
 
-  show('s-exercise');
-}
-
-// INICIAR FLUXO DE ANÁLISE POR IA (SIMULAÇÃO EDUCATIVA)
-function startIaFlow() {
-  state.iaAnalysisCompleted = true;
-  renderIaScreen();
-  show('s-ia-analysis');
-}
-
-// RENDERIZAR TELA DE ANÁLISE BIOMECÂNICA POR IA (MEDIAPIPE POSE)
-function renderIaScreen() {
-  const ex = state.current;
-  if (!ex) return;
-
-  state.isCompensationSimulated = false;
-  state.isSkeletonVisible = true;
-  state.currentMotorStep = 1;
-
-  document.getElementById('ia-title').textContent = 'Análise por IA · ' + ex.name;
-
-  // Visual subjacente
-  const gifEl = document.getElementById('ia-gif-img');
-  const svgUnder = document.getElementById('ia-svg-under');
-  if (ex.visualType === 'gif' && ex.gif) {
-    if (gifEl) {
-      gifEl.src = ex.gif;
-      gifEl.style.display = 'block';
-    }
-    if (svgUnder) svgUnder.style.display = 'none';
-  } else {
-    if (gifEl) gifEl.style.display = 'none';
-    if (svgUnder) {
-      svgUnder.style.display = 'block';
-      svgUnder.innerHTML = EXERCISE_SVGS[ex.svgId] || '';
-    }
-  }
-
-  // Atualiza marcos anatômicos do MediaPipe Pose
-  const lm = ex.aiLandmarks || {
-    hip: { cx: 135, cy: 65, label: 'Ponto Superior' },
-    knee: { cx: 152, cy: 120, label: 'Ponto Articular' },
-    ankle: { cx: 140, cy: 175, label: 'Ponto Distal' },
-    arc: 'M 145 106 A 18 18 0 0 1 155 134'
-  };
-
-  const ptHip = document.getElementById('ia-pt-hip');
-  const ptKnee = document.getElementById('ia-pt-knee');
-  const ptAnkle = document.getElementById('ia-pt-ankle');
-  const segThigh = document.getElementById('ia-seg-thigh');
-  const segShank = document.getElementById('ia-seg-shank');
-  const angleArc = document.getElementById('ia-angle-arc');
-  const plumbLine = document.getElementById('ia-plumb-line');
-  const lblHip = document.getElementById('ia-lbl-hip');
-  const lblKnee = document.getElementById('ia-lbl-knee');
-  const lblAnkle = document.getElementById('ia-lbl-ankle');
-
-  if (ptHip) { ptHip.setAttribute('cx', lm.hip.cx); ptHip.setAttribute('cy', lm.hip.cy); ptHip.setAttribute('fill', '#2DD4BF'); }
-  if (ptKnee) { ptKnee.setAttribute('cx', lm.knee.cx); ptKnee.setAttribute('cy', lm.knee.cy); ptKnee.setAttribute('fill', '#0D9488'); ptKnee.setAttribute('stroke', '#2DD4BF'); }
-  if (ptAnkle) { ptAnkle.setAttribute('cx', lm.ankle.cx); ptAnkle.setAttribute('cy', lm.ankle.cy); ptAnkle.setAttribute('fill', '#2DD4BF'); }
-  
-  if (segThigh) {
-    segThigh.setAttribute('x1', lm.hip.cx); segThigh.setAttribute('y1', lm.hip.cy);
-    segThigh.setAttribute('x2', lm.knee.cx); segThigh.setAttribute('y2', lm.knee.cy);
-    segThigh.setAttribute('stroke', '#2DD4BF');
-  }
-  if (segShank) {
-    segShank.setAttribute('x1', lm.knee.cx); segShank.setAttribute('y1', lm.knee.cy);
-    segShank.setAttribute('x2', lm.ankle.cx); segShank.setAttribute('y2', lm.ankle.cy);
-    segShank.setAttribute('stroke', '#2DD4BF');
-  }
-  if (angleArc && lm.arc) {
-    angleArc.setAttribute('d', lm.arc);
-    angleArc.setAttribute('stroke', '#F59E0B');
-  }
-  if (plumbLine) {
-    plumbLine.setAttribute('x1', lm.hip.cx);
-    plumbLine.setAttribute('x2', lm.hip.cx);
-  }
-
-  if (lblHip) lblHip.textContent = lm.hip.label;
-  if (lblKnee) { lblKnee.textContent = lm.knee.label; lblKnee.setAttribute('fill', '#F59E0B'); }
-  if (lblAnkle) lblAnkle.textContent = lm.ankle.label;
-
-  // Atualiza métricas
-  const m = ex.aiMetrics || {
-    angle: '88°', angleTarget: '✓ Alvo atingido',
-    align: '0° desvio', alignStatus: '✓ Alinhamento seguro',
-    symm: '50% D · 50% E', symmStatus: '✓ Balanceado',
-    time: '2.0 s', timeStatus: '✓ Controlado'
-  };
-
-  document.getElementById('ia-val-angle').textContent = m.angle;
-  document.getElementById('ia-status-angle').textContent = m.angleTarget;
-  document.getElementById('ia-val-align').textContent = m.align;
-  document.getElementById('ia-status-align').textContent = m.alignStatus;
-  document.getElementById('ia-val-symm').textContent = m.symm;
-  document.getElementById('ia-status-symm').textContent = m.symmStatus;
-  document.getElementById('ia-val-time').textContent = m.time;
-  document.getElementById('ia-status-time').textContent = m.timeStatus;
-
-  const angleBadge = document.getElementById('ia-badge-angle');
-  if (angleBadge) {
-    angleBadge.textContent = 'Ângulo: ' + m.angle;
-    angleBadge.style.background = 'rgba(13, 148, 136, 0.95)';
-  }
-  const trackState = document.getElementById('ia-tracking-state');
-  if (trackState) trackState.textContent = 'Simulação Ativa (33 Pontos)';
-
-  // Feedback clínico positivo
-  document.getElementById('ia-feedback-text').textContent = ex.aiFeedbackPositive || 'Movimento executado dentro do padrão cinesiológico recomendado.';
-
-  // Ficha biomecânica
-  document.getElementById('ia-bio-joints').textContent = ex.joints;
-  document.getElementById('ia-bio-planes').textContent = ex.planes || 'Plano Sagital · Eixo Látero-Lateral';
-  document.getElementById('ia-bio-agonists').textContent = ex.muscles;
-  document.getElementById('ia-bio-antagonists').textContent = ex.antagonistsSynergists ? ex.antagonistsSynergists.split('. ')[0] : 'Antagonistas fisiológicos';
-  document.getElementById('ia-bio-synergists').textContent = ex.antagonistsSynergists || 'Estabilizadores do core e pelve';
-  document.getElementById('ia-bio-contraction').textContent = ex.contraction || 'Excêntrica / Concêntrica';
-  document.getElementById('ia-bio-lever').textContent = ex.lever || '3ª Classe (Interpotente)';
-  document.getElementById('ia-bio-why').textContent = ex.why;
-
-  // Botões
-  const compBtn = document.getElementById('btn-valgo-txt');
-  if (compBtn) compBtn.textContent = 'Simular Desvio Postural';
-  const skelBtn = document.getElementById('btn-skel-txt');
-  if (skelBtn) skelBtn.textContent = 'Ocultar Esqueleto';
-
-  // Inicializa stepper do controle motor
-  selectMotorStep(1);
-}
-
-// SIMULAÇÃO INTERATIVA DE COMPENSAÇÃO POSTURAL (VALGO / BÁSCULA)
-function toggleIaValgusSimulation() {
-  const ex = state.current;
-  if (!ex) return;
-
-  state.isCompensationSimulated = !state.isCompensationSimulated;
-  const lm = ex.aiLandmarks;
-  if (!lm) return;
-
-  const ptKnee = document.getElementById('ia-pt-knee');
-  const segThigh = document.getElementById('ia-seg-thigh');
-  const segShank = document.getElementById('ia-seg-shank');
-  const lblKnee = document.getElementById('ia-lbl-knee');
-  const badgeAngle = document.getElementById('ia-badge-angle');
-  const valAlign = document.getElementById('ia-val-align');
-  const statusAlign = document.getElementById('ia-status-align');
-  const feedbackTxt = document.getElementById('ia-feedback-text');
-  const btnTxt = document.getElementById('btn-valgo-txt');
-
-  if (state.isCompensationSimulated) {
-    const medialCx = lm.knee.cx - 22;
-    if (ptKnee) {
-      ptKnee.setAttribute('cx', medialCx);
-      ptKnee.setAttribute('fill', '#EF4444');
-      ptKnee.setAttribute('stroke', '#FFFFFF');
-    }
-    if (segThigh) {
-      segThigh.setAttribute('x2', medialCx);
-      segThigh.setAttribute('stroke', '#F59E0B');
-    }
-    if (segShank) {
-      segShank.setAttribute('x1', medialCx);
-      segShank.setAttribute('stroke', '#F59E0B');
-    }
-    if (lblKnee) {
-      lblKnee.setAttribute('x', medialCx - 70);
-      lblKnee.setAttribute('fill', '#EF4444');
-      lblKnee.textContent = 'Desvio (+14°)';
-    }
-
-    if (badgeAngle) {
-      badgeAngle.textContent = '⚠ Desvio Postural (+14°)';
-      badgeAngle.style.background = 'rgba(239, 68, 68, 0.95)';
-    }
-
-    if (valAlign) valAlign.textContent = 'Desvio 14°';
-    if (statusAlign) {
-      statusAlign.textContent = '⚠ Compensação';
-      statusAlign.style.background = '#FEF2F2';
-      statusAlign.style.color = '#EF4444';
-    }
-
-    if (feedbackTxt) {
-      feedbackTxt.textContent = ex.aiFeedbackCorrection || 'Atenção ao alinhamento: Houve deslocamento medial. Na próxima repetição, ative os estabilizadores da pelve e mantenha o alinhamento correto.';
-    }
-
-    if (btnTxt) btnTxt.textContent = 'Restaurar Alinhamento Neutro';
-    showToast('Simulação: compensação postural ativada.', 'warning');
-  } else {
-    renderIaScreen();
-    showToast('Alinhamento neutro restaurado.', 'success');
-  }
-}
-
-// OCULTAR/EXIBIR ESQUELETO DE RASTREAMENTO
-function toggleIaSkeleton() {
-  state.isSkeletonVisible = !state.isSkeletonVisible;
-  const svg = document.getElementById('ia-hud-svg');
-  const btnTxt = document.getElementById('btn-skel-txt');
-  if (svg) {
-    svg.style.display = state.isSkeletonVisible ? 'block' : 'none';
-  }
-  if (btnTxt) {
-    btnTxt.textContent = state.isSkeletonVisible ? 'Ocultar Esqueleto' : 'Exibir Esqueleto';
-  }
-}
-
-// SELEÇÃO DO PASSO NO CICLO DE CONTROLE MOTOR
-function selectMotorStep(stepNum) {
-  state.currentMotorStep = stepNum;
-  const btns = document.querySelectorAll('#motor-stepper .motor-step-btn');
-  btns.forEach((b, idx) => {
-    b.classList.toggle('active', (idx + 1) === stepNum);
-  });
-
-  const ex = state.current;
-  if (!ex || !ex.motorSteps || !ex.motorSteps[stepNum - 1]) return;
-
-  const st = ex.motorSteps[stepNum - 1];
-  const titleEl = document.getElementById('motor-step-title');
-  const descEl = document.getElementById('motor-step-desc');
-  if (titleEl) titleEl.textContent = st.title;
-  if (descEl) descEl.textContent = st.desc;
-}
-
-// AVANÇAR DA IA PARA O CHECK-IN
-function proceedFromIaToCheckin() {
-  state.iaAnalysisCompleted = true;
-  openCheckin();
-}
-
-function iaBack() {
   show('s-exercise');
 }
 
@@ -2988,30 +2899,10 @@ function exerciseBack() {
 
 function openCheckin() {
   document.getElementById('check-exname').textContent = state.current.name;
-  document.getElementById('check-exsets').textContent = state.current.sets.replace('×', ' séries × ') + ' repetições';
+  document.getElementById('check-exsets').textContent = state.current.sets;
   document.getElementById('check-note').value = '';
   state.rating = null;
   document.querySelectorAll('#s-checkin .seg-btn').forEach(b => b.classList.remove('active'));
-
-  const iaStatusBox = document.getElementById('check-ia-status');
-  const iaStatusTxt = document.getElementById('check-ia-text');
-  if (iaStatusBox && iaStatusTxt) {
-    if (state.iaAnalysisCompleted) {
-      iaStatusBox.style.display = 'flex';
-      iaStatusBox.style.background = 'var(--primary-light)';
-      iaStatusBox.style.borderLeftColor = 'var(--primary)';
-      const angle = state.current.aiMetrics ? state.current.aiMetrics.angle : '88°';
-      iaStatusTxt.textContent = `Análise por IA concluída: Alinhamento seguro (${angle})`;
-      iaStatusTxt.style.color = 'var(--primary-800)';
-    } else {
-      iaStatusBox.style.display = 'flex';
-      iaStatusBox.style.background = 'var(--bg-surface-alt)';
-      iaStatusBox.style.borderLeftColor = 'var(--warning)';
-      iaStatusTxt.textContent = 'Check-in manual (sem análise por câmera)';
-      iaStatusTxt.style.color = 'var(--warning-text)';
-    }
-  }
-
   show('s-checkin');
 }
 
@@ -3029,21 +2920,17 @@ function saveCheckin(dest) {
     const ratingLabel = ratingMap[state.rating] || 'Tranquilo';
     const note = document.getElementById('check-note').value.trim();
 
-    state.currentPatient.completed = (state.currentPatient.completed || 0) + 1;
-    state.currentPatient.lastSession = `hoje · ${state.current.name} · ${ratingLabel}`;
-
-    if (!state.currentPatient.history) state.currentPatient.history = [];
+    if (!Array.isArray(state.currentPatient.history)) state.currentPatient.history = [];
     state.currentPatient.history.unshift({
-      label: `Sessão ${ (state.currentPatient.sessions || 0) + 1 } — ${state.current.name}`,
+      date: daysAgoISO(0),
+      exerciseId: state.current.id,
+      label: state.current.name,
       rating: ratingLabel,
-      note: note
+      pain: state.rating === 'dificil' ? 6 : (state.rating === 'medio' ? 3 : 1),
+      completedAll: 'sim',
+      durationMin: parseMinutes(state.current),
+      note
     });
-
-    const mine = myExercises();
-    const doneCount = Object.keys(state.completed).length;
-    if (doneCount >= mine.length && mine.length > 0) {
-      state.currentPatient.sessions = (state.currentPatient.sessions || 0) + 1;
-    }
 
     saveStorage();
   }
@@ -3077,32 +2964,35 @@ function saveCheckin(dest) {
 
 function renderEvolution() {
   const p = state.currentPatient || PATIENTS[0];
-  document.getElementById('ev-title').textContent = state.role === 'patient' 
-    ? 'Minha Evolução' 
-    : 'Evolução — ' + p.name;
-  document.getElementById('ev-sessions').textContent = p.sessions;
-  document.getElementById('ev-completed').textContent = p.completed;
-  document.getElementById('ev-freq').textContent = p.freq;
+  const m = computePatientMetrics(p);
 
-  const weeklyBars = p.weekly || [50, 60, 70, 80];
-  document.getElementById('ev-bars').innerHTML = weeklyBars.map((v, i) => `
+  document.getElementById('ev-title').textContent = state.role === 'patient'
+    ? 'Minha Evolução'
+    : 'Evolução — ' + p.name;
+  document.getElementById('ev-sessions').textContent = m.totalSessions;
+  document.getElementById('ev-completed').textContent = m.completedCount;
+  document.getElementById('ev-freq').textContent = m.freqLabel;
+
+  document.getElementById('ev-bars').innerHTML = m.weekly.map((v, i) => `
     <div class="barcol">
       <div class="bar" style="height:${Math.max(v, 4)}%;"></div>
-      <div class="bar-lbl">S${i + 1} &middot; ${v}%</div>
+      <div class="bar-lbl">S${i + 1} · ${v}%</div>
     </div>
   `).join('');
 
-  document.getElementById('ev-insight').textContent = p.insight;
+  document.getElementById('ev-insight').textContent = m.summaryText;
   document.getElementById('ev-history').innerHTML = p.history && p.history.length ? p.history.map(h => {
     const tagClass = h.rating === 'Difícil' ? 'tag-coral' : (h.rating === 'Moderado' ? 'tag-amber' : 'tag-green');
-    const noteDisplay = h.note ? `<div style="font-size:12px; color:var(--text-muted); margin-top:2px;">"${h.note}"</div>` : '';
+    const meta = `${formatRelativeDay(h.date)}${typeof h.pain === 'number' ? ` · dor ${h.pain}/10` : ''}`;
+    const noteDisplay = h.note ? `<div style="font-size:12px; color:var(--text-muted); margin-top:2px;">"${escapeHTML(h.note)}"</div>` : '';
     return `
       <div class="exrow" style="align-items:flex-start;">
         <div>
-          <span class="exname">${h.label}</span>
+          <span class="exname">${escapeHTML(h.label)}</span>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">${escapeHTML(meta)}</div>
           ${noteDisplay}
         </div>
-        <span class="tag ${tagClass}">${h.rating}</span>
+        <span class="tag ${tagClass}">${escapeHTML(h.rating)}</span>
       </div>
     `;
   }).join('') : '<p class="footnote" style="text-align:center; padding:16px;">Ainda não há sessões registradas.</p>';

@@ -124,26 +124,36 @@
       <div class="container-constrained" style="max-width:480px; margin:auto;">
         <div class="topbar">
           <button class="backbtn" aria-label="Voltar ao login" onclick="show('s-login')">&larr;</button>
-          <h2>Criar conta de paciente</h2>
+          <h2>Criar conta</h2>
         </div>
 
-        <div class="card" style="box-shadow:var(--shadow-md);">
+        <form class="card" id="signup-form" novalidate onsubmit="event.preventDefault(); doSignup();" style="box-shadow:var(--shadow-md);">
+          <div class="field">
+            <label>Tipo de perfil</label>
+            <div class="seg" role="radiogroup" aria-label="Tipo de perfil">
+              <button type="button" class="seg-btn active" id="signup-role-patient" onclick="setSignupRole('patient')">Paciente</button>
+              <button type="button" class="seg-btn" id="signup-role-physio" onclick="setSignupRole('physio')">Fisioterapeuta</button>
+            </div>
+          </div>
           <div class="field">
             <label for="signup-nome">Nome completo</label>
-            <input type="text" id="signup-nome" placeholder="Seu nome completo">
+            <input type="text" id="signup-nome" placeholder="Seu nome completo" required minlength="2" autocomplete="name">
+            <span class="field-error" id="err-signup-nome" style="display:none; color:var(--danger); font-size:12px; font-weight:600;"></span>
           </div>
           <div class="field">
             <label for="signup-email">E-mail</label>
-            <input type="email" id="signup-email" placeholder="voce@email.com">
+            <input type="email" id="signup-email" placeholder="voce@email.com" required autocomplete="email">
+            <span class="field-error" id="err-signup-email" style="display:none; color:var(--danger); font-size:12px; font-weight:600;"></span>
           </div>
           <div class="field">
-            <label for="signup-senha">Senha</label>
-            <input type="password" id="signup-senha" placeholder="Crie uma senha">
+            <label for="signup-senha">Senha (mínimo 4 caracteres)</label>
+            <input type="password" id="signup-senha" placeholder="Crie uma senha" required minlength="4" autocomplete="new-password">
+            <span class="field-error" id="err-signup-senha" style="display:none; color:var(--danger); font-size:12px; font-weight:600;"></span>
           </div>
-          <button class="btn btn-primary" onclick="doSignup()">Concluir cadastro e entrar</button>
-        </div>
+          <button type="submit" class="btn btn-primary">Concluir cadastro e entrar</button>
+        </form>
         <p class="footnote" style="text-align:center; margin-top:14px;">
-          Contas novas iniciam sem exercícios prescritos até a avaliação inicial do fisioterapeuta.
+          Contas novas de paciente iniciam sem exercícios prescritos até a avaliação inicial do fisioterapeuta.
         </p>
       </div>
     </section>
@@ -183,7 +193,7 @@
 
           <div class="intro-labels">
             <span id="dash-progress-txt">0 de 5 concluídos</span>
-            <span>&asymp; 15 min no total</span>
+            <span id="dash-total-time">≈ 0 min no total</span>
           </div>
         </div>
 
@@ -260,7 +270,7 @@
           </div>
           <div class="stat-widget" style="padding:14px; text-align:center;">
             <div class="stat-widget-lbl">Descanso Sugerido</div>
-            <div style="font-size:17px; font-weight:800; color:var(--primary);">45 segundos</div>
+            <div style="font-size:17px; font-weight:800; color:var(--primary);" id="ex-rest">45 s</div>
           </div>
         </div>
 
@@ -285,13 +295,10 @@
           <ul id="ex-precautions" style="padding-left:20px; font-size:13px; color:var(--warning-text); line-height:1.65; margin:0;"></ul>
         </div>
 
-        <!-- Chamada para IA ou Conclusão Manual -->
+        <!-- Ação Principal do Exercício -->
         <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
-          <button class="btn btn-primary" id="ex-start-ia-btn" style="padding:15px; font-size:15px;" onclick="startIaFlow()">
-            ✦ Iniciar com Análise por IA (Câmera) &rarr;
-          </button>
-          <button class="btn btn-secondary" id="ex-complete-btn" onclick="openCheckin()">
-            Concluir exercício manualmente
+          <button class="btn btn-primary" id="ex-complete-btn" style="padding:15px; font-size:15px;" onclick="openCheckin()">
+            Concluir exercício e avaliar →
           </button>
           <button class="btn btn-secondary" id="ex-voltar-btn" style="display:none;" onclick="exerciseBack()">
             Voltar à ficha do paciente
@@ -318,155 +325,6 @@
       </div>
     </section>
 
-    <!-- 6. ANÁLISE POR IA & VISÃO COMPUTACIONAL -->
-    <section class="screen" id="s-ia-analysis">
-      <div class="container-constrained" style="max-width:860px;">
-        
-        <div class="topbar">
-          <button class="backbtn" aria-label="Voltar" onclick="iaBack()">&larr;</button>
-          <div>
-            <div class="eyebrow">Visão Computacional · Biofeedback</div>
-            <h2 style="font-size:20px;" id="ia-title">Análise por IA &middot; Movimento</h2>
-          </div>
-        </div>
-
-        <!-- Câmera / Stage de Rastreamento com Overlay HUD -->
-        <div class="card" style="padding:14px; background:#0B131D; border-color:#1E293B;">
-          <div class="ia-tracking-container" id="ia-tracking-box">
-            <img id="ia-gif-img" src="assets/gifs/agachamento.gif" alt="Rastreamento IA" class="ia-gif-under">
-            <div id="ia-svg-under" style="display:none; width:100%; height:100%;"></div>
-            
-            <svg class="ia-hud-svg" viewBox="0 0 270 200" id="ia-hud-svg">
-              <line id="ia-plumb-line" x1="135" y1="15" x2="135" y2="185" stroke="#2DD4BF" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.6"/>
-              <line id="ia-seg-thigh" x1="135" y1="65" x2="152" y2="120" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round"/>
-              <line id="ia-seg-shank" x1="152" y1="120" x2="140" y2="175" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round"/>
-              <path id="ia-angle-arc" d="M 145 106 A 18 18 0 0 1 155 134" fill="none" stroke="#F59E0B" stroke-width="2"/>
-              <circle id="ia-pt-hip" cx="135" cy="65" r="5" fill="#2DD4BF" stroke="#ffffff" stroke-width="1.5"/>
-              <text id="ia-lbl-hip" x="65" y="68" fill="#ffffff" font-size="9" font-family="sans-serif" font-weight="700">Quadril (82°)</text>
-              <circle id="ia-pt-knee" cx="152" cy="120" r="6" fill="#0D9488" stroke="#2DD4BF" stroke-width="2"/>
-              <text id="ia-lbl-knee" x="162" y="123" fill="#F59E0B" font-size="10" font-family="sans-serif" font-weight="700">Joelho (88°)</text>
-              <circle id="ia-pt-ankle" cx="140" cy="175" r="5" fill="#2DD4BF" stroke="#ffffff" stroke-width="1.5"/>
-              <text id="ia-lbl-ankle" x="65" y="178" fill="#ffffff" font-size="9" font-family="sans-serif" font-weight="700">Tornozelo (22°)</text>
-            </svg>
-
-            <div class="ia-status-pill">
-              <span class="ia-pulse-dot"></span>
-              <span id="ia-tracking-state">Simulação Ativa (33 Pontos)</span>
-            </div>
-            <div class="ia-fps-pill">30 FPS</div>
-            <div class="ia-angle-badge" id="ia-badge-angle">Flexão: 88°</div>
-          </div>
-
-          <!-- Controles Rápidos da Simulação -->
-          <div style="display:flex; gap:10px; margin-top:8px;">
-            <button class="btn btn-secondary btn-sm" style="flex:1; background:rgba(255,255,255,0.06); color:#F1F5F9; border-color:rgba(255,255,255,0.12);" onclick="toggleIaValgusSimulation()">
-              <span id="btn-valgo-txt">Simular Desvio Postural</span>
-            </button>
-            <button class="btn btn-secondary btn-sm" style="flex:1; background:rgba(255,255,255,0.06); color:#F1F5F9; border-color:rgba(255,255,255,0.12);" onclick="toggleIaSkeleton()">
-              <span id="btn-skel-txt">Ocultar Esqueleto</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 4 Métricas em Tempo Real -->
-        <div class="ia-metrics-grid">
-          <div class="ia-metric-card">
-            <div class="ia-metric-title">Ângulo Articular</div>
-            <div class="ia-metric-val" id="ia-val-angle">88°</div>
-            <div class="ia-metric-status" id="ia-status-angle">✓ Alvo atingido</div>
-          </div>
-          <div class="ia-metric-card">
-            <div class="ia-metric-title">Alinhamento</div>
-            <div class="ia-metric-val" id="ia-val-align">0° desvio</div>
-            <div class="ia-metric-status" id="ia-status-align">✓ Alinhamento seguro</div>
-          </div>
-          <div class="ia-metric-card">
-            <div class="ia-metric-title">Simetria de Carga</div>
-            <div class="ia-metric-val" id="ia-val-symm">51% D · 49% E</div>
-            <div class="ia-metric-status" id="ia-status-symm">✓ Balanceada</div>
-          </div>
-          <div class="ia-metric-card">
-            <div class="ia-metric-title">Cadência / Tempo</div>
-            <div class="ia-metric-val" id="ia-val-time">2.1 s</div>
-            <div class="ia-metric-status" id="ia-status-time">✓ Controlado</div>
-          </div>
-        </div>
-
-        <!-- Biofeedback Clínico Humanizado -->
-        <div class="card" style="border-left:4px solid var(--primary);">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-            <p style="font-weight:700; font-size:13px; color:var(--primary-700);">Biofeedback da IA</p>
-            <span class="tag tag-teal" style="font-size:10px;">Em Tempo Real</span>
-          </div>
-          <p style="font-size:13.5px; color:var(--text-main); line-height:1.6;" id="ia-feedback-text">
-            Excelente padrão biomecânico! Movimento executado com alinhamento articular preservado.
-          </p>
-        </div>
-
-        <!-- Ciclo de Controle Motor Interativo -->
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <p style="font-weight:700; font-size:13px; color:var(--text-main);">Ciclo de Controle Motor</p>
-            <span class="tag tag-neutral" style="font-size:10.5px;">Alça Fechada (Closed-Loop)</span>
-          </div>
-          <p style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">
-            Como o biofeedback visual auxilia o paciente a refinar o padrão sensório-motor:
-          </p>
-
-          <div class="motor-stepper" id="motor-stepper">
-            <button class="motor-step-btn active" onclick="selectMotorStep(1)">1. Execução</button>
-            <button class="motor-step-btn" onclick="selectMotorStep(2)">2. Análise</button>
-            <button class="motor-step-btn" onclick="selectMotorStep(3)">3. Feedback</button>
-            <button class="motor-step-btn" onclick="selectMotorStep(4)">4. Correção</button>
-            <button class="motor-step-btn" onclick="selectMotorStep(5)">5. Nova Execução</button>
-          </div>
-
-          <div class="motor-step-box" id="motor-step-box">
-            <div class="motor-step-title" id="motor-step-title">Etapa 1: Execução do Movimento</div>
-            <div class="motor-step-desc" id="motor-step-desc">
-              O paciente inicia o movimento gerando comandos eferentes do córtex motor para os grupos musculares envolvidos.
-            </div>
-          </div>
-        </div>
-
-        <!-- Ficha Técnica em Acordeão -->
-        <details class="tech-details">
-          <summary>
-            <span>📋 Fundamentação Biomecânica Detalhada (9 Pontos)</span>
-            <span>▾</span>
-          </summary>
-          <div class="tech-details-content">
-            <p><b>Articulações:</b> <span id="ia-bio-joints"></span></p>
-            <p style="margin-top:4px;"><b>Planos e Eixos:</b> <span id="ia-bio-planes"></span></p>
-            <p style="margin-top:4px;"><b>Agonistas:</b> <span id="ia-bio-agonists"></span></p>
-            <p style="margin-top:4px;"><b>Antagonistas:</b> <span id="ia-bio-antagonists"></span></p>
-            <p style="margin-top:4px;"><b>Estabilizadores:</b> <span id="ia-bio-synergists"></span></p>
-            <p style="margin-top:4px;"><b>Contração:</b> <span id="ia-bio-contraction"></span></p>
-            <p style="margin-top:4px;"><b>Alavanca:</b> <span id="ia-bio-lever"></span></p>
-            <p style="margin-top:4px;"><b>Racional Clínico:</b> <span id="ia-bio-why"></span></p>
-          </div>
-        </details>
-
-        <!-- Disclaimer Ético e Acadêmico Discreto -->
-        <div style="text-align:center; padding:6px 0;">
-          <p class="footnote" style="font-size:11.5px;">
-            ✦ Estudo de viabilidade técnica com o Google MediaPipe Pose Landmarker. A IA atua como apoio ao fisioterapeuta sem diagnóstico autônomo.
-          </p>
-        </div>
-
-        <!-- Ações -->
-        <div style="display:flex; flex-direction:column; gap:8px;">
-          <button class="btn btn-primary" style="padding:15px;" onclick="proceedFromIaToCheckin()">
-            Confirmar Análise e Ir para Conclusão &rarr;
-          </button>
-          <button class="btn btn-secondary" onclick="iaBack()">
-            Voltar às instruções
-          </button>
-        </div>
-
-      </div>
-    </section>
-
     <!-- 7. CONCLUSÃO DO EXERCÍCIO (CHECK-IN) -->
     <section class="screen" id="s-checkin">
       <div class="container-constrained" style="max-width:540px; margin:auto;">
@@ -478,12 +336,6 @@
           <h2 style="font-size:22px;">Exercício Concluído!</h2>
           <p style="font-size:13.5px; color:var(--text-muted); margin-top:4px;" id="check-exname">Exercício</p>
           <p style="font-size:13px; font-weight:600; color:var(--primary); margin-top:2px;" id="check-exsets">3 séries × 10 repetições</p>
-        </div>
-
-        <!-- Status da Análise por IA -->
-        <div id="check-ia-status" class="card" style="padding:12px 16px; margin-bottom:14px; border-left:4px solid var(--primary); background:var(--primary-light); display:flex; align-items:center; gap:10px;">
-          <span style="color:var(--primary); font-weight:800; font-size:15px;">✓</span>
-          <span style="font-size:13px; font-weight:600; color:var(--primary-800);" id="check-ia-text">Análise de IA concluída: Alinhamento seguro</span>
         </div>
 
         <!-- Seletor de Percepção de Esforço -->
@@ -691,6 +543,88 @@
       </div>
     </section>
 
+
+    <!-- 11B. EVOLUÇÃO CLÍNICA GERAL (FISIOTERAPEUTA) -->
+    <section class="screen" id="s-physio-evolucao">
+      <div class="container-constrained">
+        <div class="topbar">
+          <div>
+            <div class="eyebrow">ACOMPANHAMENTO CLÍNICO</div>
+            <h2 style="font-size:22px;">Evolução Geral dos Pacientes</h2>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="stat-widget">
+            <div class="stat-widget-header">
+              <span class="stat-widget-lbl">Adesão Média Semanal</span>
+            </div>
+            <div class="stat-widget-num" id="phev-adherence">0%</div>
+          </div>
+          <div class="stat-widget">
+            <div class="stat-widget-header">
+              <span class="stat-widget-lbl">Dor Média Relatada</span>
+            </div>
+            <div class="stat-widget-num" id="phev-pain">0/10</div>
+          </div>
+          <div class="stat-widget">
+            <div class="stat-widget-header">
+              <span class="stat-widget-lbl">Sessões Registradas</span>
+            </div>
+            <div class="stat-widget-num" id="phev-sessions">0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:15px; margin-bottom:4px;">Adesão Consolidada (Últimas 4 Semanas)</h3>
+          <p class="footnote">Média semanal de conclusão entre todos os pacientes ativos.</p>
+          <div class="barwrap" id="phev-bars"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:15px; margin-bottom:12px;">Resumo por Paciente</h3>
+          <div id="phev-patients"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11C. PERFIL DO FISIOTERAPEUTA -->
+    <section class="screen" id="s-physio-perfil">
+      <div class="container-constrained" style="max-width:720px;">
+        <div class="topbar">
+          <h2 style="font-size:22px;">Perfil Profissional</h2>
+        </div>
+
+        <div class="card" style="display:flex; align-items:center; gap:16px; padding:20px;">
+          <div class="sidebar-user-avatar" style="width:56px; height:56px; font-size:20px;" id="phperfil-avatar">AR</div>
+          <div>
+            <h2 style="font-size:18px;" id="phperfil-nome">Dra. Ana Ribeiro</h2>
+            <span class="tag tag-teal" style="margin-top:4px;" id="phperfil-role">Fisioterapeuta · CREFITO-3 (demo)</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:14px; margin-bottom:4px;">Preferências de Aparência</h3>
+          <p class="footnote" style="margin-bottom:12px;">Alterne entre o modo claro e o modo escuro conforme o ambiente.</p>
+          <button class="btn btn-secondary btn-sm" style="width:auto;" onclick="toggleTheme()">Alternar tema claro / escuro</button>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:14px; margin-bottom:4px;">Gerenciamento de Dados Locais (JSON)</h3>
+          <p class="footnote" style="margin-bottom:12px;">Os registros deste protótipo ficam salvos apenas no navegador atual.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-sm" style="width:auto;" onclick="exportDatabaseJSON()">Baixar backup (.json)</button>
+            <button class="btn btn-ghost btn-sm" style="width:auto; color:var(--danger);" onclick="resetDemoDatabase()">Restaurar dados de fábrica</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
+          <button class="btn btn-secondary" onclick="show('s-sobre')">Sobre o Fisio em Casa</button>
+          <button class="btn btn-secondary" style="color:var(--danger);" onclick="doLogout()">Sair da conta</button>
+        </div>
+      </div>
+    </section>
+
     <!-- 12. PERFIL DO PACIENTE (SEÇÃO 3.B) -->
     <section class="screen" id="s-perfil">
       <div class="container-constrained" style="max-width:720px;">
@@ -759,28 +693,41 @@
     <section class="screen" id="s-sobre">
       <div class="container-constrained" style="max-width:680px;">
         <div class="topbar">
-          <button class="backbtn" aria-label="Voltar ao perfil" onclick="show('s-perfil')">&larr;</button>
+          <button class="backbtn" aria-label="Voltar ao perfil" onclick="sobreBack()">&larr;</button>
           <h2 style="font-size:20px;">Sobre o Fisio em Casa</h2>
         </div>
 
         <div class="card">
           <h3 style="font-size:16px; margin-bottom:8px; color:var(--primary-700);">Missão do Projeto</h3>
           <p style="font-size:13.5px; line-height:1.75; color:var(--text-secondary);">
-            O <b>Fisio em Casa</b> é uma plataforma digital de apoio à realização de exercícios terapêuticos domiciliares. O objetivo é facilitar o acesso às orientações fisioterapêuticas, principalmente para adultos e idosos que enfrentam dificuldades de locomoção, transporte ou acesso a profissionais de saúde.
+            O <b>Fisio em Casa</b> é uma plataforma digital de apoio à realização de exercícios terapêuticos domiciliares. O fluxo conecta o fisioterapeuta — que prescreve e ajusta a rotina — ao paciente, que executa os exercícios em casa com passo a passo claro e registra sua autoavaliação.
           </p>
         </div>
 
         <div class="card">
-          <h3 style="font-size:15px; margin-bottom:6px; color:var(--text-main);">Visão Computacional &amp; Biofeedback</h3>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <h3 style="font-size:15px; color:var(--text-main);">Proposta Futura (Conceito): Visão Computacional &amp; Controle Motor</h3>
+            <span class="tag tag-neutral">Conceito futuro</span>
+          </div>
+          <p style="font-size:13px; line-height:1.65; color:var(--text-secondary); margin-bottom:10px;">
+            <b>Importante:</b> A versão atual <b>não utiliza câmera nem inteligência artificial</b> para avaliar movimentos. Como evolução futura de pesquisa, o projeto estuda a integração com <b>Google MediaPipe Pose Landmarker</b> (estimativa de 33 pontos anatômicos) para oferecer biofeedback extrínseco em tempo real como apoio ao fisioterapeuta.
+          </p>
           <p style="font-size:13px; line-height:1.65; color:var(--text-secondary);">
-            A plataforma contempla a simulação da tecnologia <b>Google MediaPipe Pose Landmarker</b>, demonstrando como a inteligência artificial pode analisar eixos anatômicos e fornecer biofeedback instantâneo para reforçar a aprendizagem motora.
+            <b>Ciclo de Controle Motor em Alça Fechada (Schmidt &amp; Wrisberg):</b> Execução do paciente → Análise do padrão de movimento → Feedback extrínseco (Conhecimento de Performance e de Resultados) → Ajuste sensório-motor (feedforward) → Nova execução mais segura.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:15px; margin-bottom:6px; color:var(--text-main);">Privacidade e Armazenamento Local</h3>
+          <p style="font-size:13px; line-height:1.65; color:var(--text-secondary);">
+            Este é um protótipo acadêmico com armazenamento local simulado no navegador (<code>localStorage</code>). Nenhum dado clínico, e-mail ou senha é enviado a servidores externos. Em um produto real de saúde, o sistema exigiria autenticação criptografada em servidor seguro e conformidade completa com a LGPD.
           </p>
         </div>
 
         <div class="card" style="background:var(--warning-light); border-color:var(--warning-border);">
           <h3 style="font-size:14px; color:var(--warning-text); margin-bottom:4px;">Aviso Ético e Clínico</h3>
           <p style="font-size:12.5px; color:var(--warning-text); line-height:1.6;">
-            Os exercícios apresentados possuem caráter educativo e devem ser prescritos e acompanhados por um fisioterapeuta. O aplicativo apoia a reabilitação, sem substituir o diagnóstico e a soberania do profissional de saúde.
+            Os exercícios apresentados possuem caráter educativo e devem ser prescritos e acompanhados por um fisioterapeuta. O aplicativo não diagnostica e não substitui a avaliação presencial profissional.
           </p>
         </div>
 
