@@ -21,7 +21,25 @@ import {
 import { renderPatientDashboard, beginTraining } from './ui/patientDash.js';
 import { renderExerciciosScreen } from './ui/patientExercises.js';
 import { openExercise, exerciseBack } from './ui/exerciseDetail.js';
-import { openCheckin, setCheckinRating, saveCheckin } from './ui/checkin.js';
+import {
+  startGuidedWorkout,
+  renderGuidedScreen,
+  guidedStepNav,
+  guidedToggleSound,
+  guidedTogglePause,
+  guidedCompleteSet,
+  guidedSkipRest,
+  guidedAddRest,
+  exitGuidedWorkout,
+  stopGuidedTimers
+} from './ui/guidedWorkout.js';
+import {
+  openCheckin,
+  setCheckinRating,
+  setCheckinPain,
+  setCheckinCompletedAll,
+  saveCheckin
+} from './ui/checkin.js';
 import { renderEvolution } from './ui/patientEvolution.js';
 import { renderProfileScreen } from './ui/patientProfile.js';
 import { renderPhysioDashboard } from './ui/physioDash.js';
@@ -30,8 +48,20 @@ import {
   openPatient,
   renderPhysioPatientDetail,
   savePhysioObservation,
-  physioPatientBack
+  physioPatientBack,
+  setPhysioSearch,
+  setPhysioConditionFilter
 } from './ui/physioPatients.js';
+import {
+  openPrescribeEditor,
+  renderPrescribeScreen,
+  setPrescribeRegion,
+  setPrescribeSearch,
+  addExerciseToDraft,
+  removeExerciseFromDraft,
+  updateDraftField,
+  savePrescriptions
+} from './ui/physioPrescribe.js';
 import { renderPhysioEvolution } from './ui/physioEvolution.js';
 import { renderPhysioProfile } from './ui/physioProfile.js';
 import { sobreBack } from './ui/about.js';
@@ -47,7 +77,6 @@ function hydrateStaticIcons() {
 }
 
 function bindEvents() {
-  // Forms
   const loginForm = document.getElementById('login-form');
   if (loginForm) {
     loginForm.addEventListener('submit', e => {
@@ -64,10 +93,29 @@ function bindEvents() {
     });
   }
 
-  // Global event delegation (zero inline onclick)
+  // Live search inputs
+  const physioSearch = document.getElementById('physio-search');
+  if (physioSearch) {
+    physioSearch.addEventListener('input', e => setPhysioSearch(e.target.value));
+  }
+
+  const prescSearch = document.getElementById('presc-search');
+  if (prescSearch) {
+    prescSearch.addEventListener('input', e => setPrescribeSearch(e.target.value));
+  }
+
+  // Prescription inline field edits
+  document.addEventListener('input', e => {
+    const el = e.target.closest('[data-presc-field]');
+    if (!el) return;
+    updateDraftField(el.dataset.id, el.dataset.prescField, el.value);
+  });
+
+  // Global click delegation
   document.addEventListener('click', e => {
     const navBtn = e.target.closest('[data-nav]');
     if (navBtn) {
+      stopGuidedTimers();
       show(navBtn.dataset.nav);
       return;
     }
@@ -93,6 +141,7 @@ function bindEvents() {
         toggleTheme();
         break;
       case 'logout':
+        stopGuidedTimers();
         doLogout();
         break;
       case 'begin-training':
@@ -104,11 +153,44 @@ function bindEvents() {
       case 'exercise-back':
         exerciseBack();
         break;
+      case 'start-guided':
+        startGuidedWorkout();
+        break;
+      case 'guided-prev':
+        guidedStepNav(-1);
+        break;
+      case 'guided-next':
+        guidedStepNav(1);
+        break;
+      case 'guided-sound':
+        guidedToggleSound();
+        break;
+      case 'guided-pause':
+        guidedTogglePause();
+        break;
+      case 'guided-complete-set':
+        guidedCompleteSet();
+        break;
+      case 'guided-skip-rest':
+        guidedSkipRest();
+        break;
+      case 'guided-add-rest':
+        guidedAddRest(15);
+        break;
+      case 'guided-exit':
+        exitGuidedWorkout();
+        break;
       case 'open-checkin':
         openCheckin();
         break;
       case 'set-rating':
         setCheckinRating(actionEl.dataset.rating);
+        break;
+      case 'set-pain':
+        setCheckinPain(actionEl.dataset.pain);
+        break;
+      case 'set-completed-all':
+        setCheckinCompletedAll(actionEl.dataset.completedAll);
         break;
       case 'save-checkin':
         saveCheckin(actionEl.dataset.dest || 'auto');
@@ -121,6 +203,24 @@ function bindEvents() {
         break;
       case 'save-physio-obs':
         savePhysioObservation();
+        break;
+      case 'physio-filter':
+        setPhysioConditionFilter(actionEl.dataset.filter);
+        break;
+      case 'open-prescribe':
+        openPrescribeEditor();
+        break;
+      case 'presc-region':
+        setPrescribeRegion(actionEl.dataset.region);
+        break;
+      case 'presc-add':
+        addExerciseToDraft(actionEl.dataset.id);
+        break;
+      case 'presc-remove':
+        removeExerciseFromDraft(actionEl.dataset.id);
+        break;
+      case 'presc-save':
+        savePrescriptions();
         break;
       case 'switch-patient':
         goPatient(actionEl.dataset.id);
@@ -137,11 +237,13 @@ function bindEvents() {
     }
   });
 
-  // Keyboard Escape for back navigation
+  // Escape keyboard navigation
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     const current = getCurrentScreen();
-    if (current === 's-exercise') exerciseBack();
+    if (current === 's-guided') exitGuidedWorkout();
+    else if (current === 's-physio-prescribe') show('s-physio-patient');
+    else if (current === 's-exercise') exerciseBack();
     else if (current === 's-physio-patient') physioPatientBack();
     else if (current === 's-sobre') sobreBack();
     else if (current === 's-signup') show('s-login');
@@ -157,11 +259,13 @@ function init() {
   registerScreen('s-login', renderLoginDemoCards);
   registerScreen('s-dash', renderPatientDashboard);
   registerScreen('s-exercicios', renderExerciciosScreen);
+  registerScreen('s-guided', renderGuidedScreen);
   registerScreen('s-evolucao', renderEvolution);
   registerScreen('s-perfil', renderProfileScreen);
   registerScreen('s-physio-dash', renderPhysioDashboard);
   registerScreen('s-physio-list', renderPatientList);
   registerScreen('s-physio-patient', renderPhysioPatientDetail);
+  registerScreen('s-physio-prescribe', renderPrescribeScreen);
   registerScreen('s-physio-evolucao', renderPhysioEvolution);
   registerScreen('s-physio-perfil', renderPhysioProfile);
 

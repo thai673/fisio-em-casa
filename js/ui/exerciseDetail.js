@@ -8,7 +8,6 @@ export function openExercise(id, origin = 'dash') {
   const baseEx = getExerciseById(id);
   if (!baseEx) return;
 
-  // Prefer patient's customized prescription parameters when available
   const patientPresc = getPatientPrescriptions(store.state.currentPatient).find(e => e.id === id);
   const ex = patientPresc || {
     ...baseEx,
@@ -52,7 +51,6 @@ export function openExercise(id, origin = 'dash') {
     precEl.innerHTML = (ex.precautions || []).map(p => `<li>${escapeHTML(p)}</li>`).join('');
   }
 
-  // Technical accordion (preserved for professionals / A3)
   setTxt('ex-joints', ex.joints);
   setTxt('ex-planes', ex.planes);
   setTxt('ex-moves', ex.moves);
@@ -66,8 +64,10 @@ export function openExercise(id, origin = 'dash') {
   mountExerciseStage(stage, ex);
 
   const fromPhysio = origin === 'physio';
+  const guidedBtn = document.getElementById('ex-start-guided-btn');
   const completeBtn = document.getElementById('ex-complete-btn');
   const backPhysioBtn = document.getElementById('ex-voltar-btn');
+  if (guidedBtn) guidedBtn.hidden = fromPhysio;
   if (completeBtn) completeBtn.hidden = fromPhysio;
   if (backPhysioBtn) backPhysioBtn.hidden = !fromPhysio;
 

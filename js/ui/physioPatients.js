@@ -9,7 +9,34 @@ import {
   getPatientPrescriptions
 } from '../utils.js';
 
+const CONDITION_FILTERS = [
+  ['todos', 'Todos'],
+  ['joelho', 'Joelho'],
+  ['coluna', 'Coluna'],
+  ['ombro', 'Ombro'],
+  ['equilibrio', 'Equilíbrio']
+];
+
+export function setPhysioSearch(q) {
+  store.state.physioSearch = q || '';
+  renderPatientList();
+}
+
+export function setPhysioConditionFilter(cat) {
+  store.state.physioConditionFilter = cat || 'todos';
+  renderPatientList();
+}
+
 export function renderPatientList() {
+  const filterRow = document.getElementById('physio-filter-row');
+  if (filterRow) {
+    filterRow.innerHTML = CONDITION_FILTERS.map(([key, label]) => `
+      <button type="button" class="filter-pill ${store.state.physioConditionFilter === key ? 'active' : ''}" data-action="physio-filter" data-filter="${key}" aria-pressed="${store.state.physioConditionFilter === key}">
+        ${label}
+      </button>
+    `).join('');
+  }
+
   const list = document.getElementById('physio-list');
   if (!list) return;
 
@@ -28,7 +55,7 @@ export function renderPatientList() {
     list.innerHTML = `
       <div class="empty-state-box">
         <p class="empty-state-title">Nenhum paciente encontrado</p>
-        <p class="empty-state-text">Tente limpar o termo de busca ou trocar o filtro de condição.</p>
+        <p class="empty-state-text">Tente limpar a busca ou escolher outro filtro de condição.</p>
       </div>
     `;
     return;
@@ -52,7 +79,7 @@ export function renderPatientList() {
           <span class="avatar-circle">${escapeHTML(initials)}</span>
           <span class="patient-list-info">
             <span class="exname">${escapeHTML(p.name)}</span>
-            <span class="exsets">${escapeHTML(p.condition)} · ${count} exercícios</span>
+            <span class="exsets">${escapeHTML(p.condition)} · ${count} exercícios · Dor média: ${m.avgPain !== null ? `${m.avgPain}/10` : '—'}</span>
             <span class="patient-list-meta">Último treino: ${escapeHTML(m.lastSessionText)}</span>
           </span>
         </span>
@@ -117,7 +144,7 @@ export function renderPhysioPatientDetail() {
             <span class="tag tag-teal">${escapeHTML(ex.setsLabel)}</span>
           </button>
         `).join('')
-      : '<div class="empty-state-box"><p class="empty-state-text">Nenhum exercício prescrito ainda.</p></div>';
+      : '<div class="empty-state-box"><p class="empty-state-text">Nenhum exercício prescrito ainda. Clique em "Editar prescrição" para montar a rotina.</p></div>';
   }
 }
 

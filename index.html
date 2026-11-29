@@ -284,8 +284,12 @@
         </div>
 
         <div class="stack-sm">
-          <button type="button" class="btn btn-primary btn-lg" id="ex-complete-btn" data-action="open-checkin">
-            Concluir exercício e avaliar →
+          <button type="button" class="btn btn-primary btn-lg" id="ex-start-guided-btn" data-action="start-guided">
+            <span class="icon-sm" data-icon="play"></span>
+            <span>Começar treino guiado</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="ex-complete-btn" data-action="open-checkin">
+            Já fiz — ir direto para autoavaliação
           </button>
           <button type="button" class="btn btn-secondary btn-lg" id="ex-voltar-btn" data-action="exercise-back" hidden>
             Voltar à ficha do paciente
@@ -314,9 +318,81 @@
       </div>
     </section>
 
+    <!-- 5B. MODO TREINO GUIADO (TELA CHEIA) -->
+    <section class="screen screen-guided" id="s-guided" aria-label="Modo treino guiado">
+      <div class="container-medium guided-shell">
+        <header class="guided-topbar">
+          <button type="button" class="btn btn-secondary btn-sm btn-auto" data-action="guided-exit">
+            <span class="icon-sm" data-icon="arrowLeft"></span>
+            <span>Sair</span>
+          </button>
+          <div class="guided-head-center">
+            <span class="tag tag-teal" id="guided-set-counter">Série 1 de 3</span>
+          </div>
+          <button type="button" class="backbtn" id="guided-sound-btn" data-action="guided-sound" aria-label="Desativar som do descanso" aria-pressed="true" data-icon="volume"></button>
+        </header>
+
+        <h1 class="guided-title" id="guided-title">Exercício</h1>
+        <p class="guided-reps" id="guided-reps-label">10 repetições</p>
+
+        <div class="alert-box alert-warning guided-paused-banner" id="guided-paused-banner" hidden>
+          <p class="alert-text"><strong>Treino pausado.</strong> Respire tranquilo e toque em "Retomar" quando estiver pronto.</p>
+        </div>
+
+        <!-- PAINEL ATIVO DA SÉRIE -->
+        <div class="guided-active-panel" id="guided-active-panel">
+          <div class="illus-stage guided-stage" id="guided-media-stage"></div>
+
+          <div class="card guided-step-card">
+            <div class="guided-step-head">
+              <span class="eyebrow" id="guided-step-badge">Passo 1 de 4</span>
+              <div class="guided-step-controls">
+                <button type="button" class="step-nav-btn" id="guided-prev-step" data-action="guided-prev" aria-label="Passo anterior" data-icon="arrowLeft"></button>
+                <button type="button" class="step-nav-btn" id="guided-next-step" data-action="guided-next" aria-label="Próximo passo" data-icon="arrowRight"></button>
+              </div>
+            </div>
+            <p class="guided-step-text" id="guided-step-text">—</p>
+          </div>
+
+          <div class="guided-actions">
+            <button type="button" class="btn btn-primary btn-xl" id="guided-done-btn" data-action="guided-complete-set">
+              Concluí a série 1
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg" id="guided-pause-btn" data-action="guided-pause" aria-pressed="false">
+              Pausar
+            </button>
+          </div>
+        </div>
+
+        <!-- PAINEL DE DESCANSO CIRCULAR ENTRE SÉRIES -->
+        <div class="guided-rest-panel" id="guided-rest-panel" hidden>
+          <p class="eyebrow">Descanso entre séries</p>
+          <h2 class="page-title-sm">Respire devagar e relaxe</h2>
+          <p class="page-subtitle" id="guided-next-set-hint">Prepare-se para a próxima série</p>
+
+          <div class="rest-ring-wrap" role="timer" aria-live="off">
+            <svg class="rest-ring-svg" viewBox="0 0 110 110" aria-hidden="true">
+              <circle class="rest-ring-track" cx="55" cy="55" r="45"/>
+              <circle class="rest-ring-progress" id="guided-rest-ring" cx="55" cy="55" r="45"/>
+            </svg>
+            <div class="rest-ring-text" id="guided-rest-seconds">45 s</div>
+          </div>
+
+          <div class="guided-actions">
+            <button type="button" class="btn btn-primary btn-xl" data-action="guided-skip-rest">
+              Pular descanso e continuar →
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg" data-action="guided-add-rest">
+              +15 segundos de descanso
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 6. CHECK-IN / AUTOAVALIAÇÃO -->
     <section class="screen" id="s-checkin">
-      <div class="container-narrow">
+      <div class="container-medium">
         <div class="checkin-hero">
           <div class="checkin-icon-circle" data-icon="check"></div>
           <h1 class="page-title-sm">Exercício concluído!</h1>
@@ -325,7 +401,7 @@
         </div>
 
         <div class="card">
-          <h2 class="card-title">Como foi a execução?</h2>
+          <h2 class="card-title">1. Como foi o esforço?</h2>
           <div class="seg" role="group" aria-label="Percepção de esforço">
             <button type="button" class="seg-btn active" data-action="set-rating" data-rating="facil" aria-pressed="true">Tranquilo</button>
             <button type="button" class="seg-btn" data-action="set-rating" data-rating="medio" aria-pressed="false">Moderado</button>
@@ -334,15 +410,33 @@
         </div>
 
         <div class="card">
+          <div class="section-header">
+            <h2 class="card-title">2. Sentiu alguma dor? (Escala 0 a 10)</h2>
+            <span class="eva-readout pain-none" id="eva-readout" aria-live="polite">Dor: 0/10 — Sem dor</span>
+          </div>
+          <div class="eva-faces-row" id="eva-faces"></div>
+          <div class="eva-numbers-grid" id="eva-numbers" role="radiogroup" aria-label="Escala visual analógica de dor de 0 a 10"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">3. Conseguiu fazer todas as séries?</h2>
+          <div class="seg" role="group" aria-label="Conclusão das séries">
+            <button type="button" class="seg-btn active" data-action="set-completed-all" data-completed-all="sim" aria-pressed="true">Sim, todas</button>
+            <button type="button" class="seg-btn" data-action="set-completed-all" data-completed-all="parcial" aria-pressed="false">Parcial</button>
+            <button type="button" class="seg-btn" data-action="set-completed-all" data-completed-all="nao" aria-pressed="false">Não consegui</button>
+          </div>
+        </div>
+
+        <div class="card">
           <div class="field field-last">
-            <label for="check-note">Observação pessoal (opcional)</label>
-            <textarea id="check-note" placeholder="Ex.: Senti a musculatura trabalhar bem, sem dor..."></textarea>
+            <label for="check-note">4. Observação para o fisioterapeuta (opcional)</label>
+            <textarea id="check-note" placeholder="Ex.: Senti a musculatura trabalhar bem, ou tive um leve incômodo na última série..."></textarea>
           </div>
         </div>
 
         <div class="stack-sm">
-          <button type="button" class="btn btn-primary btn-lg" data-action="save-checkin" data-dest="auto">
-            Salvar e continuar treino
+          <button type="button" class="btn btn-primary btn-lg" id="check-save-next-btn" data-action="save-checkin" data-dest="auto">
+            Salvar e próximo exercício →
           </button>
           <button type="button" class="btn btn-secondary" data-action="save-checkin" data-dest="evolucao">
             Salvar e ver minha evolução →
@@ -439,9 +533,15 @@
           <div id="physio-attention"></div>
         </section>
 
-        <button type="button" class="btn btn-secondary" id="physio-view-all-btn" data-nav="s-physio-list">
-          Ver todos os pacientes cadastrados →
-        </button>
+        <section aria-labelledby="physio-overview-heading">
+          <div class="section-header">
+            <h2 class="section-title" id="physio-overview-heading">Resumo dos pacientes</h2>
+            <button type="button" class="btn-ghost btn-inline" id="physio-view-all-btn" data-nav="s-physio-list">
+              Ver todos os pacientes →
+            </button>
+          </div>
+          <div class="physio-overview-grid" id="physio-overview-grid"></div>
+        </section>
       </div>
     </section>
 
@@ -452,8 +552,16 @@
           <button type="button" class="backbtn" aria-label="Voltar ao painel" data-nav="s-physio-dash" data-icon="arrowLeft"></button>
           <div>
             <h1 class="page-title-sm">Pacientes</h1>
-            <p class="page-subtitle">Selecione um paciente para acompanhar a evolução e ajustar a prescrição.</p>
+            <p class="page-subtitle">Busque por nome ou filtre por condição para revisar a prescrição.</p>
           </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="input-with-icon search-field">
+            <span class="input-icon-left" data-icon="search"></span>
+            <input type="search" id="physio-search" placeholder="Buscar por nome ou condição..." aria-label="Buscar paciente">
+          </div>
+          <div class="filter-pills-row" id="physio-filter-row" role="group" aria-label="Filtrar por condição"></div>
         </div>
 
         <div id="physio-list" class="stack-sm"></div>
@@ -493,6 +601,10 @@
         <div class="card">
           <div class="section-header">
             <h2 class="card-title">Exercícios prescritos</h2>
+            <button type="button" class="btn btn-primary btn-sm btn-auto" data-action="open-prescribe">
+              <span class="icon-sm" data-icon="edit"></span>
+              <span>Editar prescrição</span>
+            </button>
           </div>
           <div id="pp-exlist"></div>
         </div>
@@ -512,6 +624,46 @@
             <textarea id="pp-obs" placeholder="Registre orientações, modulação de cargas ou observações da evolução..."></textarea>
           </div>
           <button type="button" class="btn btn-primary" data-action="save-physio-obs">Salvar observação clínica</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10B. EDITOR DE PRESCRIÇÃO DO FISIOTERAPEUTA -->
+    <section class="screen" id="s-physio-prescribe">
+      <div class="container-constrained">
+        <div class="topbar">
+          <button type="button" class="backbtn" aria-label="Voltar à ficha do paciente" data-nav="s-physio-patient" data-icon="arrowLeft"></button>
+          <div class="topbar-text">
+            <p class="eyebrow">Editar prescrição</p>
+            <h1 class="page-title-sm" id="presc-patient-name">Maria Silva</h1>
+          </div>
+          <span class="tag tag-teal" id="presc-count-badge">5 exercícios</span>
+        </div>
+
+        <div class="presc-layout">
+          <div class="card">
+            <div class="section-header">
+              <h2 class="card-title">Rotina prescrita</h2>
+            </div>
+            <div class="stack-sm" id="presc-active-list"></div>
+            <div class="presc-save-bar">
+              <button type="button" class="btn btn-primary btn-lg" data-action="presc-save">
+                Salvar prescrição do paciente
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Biblioteca de exercícios (20 disponíveis)</h2>
+            <div class="filter-bar">
+              <div class="input-with-icon search-field">
+                <span class="input-icon-left" data-icon="search"></span>
+                <input type="search" id="presc-search" placeholder="Buscar exercício na biblioteca..." aria-label="Buscar exercício">
+              </div>
+              <div class="filter-pills-row" id="presc-region-filters" role="group" aria-label="Filtrar biblioteca por região"></div>
+            </div>
+            <div class="stack-sm" id="presc-library-list"></div>
+          </div>
         </div>
       </div>
     </section>
