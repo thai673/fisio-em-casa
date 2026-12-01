@@ -1,9 +1,9 @@
 import { store } from '../store.js';
-import { show } from '../router.js';
+import { show, getCurrentScreen } from '../router.js';
 import { ICONS } from './icons.js';
-import { mountExerciseStage, unmountExerciseStage } from './mediaPreview.js';
+import { mountExerciseStage, unmountExerciseStage, setExerciseStagePaused } from './mediaPreview.js';
 import { openCheckin } from './checkin.js';
-import { showToast } from './toast.js';
+import { showToast, clearToast } from './toast.js';
 
 const RING_CIRCUMFERENCE = 2 * Math.PI * 45; // r = 45 -> ~282.74
 
@@ -18,7 +18,8 @@ const guided = {
   restLeft: 45,
   soundEnabled: true,
   timerId: null,
-  startedAt: 0
+  startedAt: 0,
+  returnScreen: 's-exercise'
 };
 
 function playChime(freq = 660, durationMs = 180) {
@@ -53,13 +54,26 @@ export function stopGuidedTimers() {
     clearInterval(guided.timerId);
     guided.timerId = null;
   }
+  guided.isResting = false;
 }
 
-export function startGuidedWorkout() {
+export function cleanupGuidedOnLeave() {
+  stopGuidedTimers();
+  clearToast();
+  const stage = document.getElementById('guided-media-stage');
+  if (stage) {
+    unmountExerciseStage(stage);
+    delete stage.dataset.exId;
+  }
+}
+
+export function startGuidedWorkout(returnScreen = 's-exercise') {
   const ex = store.state.currentPrescription || store.state.currentExercise;
   if (!ex) return;
 
   stopGuidedTimers();
+  clearToast();
+
   guided.exercise = ex;
   guided.currentSet = 1;
   guided.totalSets = Number(ex.prescribedSets) || Number(ex.defaultSets) || 3;
@@ -69,6 +83,10 @@ export function startGuidedWorkout() {
   guided.restTotal = Number(ex.restSec) || 45;
   guided.restLeft = guided.restTotal;
   guided.startedAt = Date.now();
+  guided.returnScreen = returnScreen || 's-exercise';
+
+  const stage = document.getElementById('guided-media-stage');
+  if (stage) delete stage.dataset.exId;
 
   show('s-guided');
   renderGuidedScreen();
@@ -90,10 +108,12 @@ export function renderGuidedScreen() {
   const stage = document.getElementById('guided-media-stage');
   if (stage && stage.dataset.exId !== ex.id) {
     stage.dataset.exId = ex.id;
-    mountExerciseStage(stage, ex);
+    mountExerciseStage(stage, ex, { showPause: false });
+  }
+  if (stage) {
+    setExerciseStagePaused(stage, guided.isPaused || guided.isResting);
   }
 
-  // Step highlight
   const steps = Array.isArray(ex.steps) && ex.steps.length ? ex.steps : ['Execute o movimento com calma e controle.'];
   guided.stepIndex = Math.max(0, Math.min(guided.stepIndex, steps.length - 1));
   setTxt('guided-step-badge', `Passo ${guided.stepIndex + 1} de ${steps.length}`);
@@ -104,7 +124,6 @@ export function renderGuidedScreen() {
   if (prevBtn) prevBtn.disabled = guided.stepIndex === 0;
   if (nextBtn) nextBtn.disabled = guided.stepIndex >= steps.length - 1;
 
-  // Sound toggle button
   const soundBtn = document.getElementById('guided-sound-btn');
   if (soundBtn) {
     soundBtn.innerHTML = guided.soundEnabled ? ICONS.volume : ICONS.volumeOff;
@@ -112,7 +131,6 @@ export function renderGuidedScreen() {
     soundBtn.setAttribute('aria-label', guided.soundEnabled ? 'Desativar som do descanso' : 'Ativar som do descanso');
   }
 
-  // Active vs Rest panels
   const activePanel = document.getElementById('guided-active-panel');
   const restPanel = document.getElementById('guided-rest-panel');
   if (activePanel) activePanel.hidden = guided.isResting;
@@ -167,6 +185,8 @@ export function guidedToggleSound() {
 
 export function guidedTogglePause() {
   guided.isPaused = !guided.isPaused;
+  const stage = document.getElementById('guided-media-stage');
+  if (stage) setExerciseStagePaused(stage, guided.isPaused || guided.isResting);
   renderGuidedScreen();
 }
 
@@ -174,11 +194,12 @@ export function guidedCompleteSet() {
   if (guided.isPaused) {
     guided.isPaused = false;
   }
+  stopGuidedTimers();
   playChime(660, 150);
   vibrateSafe(80);
 
   if (guided.currentSet >= guided.totalSets) {
-    stopGuidedTimers();
+    clearToast();
     const elapsedMin = Math.max(1, Math.round((Date.now() - guided.startedAt) / 60000));
     store.state.lastGuidedMinutes = elapsedMin;
     playChime(880, 260);
@@ -187,14 +208,16 @@ export function guidedCompleteSet() {
     return;
   }
 
-  // Start circular rest timer
   guided.isResting = true;
   guided.restTotal = Number(guided.exercise?.restSec) || 45;
   guided.restLeft = guided.restTotal;
   renderGuidedScreen();
 
-  stopGuidedTimers();
   guided.timerId = setInterval(() => {
+    if (getCurrentScreen() !== 's-guided' || !guided.isResting) {
+      stopGuidedTimers();
+      return;
+    }
     if (guided.isPaused) return;
     guided.restLeft -= 1;
     updateRestRingUI();
@@ -208,8 +231,10 @@ export function guidedCompleteSet() {
 }
 
 function finishRest() {
+  const wasActive = guided.isResting && getCurrentScreen() === 's-guided';
   stopGuidedTimers();
-  guided.isResting = false;
+  if (!wasActive) return;
+
   guided.currentSet += 1;
   playChime(780, 220);
   vibrateSafe([120, 60, 120]);
@@ -228,11 +253,7 @@ export function guidedAddRest(seconds = 15) {
 }
 
 export function exitGuidedWorkout() {
-  stopGuidedTimers();
-  const stage = document.getElementById('guided-media-stage');
-  if (stage) {
-    unmountExerciseStage(stage);
-    delete stage.dataset.exId;
-  }
-  show('s-exercise');
+  const dest = guided.returnScreen || 's-exercise';
+  cleanupGuidedOnLeave();
+  show(dest);
 }

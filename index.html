@@ -234,15 +234,15 @@
           </div>
         </div>
 
-        <figure class="illus-figure">
+        <div class="illus-figure">
           <div class="illus-stage" id="ex-media-stage"></div>
-          <figcaption class="illus-caption-below" id="ex-gif-caption">Execução do movimento</figcaption>
-        </figure>
+        </div>
 
         <div class="ex-meta-strip">
           <div class="ex-meta-cell">
             <span class="ex-meta-label">Séries</span>
-            <strong class="ex-meta-value" id="ex-sets">3× 10</strong>
+            <strong class="ex-meta-value" id="ex-sets">3×10</strong>
+            <span class="ex-meta-sub" id="ex-sets-detail">repetições</span>
           </div>
           <div class="ex-meta-cell">
             <span class="ex-meta-label">Tempo</span>
@@ -403,7 +403,7 @@
         <div class="card">
           <h2 class="card-title">1. Como foi o esforço?</h2>
           <div class="seg" role="group" aria-label="Percepção de esforço">
-            <button type="button" class="seg-btn active" data-action="set-rating" data-rating="facil" aria-pressed="true">Tranquilo</button>
+            <button type="button" class="seg-btn" data-action="set-rating" data-rating="facil" aria-pressed="false">Tranquilo</button>
             <button type="button" class="seg-btn" data-action="set-rating" data-rating="medio" aria-pressed="false">Moderado</button>
             <button type="button" class="seg-btn" data-action="set-rating" data-rating="dificil" aria-pressed="false">Difícil</button>
           </div>
@@ -411,17 +411,16 @@
 
         <div class="card">
           <div class="section-header">
-            <h2 class="card-title">2. Sentiu alguma dor? (Escala 0 a 10)</h2>
-            <span class="eva-readout pain-none" id="eva-readout" aria-live="polite">Dor: 0/10 — Sem dor</span>
+            <h2 class="card-title">2. Sentiu alguma dor? (0 a 10)</h2>
+            <span class="eva-readout eva-readout-empty" id="eva-readout" aria-live="polite">Selecione de 0 a 10</span>
           </div>
-          <div class="eva-faces-row" id="eva-faces"></div>
           <div class="eva-numbers-grid" id="eva-numbers" role="radiogroup" aria-label="Escala visual analógica de dor de 0 a 10"></div>
         </div>
 
         <div class="card">
           <h2 class="card-title">3. Conseguiu fazer todas as séries?</h2>
           <div class="seg" role="group" aria-label="Conclusão das séries">
-            <button type="button" class="seg-btn active" data-action="set-completed-all" data-completed-all="sim" aria-pressed="true">Sim, todas</button>
+            <button type="button" class="seg-btn" data-action="set-completed-all" data-completed-all="sim" aria-pressed="false">Sim, todas</button>
             <button type="button" class="seg-btn" data-action="set-completed-all" data-completed-all="parcial" aria-pressed="false">Parcial</button>
             <button type="button" class="seg-btn" data-action="set-completed-all" data-completed-all="nao" aria-pressed="false">Não consegui</button>
           </div>
@@ -434,11 +433,15 @@
           </div>
         </div>
 
+        <p class="footnote footnote-center" id="check-validation-hint">
+          Responda como foi o esforço e o nível de dor para salvar.
+        </p>
+
         <div class="stack-sm">
-          <button type="button" class="btn btn-primary btn-lg" id="check-save-next-btn" data-action="save-checkin" data-dest="auto">
+          <button type="button" class="btn btn-primary btn-lg" id="check-save-next-btn" data-action="save-checkin" data-dest="auto" disabled>
             Salvar e próximo exercício →
           </button>
-          <button type="button" class="btn btn-secondary" data-action="save-checkin" data-dest="evolucao">
+          <button type="button" class="btn btn-secondary" id="check-save-ev-btn" data-action="save-checkin" data-dest="evolucao" disabled>
             Salvar e ver minha evolução →
           </button>
         </div>

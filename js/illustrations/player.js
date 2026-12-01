@@ -14,11 +14,6 @@ function prefersReducedMotion() {
   return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
 
-/**
- * Calcula (progress, effort, phaseText) para o tempo decorrido (em ms).
- * Dinâmicos: loop exato de 3,0 s (1,2 s ida, 0,3 s pausa, 1,2 s volta, 0,3 s pausa).
- * Isometrias: 1,0 s subida, 2,0 s segurando (com texto "Segure Xs"), 0,6 s relaxa.
- */
 function sampleTimeline(illus, elapsedMs) {
   const labels = illus.phaseLabels || ['Execute devagar', 'Mantenha', 'Volte devagar'];
 
@@ -61,21 +56,22 @@ export function destroyIllustration(container) {
   }
 }
 
-/**
- * Miniatura estática (pose do meio, sem animar, para economizar CPU nos cards)
- */
+export function setIllustrationPaused(container, paused) {
+  const player = activePlayers.get(container);
+  if (player && typeof player.setPaused === 'function') {
+    player.setPaused(Boolean(paused));
+  }
+}
+
 export function renderThumbnailHTML(ex) {
   return `<div class="param-thumb-wrap">${renderStaticSVG(ex, 0.78, 0.65)}</div>`;
 }
 
-/**
- * Monta o player completo (SVG + controles idênticos: Pausar, 0,5×/1× e fase em texto HTML)
- * Usa IntersectionObserver para animar apenas o que está visível na tela.
- */
-export function mountIllustrationPlayer(container, ex) {
+export function mountIllustrationPlayer(container, ex, options = {}) {
   if (!container || !ex || !ex.illustration) return;
   destroyIllustration(container);
 
+  const showPause = options.showPause !== false;
   const illus = ex.illustration;
 
   if (prefersReducedMotion()) {
@@ -89,17 +85,20 @@ export function mountIllustrationPlayer(container, ex) {
   }
 
   const ariaLabel = ex.ariaDescription || `Demonstração animada do exercício ${ex.name}`;
+  const pauseBtnHTML = showPause
+    ? `<button type="button" class="illus-ctrl-btn" data-illus-toggle aria-label="Pausar demonstração" aria-pressed="false">
+         <span class="icon-sm">${ICONS.pause}</span>
+         <span data-illus-toggle-lbl>Pausar</span>
+       </button>`
+    : '';
 
   container.innerHTML = `
     <div class="illus-player">
       <div class="illus-canvas">
         <svg class="param-figure-svg" viewBox="0 0 320 240" role="img" aria-label="${escapeHTML(ariaLabel)}"></svg>
       </div>
-      <div class="illus-controls">
-        <button type="button" class="illus-ctrl-btn" data-illus-toggle aria-label="Pausar demonstração" aria-pressed="false">
-          <span class="icon-sm">${ICONS.pause}</span>
-          <span data-illus-toggle-lbl>Pausar</span>
-        </button>
+      <div class="illus-controls ${showPause ? '' : 'illus-controls-compact'}">
+        ${pauseBtnHTML}
         <span class="illus-phase-label" data-illus-phase>${escapeHTML((illus.phaseLabels && illus.phaseLabels[0]) || 'Execute devagar')}</span>
         <button type="button" class="illus-ctrl-btn" data-illus-speed aria-label="Alternar velocidade para 0,5x">1×</button>
       </div>
@@ -151,15 +150,21 @@ export function mountIllustrationPlayer(container, ex) {
     }
   }
 
-  toggleBtn.addEventListener('click', () => {
-    isPaused = !isPaused;
-    toggleBtn.setAttribute('aria-pressed', String(isPaused));
-    toggleBtn.setAttribute('aria-label', isPaused ? 'Reproduzir demonstração' : 'Pausar demonstração');
-    const iconSpan = toggleBtn.querySelector('.icon-sm');
-    if (iconSpan) iconSpan.innerHTML = isPaused ? ICONS.play : ICONS.pause;
-    if (toggleLbl) toggleLbl.textContent = isPaused ? 'Reproduzir' : 'Pausar';
+  function setPaused(nextPaused) {
+    isPaused = Boolean(nextPaused);
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-pressed', String(isPaused));
+      toggleBtn.setAttribute('aria-label', isPaused ? 'Reproduzir demonstração' : 'Pausar demonstração');
+      const iconSpan = toggleBtn.querySelector('.icon-sm');
+      if (iconSpan) iconSpan.innerHTML = isPaused ? ICONS.play : ICONS.pause;
+      if (toggleLbl) toggleLbl.textContent = isPaused ? 'Reproduzir' : 'Pausar';
+    }
     if (!isPaused) ensureRunning();
-  });
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => setPaused(!isPaused));
+  }
 
   speedBtn.addEventListener('click', () => {
     speed = speed === 1 ? 0.5 : 1;
@@ -181,6 +186,7 @@ export function mountIllustrationPlayer(container, ex) {
   ensureRunning();
 
   activePlayers.set(container, {
+    setPaused,
     destroy() {
       if (rafId) cancelAnimationFrame(rafId);
       if (observer) observer.disconnect();

@@ -3,10 +3,15 @@ import { ICONS } from './ui/icons.js';
 import { getInitials } from './utils.js';
 
 const screenHandlers = {};
+const leaveHandlers = {};
 let currentScreenId = 's-login';
 
 export function registerScreen(id, renderFn) {
   screenHandlers[id] = renderFn;
+}
+
+export function registerLeaveHandler(id, leaveFn) {
+  leaveHandlers[id] = leaveFn;
 }
 
 export function getCurrentScreen() {
@@ -134,6 +139,9 @@ export function syncNav(id) {
 }
 
 export function show(id) {
+  if (currentScreenId && currentScreenId !== id && typeof leaveHandlers[currentScreenId] === 'function') {
+    leaveHandlers[currentScreenId]();
+  }
   currentScreenId = id;
   document.querySelectorAll('.screen').forEach(s => {
     const isTarget = s.id === id;

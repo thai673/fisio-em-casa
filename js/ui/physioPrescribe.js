@@ -4,6 +4,7 @@ import { show } from '../router.js';
 import { showToast } from './toast.js';
 import { escapeHTML } from '../utils.js';
 import { ICONS } from './icons.js';
+import { renderExerciseThumbMarkup } from './mediaPreview.js';
 
 let draftPrescriptions = [];
 let regionFilter = 'todos';
@@ -119,9 +120,12 @@ export function renderPrescribeScreen() {
         return `
           <div class="presc-item-card" data-presc-id="${escapeHTML(ex.id)}">
             <div class="presc-item-head">
-              <div>
-                <div class="exname">${escapeHTML(ex.name)}</div>
-                <span class="tag tag-neutral">${escapeHTML(REGION_LABELS[ex.region] || ex.region)}</span>
+              <div class="presc-item-identity">
+                <div class="presc-thumb" aria-hidden="true">${renderExerciseThumbMarkup(ex)}</div>
+                <div>
+                  <div class="exname">${escapeHTML(ex.name)}</div>
+                  <span class="tag tag-neutral">${escapeHTML(REGION_LABELS[ex.region] || ex.region)}</span>
+                </div>
               </div>
               <button type="button" class="icon-danger-btn" data-action="presc-remove" data-id="${escapeHTML(ex.id)}" aria-label="Remover ${escapeHTML(ex.name)}">
                 ${ICONS.trash}
@@ -176,6 +180,7 @@ function renderPrescribeLibrary() {
     const isAdded = addedIds.has(ex.id);
     return `
       <div class="presc-lib-row">
+        <div class="presc-thumb" aria-hidden="true">${renderExerciseThumbMarkup(ex)}</div>
         <div class="exrow-main">
           <div class="exname">${escapeHTML(ex.name)}</div>
           <div class="exsets">${escapeHTML(REGION_LABELS[ex.region] || ex.region)} · Padrão: ${escapeHTML(ex.sets)}</div>

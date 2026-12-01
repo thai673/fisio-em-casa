@@ -104,36 +104,24 @@ function renderBackgroundProps(props, pose, joints) {
   }
 
   if (props.includes('chair_support_right')) {
-    // Cadeira de apoio à frente (lado direito) para marcha / panturrilha
+    // Mesma cadeira doméstica dos exercícios 3 e 5 posicionada à frente para apoio (encosto x=200)
     parts.push(`
       <g class="illus-prop">
-        <rect x="206" y="102" width="9" height="108" rx="4.5" fill="var(--fig-prop-dark)"/>
-        <rect x="206" y="156" width="52" height="9" rx="4.5" fill="var(--fig-prop)"/>
-        <rect x="249" y="162" width="9" height="48" rx="4.5" fill="var(--fig-prop-dark)"/>
-      </g>
-    `);
-  }
-
-  if (props.includes('chair_support_left')) {
-    // Cadeira de apoio à esquerda para vista frontal (tandem) + linha de referência dos pés
-    parts.push(`
-      <g class="illus-prop">
-        <rect x="64" y="102" width="46" height="9" rx="4.5" fill="var(--fig-prop)"/>
-        <rect x="68" y="106" width="8" height="104" rx="4" fill="var(--fig-prop-dark)"/>
-        <rect x="98" y="106" width="8" height="104" rx="4" fill="var(--fig-prop-dark)"/>
-        <rect x="62" y="158" width="50" height="10" rx="5" fill="var(--fig-prop)"/>
-        <line x1="156" y1="206" x2="178" y2="206" stroke="var(--fig-muscle)" stroke-width="2" stroke-dasharray="3 3" opacity="0.55"/>
+        <rect x="200" y="100" width="10" height="110" rx="5" fill="var(--fig-prop-dark)"/>
+        <rect x="200" y="162" width="60" height="10" rx="5" fill="var(--fig-prop)"/>
+        <rect x="248" y="168" width="9" height="42" rx="4.5" fill="var(--fig-prop-dark)"/>
+        <line x1="208" y1="190" x2="250" y2="190" stroke="var(--fig-prop-dark)" stroke-width="5" stroke-linecap="round"/>
       </g>
     `);
   }
 
   if (props.includes('table')) {
-    // Mesa doméstica à direita (tampo y=126) para Codman
+    // Mesa doméstica à direita (tampo y=142) para Codman com tronco inclinado ~70°
     parts.push(`
       <g class="illus-prop">
-        <rect x="180" y="126" width="94" height="10" rx="5" fill="var(--fig-prop)"/>
-        <rect x="192" y="134" width="9" height="76" rx="4.5" fill="var(--fig-prop-dark)"/>
-        <rect x="256" y="134" width="9" height="76" rx="4.5" fill="var(--fig-prop-dark)"/>
+        <rect x="194" y="142" width="80" height="10" rx="5" fill="var(--fig-prop)"/>
+        <rect x="202" y="150" width="9" height="60" rx="4.5" fill="var(--fig-prop-dark)"/>
+        <rect x="258" y="150" width="9" height="60" rx="4.5" fill="var(--fig-prop-dark)"/>
       </g>
     `);
   }
@@ -286,15 +274,17 @@ function renderSideFigure(pose, props, targetMuscle, effort) {
   const fgProps = renderForegroundProps(props, pose, joints);
   const muscle = renderMuscleHighlightSide(targetMuscle, joints, effort);
 
+  const farShoeOpacity = pose.solidFarLeg ? '1' : '0.65';
+
   return `
     ${bgProps}
     <!-- Lado distante (tom mais claro para profundidade) -->
     <g class="fig-far">
       <line x1="${f(hip.x)}" y1="${f(hip.y)}" x2="${f(kneeL.x)}" y2="${f(kneeL.y)}" stroke="var(--fig-pants-far)" stroke-width="${DIM.limbW}" stroke-linecap="round"/>
       <line x1="${f(kneeL.x)}" y1="${f(kneeL.y)}" x2="${f(ankleL.x)}" y2="${f(ankleL.y)}" stroke="var(--fig-pants-far)" stroke-width="${DIM.limbW}" stroke-linecap="round"/>
-      <line x1="${f(ankleL.x)}" y1="${f(ankleL.y)}" x2="${f(footL.x)}" y2="${f(footL.y)}" stroke="var(--fig-shoe)" stroke-width="11" stroke-linecap="round" opacity="0.65"/>
+      <line x1="${f(ankleL.x)}" y1="${f(ankleL.y)}" x2="${f(footL.x)}" y2="${f(footL.y)}" stroke="var(--fig-shoe)" stroke-width="11" stroke-linecap="round" opacity="${farShoeOpacity}"/>
       <line x1="${f(shoulder.x)}" y1="${f(shoulder.y)}" x2="${f(elbowL.x)}" y2="${f(elbowL.y)}" stroke="var(--fig-shirt-far)" stroke-width="${DIM.armW}" stroke-linecap="round"/>
-      <line x1="${f(elbowL.x)}" y1="${f(elbowL.y)}" x2="${f(handL.x)}" y2="${f(handL.y)}" stroke="var(--fig-skin)" stroke-width="${DIM.armW - 2}" stroke-linecap="round" opacity="0.8"/>
+      <line x1="${f(elbowL.x)}" y1="${f(elbowL.y)}" x2="${f(handL.x)}" y2="${f(handL.y)}" stroke="var(--fig-skin)" stroke-width="${DIM.armW - 2}" stroke-linecap="round" opacity="0.85"/>
     </g>
 
     <!-- Tronco e cabeça -->
@@ -319,42 +309,55 @@ function renderSideFigure(pose, props, targetMuscle, effort) {
 }
 
 /**
- * VISTA FRONTAL (caminhada lateral, tandem) e POSTERIOR (retração escapular)
+ * VISTA FRONTAL (caminhada lateral) e POSTERIOR (retração escapular)
  */
 function renderFrontalOrBackFigure(view, pose, props, targetMuscle, effort) {
   const isBack = view === 'back';
   const px = pose.px ?? 160;
-  const py = pose.py ?? 122;
+  const py = pose.py ?? 123;
   const shoulderY = py - DIM.torsoLen;
   const headY = shoulderY - 26;
 
+  // Em vista posterior (retração escapular), ombros se aproximam ~6px do centro
+  const squeeze = isBack ? (pose.scapulaSqueeze ?? 0) : 0;
+  const shPull = squeeze * 6;
+  const shHalfW = (isBack ? 19 : 16) - shPull;
+
   const hipL = { x: px - 10, y: py };
   const hipR = { x: px + 10, y: py };
-  const shL = { x: px - 16, y: shoulderY };
-  const shR = { x: px + 16, y: shoulderY };
+  const shL = { x: px - shHalfW, y: shoulderY };
+  const shR = { x: px + shHalfW, y: shoulderY };
 
   const kneeL = pt(hipL.x, hipL.y, DIM.thighLen, pose.hipL ?? 92);
   const ankleL = pt(kneeL.x, kneeL.y, DIM.shinLen, pose.kneeL ?? 90);
   const kneeR = pt(hipR.x, hipR.y, DIM.thighLen, pose.hipR ?? 88);
   const ankleR = pt(kneeR.x, kneeR.y, DIM.shinLen, pose.kneeR ?? 90);
 
+  // Em vista posterior com cotovelos dobrados a 90° puxando para trás:
+  // leve encurtamento de perspectiva do antebraço indicando movimento posterior
+  const forearmLen = isBack ? (DIM.forearmLen * (0.85 - squeeze * 0.28)) : DIM.forearmLen;
   const elbowL = pt(shL.x, shL.y, DIM.upperArmLen, pose.armL ?? 102);
-  const handL = pt(elbowL.x, elbowL.y, DIM.forearmLen, pose.elbowL ?? 96);
+  const handL = pt(elbowL.x, elbowL.y, forearmLen, pose.elbowL ?? 96);
   const elbowR = pt(shR.x, shR.y, DIM.upperArmLen, pose.armR ?? 78);
-  const handR = pt(elbowR.x, elbowR.y, DIM.forearmLen, pose.elbowR ?? 84);
+  const handR = pt(elbowR.x, elbowR.y, forearmLen, pose.elbowR ?? 84);
 
-  const op = (0.2 + effort * 0.65).toFixed(2);
+  const op = (0.2 + effort * 0.68).toFixed(2);
   const bgProps = renderBackgroundProps(props, pose, {});
 
-  // Escápulas para vista posterior (retração escapular)
+  // Escápulas e duas faixas verticais musculares entre elas (retração escapular)
   let backDetails = '';
   if (isBack) {
-    const sq = (pose.scapulaSqueeze ?? 0) * 5;
+    const sq = squeeze * 5.5;
+    const torsoW = 38 - shPull * 1.4;
     backDetails = `
-      <ellipse cx="${f(px - 10 + sq)}" cy="${f(shoulderY + 18)}" rx="6" ry="11" fill="var(--fig-shirt-far)" opacity="0.7"/>
-      <ellipse cx="${f(px + 10 - sq)}" cy="${f(shoulderY + 18)}" rx="6" ry="11" fill="var(--fig-shirt-far)" opacity="0.7"/>
-      ${effort > 0.05 ? `<rect x="${f(px - 11 + sq * 0.5)}" y="${f(shoulderY + 8)}" width="${f(22 - sq)}" height="20" rx="8" fill="var(--fig-muscle)" opacity="${op}"/>` : ''}
+      <ellipse cx="${f(px - 11 + sq)}" cy="${f(shoulderY + 18)}" rx="5.5" ry="12" fill="var(--fig-shirt-far)" opacity="0.8"/>
+      <ellipse cx="${f(px + 11 - sq)}" cy="${f(shoulderY + 18)}" rx="5.5" ry="12" fill="var(--fig-shirt-far)" opacity="0.8"/>
+      ${effort > 0.05 ? `
+        <rect x="${f(px - 5.5)}" y="${f(shoulderY + 8)}" width="4" height="22" rx="2" fill="var(--fig-muscle)" opacity="${op}"/>
+        <rect x="${f(px + 1.5)}" y="${f(shoulderY + 8)}" width="4" height="22" rx="2" fill="var(--fig-muscle)" opacity="${op}"/>
+      ` : ''}
     `;
+    void torsoW;
   }
 
   let frontalMuscle = '';
@@ -369,17 +372,15 @@ function renderFrontalOrBackFigure(view, pose, props, targetMuscle, effort) {
     }
   }
 
-  // Pé traseiro claramente atrás e levemente mais claro no tandem (calcanhar-ponta)
-  const footBackY = pose.tandemMode ? -9 : 0;
-  const footBackX = pose.tandemMode ? 5 : 0;
+  const torsoHalf = isBack ? (19 - shPull * 0.65) : 17;
 
   return `
     ${bgProps}
     <!-- Pernas -->
     <g>
-      <line x1="${f(hipL.x)}" y1="${f(hipL.y)}" x2="${f(kneeL.x + footBackX * 0.5)}" y2="${f(kneeL.y + footBackY * 0.4)}" stroke="${pose.tandemMode ? 'var(--fig-pants-far)' : 'var(--fig-pants)'}" stroke-width="${DIM.limbW}" stroke-linecap="round" opacity="${pose.tandemMode ? '0.7' : '1'}"/>
-      <line x1="${f(kneeL.x + footBackX * 0.5)}" y1="${f(kneeL.y + footBackY * 0.4)}" x2="${f(ankleL.x + footBackX)}" y2="${f(ankleL.y + footBackY)}" stroke="${pose.tandemMode ? 'var(--fig-pants-far)' : 'var(--fig-pants)'}" stroke-width="${DIM.limbW}" stroke-linecap="round" opacity="${pose.tandemMode ? '0.7' : '1'}"/>
-      <ellipse cx="${f(ankleL.x + footBackX)}" cy="${f(ankleL.y + 5 + footBackY)}" rx="9" ry="5" fill="var(--fig-shoe)" opacity="${pose.tandemMode ? '0.45' : '1'}"/>
+      <line x1="${f(hipL.x)}" y1="${f(hipL.y)}" x2="${f(kneeL.x)}" y2="${f(kneeL.y)}" stroke="var(--fig-pants)" stroke-width="${DIM.limbW}" stroke-linecap="round"/>
+      <line x1="${f(kneeL.x)}" y1="${f(kneeL.y)}" x2="${f(ankleL.x)}" y2="${f(ankleL.y)}" stroke="var(--fig-pants)" stroke-width="${DIM.limbW}" stroke-linecap="round"/>
+      <ellipse cx="${f(ankleL.x)}" cy="${f(ankleL.y + 5)}" rx="9" ry="5" fill="var(--fig-shoe)"/>
 
       <line x1="${f(hipR.x)}" y1="${f(hipR.y)}" x2="${f(kneeR.x)}" y2="${f(kneeR.y)}" stroke="var(--fig-pants)" stroke-width="${DIM.limbW}" stroke-linecap="round"/>
       <line x1="${f(kneeR.x)}" y1="${f(kneeR.y)}" x2="${f(ankleR.x)}" y2="${f(ankleR.y)}" stroke="var(--fig-pants)" stroke-width="${DIM.limbW}" stroke-linecap="round"/>
@@ -389,7 +390,7 @@ function renderFrontalOrBackFigure(view, pose, props, targetMuscle, effort) {
 
     <!-- Tronco e cabeça -->
     <g>
-      <rect x="${f(px - 17)}" y="${f(shoulderY - 6)}" width="34" height="${DIM.torsoLen + 14}" rx="15" fill="var(--fig-shirt)"/>
+      <rect x="${f(px - torsoHalf)}" y="${f(shoulderY - 6)}" width="${f(torsoHalf * 2)}" height="${DIM.torsoLen + 14}" rx="15" fill="var(--fig-shirt)"/>
       <rect x="${f(px - 15)}" y="${f(py - 8)}" width="30" height="18" rx="9" fill="var(--fig-pants)"/>
       ${backDetails}
       <circle cx="${f(px)}" cy="${f(headY)}" r="${DIM.headR}" fill="${isBack ? 'var(--fig-hair)' : 'var(--fig-skin)'}"/>

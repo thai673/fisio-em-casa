@@ -5,7 +5,7 @@ import {
   exportDatabaseJSON,
   resetDemoDatabase
 } from './store.js';
-import { initMobileNavs, registerScreen, show, getCurrentScreen } from './router.js';
+import { initMobileNavs, registerScreen, registerLeaveHandler, show, getCurrentScreen } from './router.js';
 import { BRAND_LOGO_SVG, ICONS } from './ui/icons.js';
 import {
   renderLoginDemoCards,
@@ -31,7 +31,8 @@ import {
   guidedSkipRest,
   guidedAddRest,
   exitGuidedWorkout,
-  stopGuidedTimers
+  stopGuidedTimers,
+  cleanupGuidedOnLeave
 } from './ui/guidedWorkout.js';
 import {
   openCheckin,
@@ -120,7 +121,11 @@ function bindEvents() {
       return;
     }
 
-    const actionEl = e.target.closest('[data-action]');
+    let actionEl = e.target.closest('[data-action]');
+    if (!actionEl) {
+      const card = e.target.closest('.workout-card');
+      if (card) actionEl = card.querySelector('[data-action="open-exercise"]');
+    }
     if (!actionEl) return;
 
     const action = actionEl.dataset.action;
@@ -260,6 +265,7 @@ function init() {
   registerScreen('s-dash', renderPatientDashboard);
   registerScreen('s-exercicios', renderExerciciosScreen);
   registerScreen('s-guided', renderGuidedScreen);
+  registerLeaveHandler('s-guided', cleanupGuidedOnLeave);
   registerScreen('s-evolucao', renderEvolution);
   registerScreen('s-perfil', renderProfileScreen);
   registerScreen('s-physio-dash', renderPhysioDashboard);

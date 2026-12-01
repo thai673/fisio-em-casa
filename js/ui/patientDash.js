@@ -2,7 +2,8 @@ import { store } from '../store.js';
 import { show } from '../router.js';
 import { escapeHTML, getInitials, getPatientPrescriptions, parseMinutes } from '../utils.js';
 import { renderExerciseThumbMarkup } from './mediaPreview.js';
-import { openExercise } from './exerciseDetail.js';
+import { prepareExerciseState } from './exerciseDetail.js';
+import { startGuidedWorkout } from './guidedWorkout.js';
 
 export function renderPatientDashboard() {
   const p = store.state.currentPatient;
@@ -114,7 +115,8 @@ export function beginTraining() {
   const mine = getPatientPrescriptions(p);
   const next = mine.find(ex => !store.state.completed[ex.id]);
   if (next) {
-    openExercise(next.id, 'dash');
+    prepareExerciseState(next.id, 'dash');
+    startGuidedWorkout('s-dash');
   } else {
     show('s-evolucao');
   }

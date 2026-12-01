@@ -1,5 +1,5 @@
 import { store } from '../store.js';
-import { computePatientMetrics, escapeHTML, evaluateTriage, getInitials } from '../utils.js';
+import { computePatientMetrics, escapeHTML, evaluateTriage, getInitials, getTriageBadge } from '../utils.js';
 
 export function renderPhysioDashboard() {
   const greetEl = document.getElementById('physio-greeting');
@@ -39,8 +39,7 @@ export function renderPhysioDashboard() {
       `;
     } else {
       box.innerHTML = flagged.map(({ patient: p, triage }) => {
-        const tagClass = triage.severity === 'high' ? 'tag-coral' : 'tag-amber';
-        const tagText = triage.severity === 'high' ? 'Prioridade alta' : 'Acompanhar';
+        const badge = getTriageBadge(triage.severity);
         return `
           <button type="button" class="exrow exrow-triage" data-action="open-patient" data-id="${escapeHTML(p.id)}" data-origin="physio-dash">
             <span class="exrow-main">
@@ -48,7 +47,7 @@ export function renderPhysioDashboard() {
               <span class="exsets">${escapeHTML(p.condition)}</span>
               <span class="triage-reason">${escapeHTML(triage.reasons.join(' · '))}</span>
             </span>
-            <span class="tag ${tagClass}">${tagText}</span>
+            <span class="tag ${badge.cls}">${badge.label}</span>
           </button>
         `;
       }).join('');
@@ -61,8 +60,7 @@ export function renderPhysioDashboard() {
     overview.innerHTML = store.patients.map(p => {
       const triage = evaluateTriage(p);
       const m = triage.metrics;
-      const statusClass = triage.severity === 'high' ? 'tag-coral' : (triage.severity === 'medium' ? 'tag-amber' : 'tag-green');
-      const statusText = triage.severity === 'high' ? 'Atenção' : (triage.severity === 'medium' ? 'Acompanhar' : 'Em dia');
+      const badge = getTriageBadge(triage.severity);
       return `
         <button type="button" class="physio-mini-card" data-action="open-patient" data-id="${escapeHTML(p.id)}" data-origin="physio-dash">
           <span class="physio-mini-top">
@@ -71,7 +69,7 @@ export function renderPhysioDashboard() {
               <span class="exname">${escapeHTML(p.name)}</span>
               <span class="exsets">${escapeHTML(p.condition)}</span>
             </span>
-            <span class="tag ${statusClass}">${statusText}</span>
+            <span class="tag ${badge.cls}">${badge.label}</span>
           </span>
           <span class="physio-mini-metrics">
             <span>Semana: <strong>${m.currentWeekAdherence}%</strong></span>

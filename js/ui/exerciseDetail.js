@@ -1,12 +1,12 @@
 import { store } from '../store.js';
 import { getExerciseById } from '../data/exercises.js';
 import { show } from '../router.js';
-import { escapeHTML, getPatientPrescriptions } from '../utils.js';
+import { escapeHTML, getPatientPrescriptions, splitSetsDisplay } from '../utils.js';
 import { mountExerciseStage } from './mediaPreview.js';
 
-export function openExercise(id, origin = 'dash') {
+export function prepareExerciseState(id, origin = 'dash') {
   const baseEx = getExerciseById(id);
-  if (!baseEx) return;
+  if (!baseEx) return null;
 
   const patientPresc = getPatientPrescriptions(store.state.currentPatient).find(e => e.id === id);
   const ex = patientPresc || {
@@ -21,18 +21,26 @@ export function openExercise(id, origin = 'dash') {
   store.state.currentExercise = baseEx;
   store.state.currentPrescription = ex;
   store.state.exerciseOrigin = origin;
+  return ex;
+}
+
+export function openExercise(id, origin = 'dash') {
+  const ex = prepareExerciseState(id, origin);
+  if (!ex) return;
 
   const setTxt = (elId, txt) => {
     const el = document.getElementById(elId);
     if (el) el.textContent = txt;
   };
 
+  const { compact, detail } = splitSetsDisplay(ex.prescribedSets, ex.prescribedReps);
+
   setTxt('ex-title', ex.name);
-  setTxt('ex-sets', ex.setsLabel);
+  setTxt('ex-sets', compact);
+  setTxt('ex-sets-detail', detail);
   setTxt('ex-time', ex.time);
   setTxt('ex-rest', `${ex.restSec} s`);
   setTxt('ex-objective', ex.patientObjective || ex.objective || ex.why);
-  setTxt('ex-gif-caption', ex.caption || '');
 
   const physioNoteCard = document.getElementById('ex-physio-note-card');
   const physioNoteText = document.getElementById('ex-physio-note');

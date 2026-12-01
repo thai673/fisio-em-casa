@@ -1,6 +1,6 @@
 import { store, saveStorage } from '../store.js';
 import { show } from '../router.js';
-import { showToast } from './toast.js';
+import { showToast, clearToast } from './toast.js';
 import { daysAgoISO, getPatientPrescriptions, parseMinutes } from '../utils.js';
 import { openExercise } from './exerciseDetail.js';
 
@@ -36,47 +36,55 @@ function getPainBand(val) {
   return PAIN_FACES.find(b => val >= b.min && val <= b.max) || PAIN_FACES[0];
 }
 
-function renderPainScale() {
-  const facesEl = document.getElementById('eva-faces');
-  const scaleEl = document.getElementById('eva-numbers');
-  const current = Number(store.state.pain) || 0;
-  const activeBand = getPainBand(current);
+function updateSaveAvailability() {
+  const canSave = store.state.rating !== null && store.state.pain !== null;
+  const btnNext = document.getElementById('check-save-next-btn');
+  const btnEv = document.getElementById('check-save-ev-btn');
+  const hint = document.getElementById('check-validation-hint');
+  if (btnNext) btnNext.disabled = !canSave;
+  if (btnEv) btnEv.disabled = !canSave;
+  if (hint) hint.hidden = canSave;
+}
 
-  if (facesEl) {
-    facesEl.innerHTML = PAIN_FACES.map(band => {
-      const isAct = band === activeBand;
-      const targetPain = band.min;
-      return `
-        <button type="button" class="eva-face-btn ${band.tone} ${isAct ? 'active' : ''}" data-action="set-pain" data-pain="${targetPain}" aria-pressed="${isAct}">
-          <span class="eva-face-svg">${band.svg}</span>
-          <span class="eva-face-lbl">${band.min === band.max ? '0' : `${band.min}–${band.max}`}</span>
-        </button>
-      `;
-    }).join('');
-  }
+function renderPainScale() {
+  const scaleEl = document.getElementById('eva-numbers');
+  const current = store.state.pain;
+  const activeBand = current !== null ? getPainBand(current) : null;
 
   if (scaleEl) {
     scaleEl.innerHTML = Array.from({ length: 11 }, (_, n) => {
       const band = getPainBand(n);
-      const isAct = n === current;
+      const isAct = current === n;
       return `
-        <button type="button" class="eva-num-btn ${band.tone} ${isAct ? 'active' : ''}" role="radio" aria-checked="${isAct}" data-action="set-pain" data-pain="${n}">
-          ${n}
-        </button>
+        <div class="eva-cell">
+          <span class="eva-face-slot ${isAct ? `is-selected ${band.tone}` : ''}" aria-hidden="true">
+            ${isAct ? band.svg : ''}
+          </span>
+          <button type="button" class="eva-num-btn ${band.tone} ${isAct ? 'active' : ''}" role="radio" aria-checked="${isAct}" aria-label="Dor ${n} de 10 — ${band.label}" data-action="set-pain" data-pain="${n}">
+            ${n}
+          </button>
+        </div>
       `;
     }).join('');
   }
 
   const readout = document.getElementById('eva-readout');
   if (readout) {
-    readout.textContent = `Dor: ${current}/10 — ${activeBand.label}`;
-    readout.className = `eva-readout ${activeBand.tone}`;
+    if (activeBand) {
+      readout.textContent = `Dor: ${current}/10 — ${activeBand.label}`;
+      readout.className = `eva-readout ${activeBand.tone}`;
+    } else {
+      readout.textContent = 'Selecione de 0 a 10';
+      readout.className = 'eva-readout eva-readout-empty';
+    }
   }
 }
 
 export function openCheckin() {
   const ex = store.state.currentPrescription || store.state.currentExercise;
   if (!ex) return;
+
+  clearToast();
 
   const nameEl = document.getElementById('check-exname');
   if (nameEl) nameEl.textContent = ex.name;
@@ -87,15 +95,23 @@ export function openCheckin() {
   const noteEl = document.getElementById('check-note');
   if (noteEl) noteEl.value = '';
 
-  store.state.rating = 'facil';
-  store.state.pain = 0;
-  store.state.completedAll = 'sim';
+  // Nada pré-marcado: exige resposta consciente do paciente
+  store.state.rating = null;
+  store.state.pain = null;
+  store.state.completedAll = null;
 
-  setCheckinRating('facil');
-  setCheckinCompletedAll('sim');
+  document.querySelectorAll('#s-checkin [data-rating]').forEach(btn => {
+    btn.classList.remove('active');
+    btn.setAttribute('aria-pressed', 'false');
+  });
+  document.querySelectorAll('#s-checkin [data-completed-all]').forEach(btn => {
+    btn.classList.remove('active');
+    btn.setAttribute('aria-pressed', 'false');
+  });
+
   renderPainScale();
+  updateSaveAvailability();
 
-  // Dynamic primary button text depending on whether more exercises remain today
   const p = store.state.currentPatient;
   const remaining = getPatientPrescriptions(p).filter(item => item.id !== ex.id && !store.state.completed[item.id]);
   const saveNextBtn = document.getElementById('check-save-next-btn');
@@ -115,12 +131,15 @@ export function setCheckinRating(val) {
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-pressed', String(active));
   });
+  updateSaveAvailability();
 }
 
 export function setCheckinPain(val) {
-  const num = Math.max(0, Math.min(10, Number(val) || 0));
+  const num = Math.max(0, Math.min(10, Number(val)));
+  if (Number.isNaN(num)) return;
   store.state.pain = num;
   renderPainScale();
+  updateSaveAvailability();
 }
 
 export function setCheckinCompletedAll(val) {
@@ -133,6 +152,11 @@ export function setCheckinCompletedAll(val) {
 }
 
 export function saveCheckin(dest = 'auto') {
+  if (store.state.rating === null || store.state.pain === null) {
+    updateSaveAvailability();
+    return;
+  }
+
   const ex = store.state.currentPrescription || store.state.currentExercise;
   if (!ex) return;
 
@@ -143,7 +167,7 @@ export function saveCheckin(dest = 'auto') {
     const ratingMap = { facil: 'Tranquilo', medio: 'Moderado', dificil: 'Difícil' };
     const ratingLabel = ratingMap[store.state.rating] || 'Tranquilo';
     const note = (document.getElementById('check-note')?.value || '').trim();
-    const pain = Number(store.state.pain) || 0;
+    const pain = Number(store.state.pain);
     const completedAll = store.state.completedAll || 'sim';
 
     if (!Array.isArray(p.history)) p.history = [];

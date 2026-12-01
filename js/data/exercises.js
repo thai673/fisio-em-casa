@@ -825,10 +825,10 @@ export const EXERCISES = [
     "lever": "Pêndulo invertido com fulcro na base estreita dos pés.",
     "why": "Exercício de alta evidência científica para redução do risco de quedas. Estimula as estratégias de tornozelo e quadril essenciais na geriatria.",
     "illustration": {
-      "view": "front",
-      "viewReason": "Vista frontal mostra os pés alinhados em linha reta (base estreita) e o apoio lateral na cadeira.",
+      "view": "side",
+      "viewReason": "Vista lateral mostra um pé exatamente à frente do outro (calcanhar encostado nos dedos) com apoio seguro na cadeira.",
       "props": [
-        "chair_support_left"
+        "chair_support_right"
       ],
       "targetMuscle": "calves",
       "isometricHold": "Mantenha 20 s",
@@ -837,33 +837,41 @@ export const EXERCISES = [
         "Olhe para um ponto fixo",
         "Relaxe o apoio"
       ],
-      "ariaDescription": "Pessoa em pé de frente com um pé logo à frente do outro mantendo o equilíbrio ao lado de uma cadeira de apoio.",
+      "ariaDescription": "Pessoa em pé de lado apoiando a mão no encosto da cadeira com o calcanhar do pé da frente encostado nos dedos do pé de trás.",
       "keyframes": [
         {
-          "px": 166,
-          "py": 122,
-          "hipL": 94,
-          "kneeL": 90,
-          "hipR": 86,
-          "kneeR": 90,
-          "armL": 134,
-          "elbowL": 166,
-          "armR": 76,
-          "elbowR": 82,
-          "tandemMode": true
+          "px": 152,
+          "py": 121,
+          "torso": -89,
+          "headTilt": 0,
+          "hipL": 97,
+          "kneeL": 94,
+          "footL": 0,
+          "hipR": 83,
+          "kneeR": 83,
+          "footR": 0,
+          "armL": 94,
+          "elbowL": 90,
+          "armR": 46,
+          "elbowR": 24,
+          "solidFarLeg": true
         },
         {
-          "px": 168,
-          "py": 122,
-          "hipL": 94,
-          "kneeL": 90,
-          "hipR": 86,
-          "kneeR": 90,
-          "armL": 132,
-          "elbowL": 164,
-          "armR": 72,
-          "elbowR": 78,
-          "tandemMode": true
+          "px": 152,
+          "py": 121,
+          "torso": -91,
+          "headTilt": 0,
+          "hipL": 97,
+          "kneeL": 94,
+          "footL": 0,
+          "hipR": 83,
+          "kneeR": 83,
+          "footR": 0,
+          "armL": 92,
+          "elbowL": 88,
+          "armR": 48,
+          "elbowR": 22,
+          "solidFarLeg": true
         }
       ]
     }
@@ -1070,51 +1078,51 @@ export const EXERCISES = [
     "why": "O glúteo médio é o guardião do equilíbrio frontal. Seu fortalecimento previne o colapso do joelho e quedas laterais em idosos.",
     "illustration": {
       "view": "front",
-      "viewReason": "Vista frontal é essencial pois o passo lateral e a abdução de quadril ocorrem no plano frontal.",
+      "viewReason": "Vista frontal evidencia a abdução lateral do quadril (~25°) e o deslocamento horizontal do passo.",
       "props": [],
       "targetMuscle": "hip_abductors",
       "phaseLabels": [
-        "Dê um passo para o lado",
-        "Estabilize o quadril",
+        "Abra a perna para o lado",
+        "Estabilize o passo",
         "Aproxime a outra perna",
-        "Mantenha o tronco reto"
+        "Volte controlando"
       ],
-      "ariaDescription": "Pessoa vista de frente realizando passo lateral controlado mantendo os joelhos levemente soltos.",
+      "ariaDescription": "Pessoa vista de frente abrindo uma perna para o lado em passo lateral visível e trazendo a outra perna junto.",
       "keyframes": [
         {
-          "px": 134,
-          "py": 124,
-          "hipL": 94,
+          "px": 138,
+          "py": 123,
+          "hipL": 92,
           "kneeL": 90,
-          "hipR": 86,
+          "hipR": 88,
           "kneeR": 90,
-          "armL": 106,
+          "armL": 108,
           "elbowL": 82,
-          "armR": 74,
+          "armR": 72,
           "elbowR": 98
         },
         {
           "px": 160,
           "py": 126,
-          "hipL": 102,
+          "hipL": 106,
           "kneeL": 94,
-          "hipR": 64,
+          "hipR": 65,
           "kneeR": 84,
-          "armL": 112,
-          "elbowL": 86,
-          "armR": 68,
-          "elbowR": 94
+          "armL": 114,
+          "elbowL": 88,
+          "armR": 64,
+          "elbowR": 92
         },
         {
-          "px": 184,
-          "py": 124,
-          "hipL": 94,
+          "px": 180,
+          "py": 123,
+          "hipL": 92,
           "kneeL": 90,
-          "hipR": 86,
+          "hipR": 88,
           "kneeR": 90,
-          "armL": 106,
+          "armL": 108,
           "elbowL": 82,
-          "armR": 74,
+          "armR": 72,
           "elbowR": 98
         }
       ]
@@ -1241,41 +1249,41 @@ export const EXERCISES = [
     "why": "A escápula é a base anatômica do braço. Reposicioná-la aumenta o espaço subacromial, impedindo o pinçamento dos tendões do manguito.",
     "illustration": {
       "view": "back",
-      "viewReason": "Vista posterior permite visualizar claramente a aproximação das escápulas nas costas.",
+      "viewReason": "Vista posterior permite ver os cotovelos dobrados a 90° puxando para trás e as escápulas se aproximando.",
       "props": [],
       "targetMuscle": "scapular",
       "phaseLabels": [
-        "Aproxime as escápulas",
+        "Puxe os cotovelos e junte as escápulas",
         "Segure com os ombros baixos",
-        "Relaxe devagar",
+        "Volte devagar",
         "Respire tranquilo"
       ],
-      "ariaDescription": "Pessoa vista de costas aproximando suavemente as escápulas mantendo os ombros longe das orelhas.",
+      "ariaDescription": "Pessoa vista de costas com cotovelos dobrados a 90 graus levando os braços para trás e aproximando as escápulas.",
       "keyframes": [
         {
           "px": 160,
-          "py": 122,
+          "py": 123,
           "hipL": 92,
           "kneeL": 90,
           "hipR": 88,
           "kneeR": 90,
-          "armL": 108,
-          "elbowL": 96,
-          "armR": 72,
-          "elbowR": 84,
+          "armL": 118,
+          "elbowL": 164,
+          "armR": 62,
+          "elbowR": 16,
           "scapulaSqueeze": 0
         },
         {
           "px": 160,
-          "py": 122,
+          "py": 123,
           "hipL": 92,
           "kneeL": 90,
           "hipR": 88,
           "kneeR": 90,
-          "armL": 100,
-          "elbowL": 78,
-          "armR": 80,
-          "elbowR": 102,
+          "armL": 102,
+          "elbowL": 132,
+          "armR": 78,
+          "elbowR": 48,
           "scapulaSqueeze": 1
         }
       ]
@@ -1401,50 +1409,50 @@ export const EXERCISES = [
     "why": "O exercício pendular de Codman é clássico e indispensável em fases dolorosas de tendinite do ombro: afasta a cabeça do úmero do acrômio, estimula o líquido sinovial e alivia a dor sem exigir força do tendão machucado.",
     "illustration": {
       "view": "side",
-      "viewReason": "Vista lateral mostra o tronco inclinado apoiado na mesa e o braço solto balançando sem esforço.",
+      "viewReason": "Vista lateral mostra o tronco inclinado ~70° apoiado na mesa e o braço livre pendurado na vertical balançando ±15°.",
       "props": [
         "table"
       ],
       "targetMuscle": "shoulder",
       "phaseLabels": [
-        "Deixe o braço balançar solto",
-        "Movimento bem suave",
-        "Balanço para o outro lado",
+        "Deixe o braço balançar para frente",
+        "Movimento bem solto",
+        "Balanço suave para trás",
         "Relaxe o ombro"
       ],
-      "ariaDescription": "Pessoa inclinada apoiando uma mão sobre uma mesa doméstica enquanto o outro braço pende solto em pêndulo.",
+      "ariaDescription": "Pessoa inclinada a 70 graus com uma mão apoiada na mesa e o outro braço pendurado na vertical balançando suavemente como pêndulo.",
       "keyframes": [
         {
-          "px": 124,
-          "py": 124,
-          "torso": -28,
-          "headTilt": 26,
+          "px": 122,
+          "py": 123,
+          "torso": -20,
+          "headTilt": 18,
           "hipL": 96,
           "kneeL": 90,
           "footL": 0,
           "hipR": 82,
           "kneeR": 92,
           "footR": 0,
-          "armL": 24,
-          "elbowL": 42,
-          "armR": 108,
-          "elbowR": 108
+          "armL": 40,
+          "elbowL": 46,
+          "armR": 105,
+          "elbowR": 105
         },
         {
-          "px": 124,
-          "py": 124,
-          "torso": -28,
-          "headTilt": 26,
+          "px": 122,
+          "py": 123,
+          "torso": -20,
+          "headTilt": 18,
           "hipL": 96,
           "kneeL": 90,
           "footL": 0,
           "hipR": 82,
           "kneeR": 92,
           "footR": 0,
-          "armL": 24,
-          "elbowL": 42,
-          "armR": 72,
-          "elbowR": 72
+          "armL": 40,
+          "elbowL": 46,
+          "armR": 75,
+          "elbowR": 75
         }
       ]
     }

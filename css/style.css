@@ -2645,3 +2645,164 @@ details.tech-details[open] .summary-chevron {
   border-top: 1px dashed var(--accent);
   pointer-events: none;
 }
+
+
+/* ==========================================================================
+   AJUSTES FINAIS: FOCO PROGRAMÁTICO, TOAST MOBILE, EVA UNIFICADA, CARDS E MINIATURAS
+   ========================================================================== */
+
+[tabindex="-1"]:focus:not(:focus-visible),
+h1[tabindex="-1"]:focus,
+h2[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Card de exercício inteiro clicável */
+.workout-card {
+  cursor: pointer;
+}
+
+.workout-card-btn:active {
+  transform: none;
+}
+
+.workout-card-btn::after {
+  z-index: 2;
+}
+
+/* Linha Séries compacta (3×10 + detalhe menor) */
+.ex-meta-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.25;
+}
+
+/* Player compacto no modo treino guiado (sem botão Pausar duplicado) */
+.illus-controls-compact .illus-phase-label {
+  text-align: left;
+  padding-left: 4px;
+}
+
+/* Escala de dor EVA unificada: números 0-10 com rostinho acima do selecionado */
+.eva-readout-empty {
+  background-color: var(--bg-surface-alt);
+  color: var(--text-muted);
+  border: 1px solid var(--border-default);
+}
+
+.eva-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.eva-face-slot {
+  height: 30px;
+  width: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+}
+
+.eva-face-slot svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.eva-face-slot.is-selected.pain-none { color: var(--success); }
+.eva-face-slot.is-selected.pain-mild { color: var(--primary); }
+.eva-face-slot.is-selected.pain-mod { color: var(--warning); }
+.eva-face-slot.is-selected.pain-strong,
+.eva-face-slot.is-selected.pain-severe { color: var(--danger); }
+
+.eva-cell .eva-num-btn {
+  width: 100%;
+}
+
+/* Miniaturas estáticas no editor de prescrição */
+.presc-item-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.presc-thumb {
+  width: 72px;
+  height: 54px;
+  border-radius: var(--radius-sm);
+  background-color: var(--illus-bg);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.presc-thumb .param-thumb-wrap,
+.presc-thumb svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Evitar overflow horizontal em 390px na prescrição e nos badges de perfil */
+.presc-layout > *,
+.presc-item-card,
+.presc-fields-grid > *,
+.profile-id-card > div {
+  min-width: 0;
+}
+
+.profile-id-card .tag,
+.header-actions .tag {
+  white-space: normal;
+  max-width: 100%;
+}
+
+@media (max-width: 540px) {
+  .presc-fields-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .presc-lib-row {
+    flex-wrap: wrap;
+  }
+
+  .presc-lib-row .exrow-main {
+    min-width: 150px;
+  }
+}
+
+/* Toast no celular acima da navbar (68px + safe-area + 12px) e sem cobrir botões */
+@media (max-width: 991px) {
+  .screen {
+    padding-bottom: 132px;
+  }
+
+  .app-toast {
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px) + 12px);
+    left: 50%;
+    right: auto;
+    width: fit-content;
+    max-width: calc(100% - 32px);
+    transform: translate(-50%, 16px);
+    padding: 10px 16px;
+    border-radius: var(--radius-full);
+  }
+
+  .app-toast.show {
+    transform: translate(-50%, 0);
+  }
+}

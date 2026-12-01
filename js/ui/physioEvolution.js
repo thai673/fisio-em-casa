@@ -1,5 +1,5 @@
 import { store } from '../store.js';
-import { computePatientMetrics, escapeHTML, evaluateTriage } from '../utils.js';
+import { computePatientMetrics, escapeHTML, evaluateTriage, getTriageBadge } from '../utils.js';
 
 export function renderPhysioEvolution() {
   const all = store.patients.map(p => ({ patient: p, m: computePatientMetrics(p), triage: evaluateTriage(p) }));
@@ -42,15 +42,14 @@ export function renderPhysioEvolution() {
   const list = document.getElementById('phev-patients');
   if (list) {
     list.innerHTML = all.map(({ patient: p, m, triage }) => {
-      const tagClass = triage.severity === 'high' ? 'tag-coral' : (triage.severity === 'medium' ? 'tag-amber' : 'tag-green');
-      const tagText = triage.severity === 'high' ? 'Atenção' : (triage.severity === 'medium' ? 'Acompanhar' : 'Estável');
+      const badge = getTriageBadge(triage.severity);
       return `
         <button type="button" class="exrow" data-action="open-patient" data-id="${escapeHTML(p.id)}" data-origin="physio-evolucao">
           <span class="exrow-main">
             <span class="exname">${escapeHTML(p.name)}</span>
             <span class="exsets">${m.totalSessions} sessões · Semana: ${m.currentWeekAdherence}% · Dor média: ${m.avgPain !== null ? `${m.avgPain}/10` : '—'}</span>
           </span>
-          <span class="tag ${tagClass}">${tagText}</span>
+          <span class="tag ${badge.cls}">${badge.label}</span>
         </button>
       `;
     }).join('');

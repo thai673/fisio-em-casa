@@ -6,7 +6,8 @@ import {
   escapeHTML,
   evaluateTriage,
   getInitials,
-  getPatientPrescriptions
+  getPatientPrescriptions,
+  getTriageBadge
 } from '../utils.js';
 
 const CONDITION_FILTERS = [
@@ -66,12 +67,8 @@ export function renderPatientList() {
     const triage = evaluateTriage(p);
     const m = triage.metrics;
     const count = getPatientPrescriptions(p).length;
-
-    const badge = triage.severity === 'high'
-      ? '<span class="tag tag-coral">Requer atenção</span>'
-      : (triage.severity === 'medium'
-        ? '<span class="tag tag-amber">Baixa adesão</span>'
-        : `<span class="tag tag-green">${m.currentWeekAdherence}% semana</span>`);
+    const statusBadge = getTriageBadge(triage.severity);
+    const badge = `<span class="tag ${statusBadge.cls}">${statusBadge.label}</span>`;
 
     return `
       <button type="button" class="patient-list-card" data-action="open-patient" data-id="${escapeHTML(p.id)}" data-origin="physio-list">

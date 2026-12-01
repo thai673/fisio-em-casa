@@ -183,3 +183,24 @@ export function evaluateTriage(patient) {
     metrics: m
   };
 }
+
+export function getTriageBadge(severity) {
+  if (severity === 'high') return { label: 'Prioridade alta', cls: 'tag-coral' };
+  if (severity === 'medium') return { label: 'Acompanhar', cls: 'tag-amber' };
+  return { label: 'Em dia', cls: 'tag-green' };
+}
+
+export function splitSetsDisplay(setsCount, repsText) {
+  const s = Number(setsCount) || 3;
+  const raw = String(repsText || '').trim();
+  const numMatch = raw.match(/^(\d+)\s*(s|segundos?|seg)?\s*(.*)$/i);
+  if (numMatch) {
+    const qty = numMatch[1];
+    const unit = numMatch[2] ? 's' : '';
+    const rest = (numMatch[3] || '').trim();
+    const compact = `${s}×${qty}${unit}`;
+    const detail = unit ? (rest || 'por série') : (rest || 'repetições');
+    return { compact, detail };
+  }
+  return { compact: `${s} séries`, detail: raw };
+}
