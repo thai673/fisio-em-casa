@@ -57,9 +57,7 @@ function renderPainScale() {
       const isAct = current === n;
       return `
         <div class="eva-cell">
-          <span class="eva-face-slot ${isAct ? `is-selected ${band.tone}` : ''}" aria-hidden="true">
-            ${isAct ? band.svg : ''}
-          </span>
+          ${isAct ? `<span class="eva-face-slot is-selected ${band.tone}" aria-hidden="true">${band.svg}</span>` : ''}
           <button type="button" class="eva-num-btn ${band.tone} ${isAct ? 'active' : ''}" role="radio" aria-checked="${isAct}" aria-label="Dor ${n} de 10 — ${band.label}" data-action="set-pain" data-pain="${n}">
             ${n}
           </button>
@@ -71,11 +69,13 @@ function renderPainScale() {
   const readout = document.getElementById('eva-readout');
   if (readout) {
     if (activeBand) {
+      readout.hidden = false;
       readout.textContent = `Dor: ${current}/10 — ${activeBand.label}`;
       readout.className = `eva-readout ${activeBand.tone}`;
     } else {
-      readout.textContent = 'Selecione de 0 a 10';
-      readout.className = 'eva-readout eva-readout-empty';
+      readout.hidden = true;
+      readout.textContent = '';
+      readout.className = 'eva-readout';
     }
   }
 }

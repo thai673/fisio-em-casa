@@ -1078,19 +1078,20 @@ export const EXERCISES = [
     "why": "O glúteo médio é o guardião do equilíbrio frontal. Seu fortalecimento previne o colapso do joelho e quedas laterais em idosos.",
     "illustration": {
       "view": "front",
-      "viewReason": "Vista frontal evidencia a abdução lateral do quadril (~25°) e o deslocamento horizontal do passo.",
+      "viewReason": "Vista frontal evidencia a abdução lateral do quadril (~25°) e o deslocamento lateral do corpo (~42px) com a outra perna acompanhando.",
       "props": [],
       "targetMuscle": "hip_abductors",
+      "staticProgress": 0.5,
       "phaseLabels": [
         "Abra a perna para o lado",
         "Estabilize o passo",
         "Aproxime a outra perna",
         "Volte controlando"
       ],
-      "ariaDescription": "Pessoa vista de frente abrindo uma perna para o lado em passo lateral visível e trazendo a outra perna junto.",
+      "ariaDescription": "Pessoa vista de frente abrindo uma perna para o lado em cerca de 25 graus de abdução e deslocando o corpo para o lado enquanto a outra perna acompanha.",
       "keyframes": [
         {
-          "px": 138,
+          "px": 136,
           "py": 123,
           "hipL": 92,
           "kneeL": 90,
@@ -1102,19 +1103,19 @@ export const EXERCISES = [
           "elbowR": 98
         },
         {
-          "px": 160,
-          "py": 126,
-          "hipL": 106,
-          "kneeL": 94,
-          "hipR": 65,
-          "kneeR": 84,
-          "armL": 114,
+          "px": 152,
+          "py": 125,
+          "hipL": 104,
+          "kneeL": 100,
+          "hipR": 64,
+          "kneeR": 66,
+          "armL": 118,
           "elbowL": 88,
-          "armR": 64,
+          "armR": 60,
           "elbowR": 92
         },
         {
-          "px": 180,
+          "px": 178,
           "py": 123,
           "hipL": 92,
           "kneeL": 90,
@@ -1409,48 +1410,50 @@ export const EXERCISES = [
     "why": "O exercício pendular de Codman é clássico e indispensável em fases dolorosas de tendinite do ombro: afasta a cabeça do úmero do acrômio, estimula o líquido sinovial e alivia a dor sem exigir força do tendão machucado.",
     "illustration": {
       "view": "side",
-      "viewReason": "Vista lateral mostra o tronco inclinado ~70° apoiado na mesa e o braço livre pendurado na vertical balançando ±15°.",
+      "viewReason": "Vista lateral mostra o tronco inclinado ~70° com a mão de apoio na mesa e o outro braço pendurado reto na vertical à frente do tronco balançando ±15°.",
       "props": [
-        "table"
+        "table",
+        "pendulum_arc"
       ],
       "targetMuscle": "shoulder",
+      "staticProgress": 0.5,
       "phaseLabels": [
         "Deixe o braço balançar para frente",
         "Movimento bem solto",
         "Balanço suave para trás",
         "Relaxe o ombro"
       ],
-      "ariaDescription": "Pessoa inclinada a 70 graus com uma mão apoiada na mesa e o outro braço pendurado na vertical balançando suavemente como pêndulo.",
+      "ariaDescription": "Pessoa com tronco inclinado a cerca de 70 graus, uma mão apoiada na mesa e o outro braço pendurado reto na vertical à frente do tronco balançando em pêndulo ±15 graus.",
       "keyframes": [
         {
-          "px": 122,
+          "px": 112,
           "py": 123,
           "torso": -20,
-          "headTilt": 18,
+          "headTilt": -2,
           "hipL": 96,
           "kneeL": 90,
           "footL": 0,
           "hipR": 82,
           "kneeR": 92,
           "footR": 0,
-          "armL": 40,
-          "elbowL": 46,
+          "armL": 34,
+          "elbowL": 38,
           "armR": 105,
           "elbowR": 105
         },
         {
-          "px": 122,
+          "px": 112,
           "py": 123,
           "torso": -20,
-          "headTilt": 18,
+          "headTilt": -2,
           "hipL": 96,
           "kneeL": 90,
           "footL": 0,
           "hipR": 82,
           "kneeR": 92,
           "footR": 0,
-          "armL": 40,
-          "elbowL": 46,
+          "armL": 34,
+          "elbowL": 38,
           "armR": 75,
           "elbowR": 75
         }

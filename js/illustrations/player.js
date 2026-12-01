@@ -64,7 +64,8 @@ export function setIllustrationPaused(container, paused) {
 }
 
 export function renderThumbnailHTML(ex) {
-  return `<div class="param-thumb-wrap">${renderStaticSVG(ex, 0.78, 0.65)}</div>`;
+  const progress = ex?.illustration?.staticProgress ?? 0.78;
+  return `<div class="param-thumb-wrap">${renderStaticSVG(ex, progress, 0.65)}</div>`;
 }
 
 export function mountIllustrationPlayer(container, ex, options = {}) {

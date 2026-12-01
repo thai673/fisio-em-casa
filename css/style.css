@@ -2209,6 +2209,7 @@ details.tech-details[open] .summary-chevron {
 .eva-numbers-grid {
   display: grid;
   grid-template-columns: repeat(11, minmax(0, 1fr));
+  align-items: end;
   gap: 6px;
 }
 

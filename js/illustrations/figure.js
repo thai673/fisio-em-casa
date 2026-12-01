@@ -116,12 +116,26 @@ function renderBackgroundProps(props, pose, joints) {
   }
 
   if (props.includes('table')) {
-    // Mesa doméstica à direita (tampo y=142) para Codman com tronco inclinado ~70°
+    // Mesa doméstica à direita (tampo y=140) para Codman com tronco inclinado ~70°
     parts.push(`
       <g class="illus-prop">
-        <rect x="194" y="142" width="80" height="10" rx="5" fill="var(--fig-prop)"/>
-        <rect x="202" y="150" width="9" height="60" rx="4.5" fill="var(--fig-prop-dark)"/>
-        <rect x="258" y="150" width="9" height="60" rx="4.5" fill="var(--fig-prop-dark)"/>
+        <rect x="198" y="140" width="76" height="10" rx="5" fill="var(--fig-prop)"/>
+        <rect x="206" y="148" width="9" height="62" rx="4.5" fill="var(--fig-prop-dark)"/>
+        <rect x="260" y="148" width="9" height="62" rx="4.5" fill="var(--fig-prop-dark)"/>
+      </g>
+    `);
+  }
+
+  if (props.includes('pendulum_arc') && joints.shoulder) {
+    // Arco discreto indicando oscilação pendular ±15° sob a mão livre
+    const r = 68;
+    const a1 = pt(joints.shoulder.x, joints.shoulder.y, r, 108);
+    const a2 = pt(joints.shoulder.x, joints.shoulder.y, r, 72);
+    parts.push(`
+      <g class="illus-prop" opacity="0.65">
+        <path d="M ${f(a1.x)} ${f(a1.y)} A ${r} ${r} 0 0 0 ${f(a2.x)} ${f(a2.y)}" fill="none" stroke="var(--fig-muscle)" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>
+        <polyline points="${f(a1.x + 5)},${f(a1.y - 3)} ${f(a1.x)},${f(a1.y)} ${f(a1.x + 4)},${f(a1.y + 4)}" fill="none" stroke="var(--fig-muscle)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="${f(a2.x - 5)},${f(a2.y - 3)} ${f(a2.x)},${f(a2.y)} ${f(a2.x - 4)},${f(a2.y + 4)}" fill="none" stroke="var(--fig-muscle)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
     `);
   }
@@ -425,10 +439,11 @@ export function renderSceneInner(illus, progress = 0, effort = 0) {
 /**
  * Gera um elemento <svg> completo (usado em miniaturas estáticas e quadro único)
  */
-export function renderStaticSVG(ex, progress = 0.75, effort = 0.7) {
+export function renderStaticSVG(ex, progress, effort = 0.7) {
   const illus = ex?.illustration;
   if (!illus) return '';
-  const inner = renderSceneInner(illus, progress, effort);
+  const effectiveProgress = progress ?? illus.staticProgress ?? 0.75;
+  const inner = renderSceneInner(illus, effectiveProgress, effort);
   const label = ex.ariaDescription || `Ilustração demonstrando ${ex.name}`;
   return `<svg class="param-figure-svg" viewBox="0 0 320 240" role="img" aria-label="${label.replace(/"/g, '&quot;')}">${inner}</svg>`;
 }
